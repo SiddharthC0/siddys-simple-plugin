@@ -391,7 +391,8 @@ public final class SiddysSimplePlugin extends JavaPlugin {
             }
         }
 
-        // TPA system
+
+
         // TPA System
         try {
             tpa = new TPASystem(this, nicknames);
@@ -440,7 +441,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         }
 
 
-// Shop system
+        // Shop system
         try {
             if (isEnabled("shop") && economy != null) {
                 shop = new ShopSystem(economy, this, sounds);
@@ -556,18 +557,12 @@ public final class SiddysSimplePlugin extends JavaPlugin {
 
             if (isEnabled("scoreboard") && scoreboard != null) {
                 scoreboard.setPlayerInformationSystem(playerInfo);
-
-                if (playerInfoGui != null) {
-                    playerInfoGui.setScoreboardSystem(scoreboard);
-                }
+                if (playerInfoGui != null) {playerInfoGui.setScoreboardSystem(scoreboard);}
             }
 
             if (isEnabled("infobar") && infoBar != null) {
                 infoBar.setPlayerInformationSystem(playerInfo);
-
-                if (playerInfoGui != null) {
-                    playerInfoGui.setInfoBarSystem(infoBar);
-                }
+                if (playerInfoGui != null) {playerInfoGui.setInfoBarSystem(infoBar);}
             }
         }
 
