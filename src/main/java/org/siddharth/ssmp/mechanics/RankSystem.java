@@ -1,10 +1,3 @@
-/*
- * Siddy's Simple Plugin©
- * Copyright © 2026 Siddharth C
- * Licensed under the MIT License.
- *
- * This class is part of SSMP.
- */
 package org.siddharth.ssmp.mechanics;
 
 import org.bukkit.ChatColor;
@@ -14,6 +7,8 @@ import org.siddharth.ssmp.SiddysSimplePlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 
 public class RankSystem {
@@ -61,6 +56,35 @@ public class RankSystem {
 
             saveRanks();
         }
+
+        migratePlayerRanks();
+    }
+
+    private void migratePlayerRanks() {
+        if (!players.isConfigurationSection("players")) {
+            return;
+        }
+
+        boolean changed = false;
+
+        for (String uuid : players.getConfigurationSection("players").getKeys(false)) {
+            String path = "players." + uuid;
+
+            if (players.contains(path + ".ranks")) {
+                continue;
+            }
+
+            String oldRank = players.getString(path + ".rank");
+
+            if (oldRank != null && rankExists(oldRank)) {
+                players.set(path + ".ranks", List.of(oldRank.toLowerCase()));
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            savePlayers();
+        }
     }
 
     public boolean createRank(
@@ -79,25 +103,10 @@ public class RankSystem {
             return false;
         }
 
-        ranks.set(
-                "ranks." + rank + ".display-name",
-                displayName
-        );
-
-        ranks.set(
-                "ranks." + rank + ".prefix",
-                prefix
-        );
-
-        ranks.set(
-                "ranks." + rank + ".suffix",
-                suffix
-        );
-
-        ranks.set(
-                "ranks." + rank + ".inherits",
-                List.of()
-        );
+        ranks.set("ranks." + rank + ".display-name", displayName);
+        ranks.set("ranks." + rank + ".prefix", prefix);
+        ranks.set("ranks." + rank + ".suffix", suffix);
+        ranks.set("ranks." + rank + ".inherits", List.of());
 
         saveRanks();
 
@@ -121,9 +130,7 @@ public class RankSystem {
             return false;
         }
 
-        return ranks.contains(
-                "ranks." + rank.toLowerCase()
-        );
+        return ranks.contains("ranks." + rank.toLowerCase());
     }
 
     public List<String> getRanks() {
@@ -134,43 +141,148 @@ public class RankSystem {
         );
     }
 
-    public boolean setPlayerRank(Player player, String rank) {
-        if (!rankExists(rank)) {
+    // MULTI-RANK SYSTEM
+
+    public boolean setPlayerRanks(Player player, List<String> assignedRanks) {
+        if (player == null || assignedRanks == null) {
             return false;
         }
 
-        rank = rank.toLowerCase();
+        LinkedHashSet<String> validatedRanks = new LinkedHashSet<>();
 
-        String path =
-                "players."
-                        + player.getUniqueId()
-                        + ".rank";
+        for (String rank : assignedRanks) {
+            if (!rankExists(rank)) {
+                return false;
+            }
 
-        players.set(path, rank);
+            validatedRanks.add(rank.toLowerCase());
+        }
 
-        players.set(
-                "players."
-                        + player.getUniqueId()
-                        + ".name",
-                player.getName()
-        );
+        String path = "players." + player.getUniqueId();
+
+        List<String> rankList = new ArrayList<>(validatedRanks);
+
+        players.set(path + ".ranks", rankList);
+
+        // Keep the old single-rank field synchronized.
+        if (rankList.isEmpty()) {
+            players.set(path + ".rank", null);
+        } else {
+            players.set(path + ".rank", rankList.getFirst());
+        }
+
+        players.set(path + ".name", player.getName());
 
         savePlayers();
 
         return true;
     }
 
-    public boolean removePlayerRank(Player player) {
-        String path =
-                "players."
-                        + player.getUniqueId()
-                        + ".rank";
-
-        if (!players.contains(path)) {
+    public boolean addPlayerRank(Player player, String rank) {
+        if (player == null || !rankExists(rank)) {
             return false;
         }
 
-        players.set(path, null);
+        List<String> assignedRanks = new ArrayList<>(
+                getAssignedPlayerRanks(player)
+        );
+
+        if (assignedRanks.contains(rank.toLowerCase())) {
+            return false;
+        }
+
+        assignedRanks.add(rank.toLowerCase());
+
+        return setPlayerRanks(player, assignedRanks);
+    }
+
+    public boolean removePlayerRank(Player player, String rank) {
+        if (player == null || rank == null) {
+            return false;
+        }
+
+        List<String> assignedRanks = new ArrayList<>(
+                getAssignedPlayerRanks(player)
+        );
+
+        if (!assignedRanks.removeIf(existing ->
+                existing.equalsIgnoreCase(rank))) {
+            return false;
+        }
+
+        return setPlayerRanks(player, assignedRanks);
+    }
+
+    public List<String> getAssignedPlayerRanks(Player player) {
+        if (player == null) {
+            return List.of();
+        }
+
+        String path = "players." + player.getUniqueId() + ".ranks";
+
+        List<String> storedRanks;
+
+        if (players.contains(path)) {
+            storedRanks = players.getStringList(path);
+        } else {
+            String oldRank = players.getString(
+                    "players." + player.getUniqueId() + ".rank"
+            );
+
+            if (oldRank == null) {
+                return List.of();
+            }
+
+            storedRanks = List.of(oldRank);
+        }
+
+        LinkedHashSet<String> validRanks = new LinkedHashSet<>();
+
+        for (String rank : storedRanks) {
+            if (rankExists(rank)) {
+                validRanks.add(rank.toLowerCase());
+            }
+        }
+
+        return List.copyOf(validRanks);
+    }
+
+    public List<String> getPlayerRanks(Player player) {
+        if (player == null) {
+            return List.of();
+        }
+
+        List<String> assignedRanks = getAssignedPlayerRanks(player);
+
+        return assignedRanks.isEmpty()
+                ? List.of("default")
+                : assignedRanks;
+    }
+
+    // BACKWARD COMPATIBILITY
+
+    public boolean setPlayerRank(Player player, String rank) {
+        if (!rankExists(rank)) {
+            return false;
+        }
+
+        return setPlayerRanks(player, List.of(rank));
+    }
+
+    public boolean removePlayerRank(Player player) {
+        if (player == null) {
+            return false;
+        }
+
+        String path = "players." + player.getUniqueId();
+
+        if (!players.contains(path + ".rank")
+                && !players.contains(path + ".ranks")) {
+            return false;
+        }
+
+        players.set(path + ".rank", null);
+        players.set(path + ".ranks", null);
 
         savePlayers();
 
@@ -178,18 +290,18 @@ public class RankSystem {
     }
 
     public String getPlayerRank(Player player) {
-        String rank = players.getString(
-                "players."
-                        + player.getUniqueId()
-                        + ".rank"
-        );
-
-        if (rank == null || !rankExists(rank)) {
+        if (player == null) {
             return "default";
         }
 
-        return rank;
+        List<String> assignedRanks = getAssignedPlayerRanks(player);
+
+        return assignedRanks.isEmpty()
+                ? "default"
+                : assignedRanks.getFirst();
     }
+
+    // RANK INFORMATION
 
     public String getRankDisplayName(String rank) {
         if (!rankExists(rank)) {
@@ -197,9 +309,7 @@ public class RankSystem {
         }
 
         return ranks.getString(
-                "ranks."
-                        + rank.toLowerCase()
-                        + ".display-name",
+                "ranks." + rank.toLowerCase() + ".display-name",
                 rank
         );
     }
@@ -209,14 +319,10 @@ public class RankSystem {
             return null;
         }
 
-        return color(
-                ranks.getString(
-                        "ranks."
-                                + rank.toLowerCase()
-                                + ".prefix",
-                        ""
-                )
-        );
+        return color(ranks.getString(
+                "ranks." + rank.toLowerCase() + ".prefix",
+                ""
+        ));
     }
 
     public String getRankSuffix(String rank) {
@@ -224,98 +330,63 @@ public class RankSystem {
             return null;
         }
 
-        return color(
-                ranks.getString(
-                        "ranks."
-                                + rank.toLowerCase()
-                                + ".suffix",
-                        ""
-                )
-        );
+        return color(ranks.getString(
+                "ranks." + rank.toLowerCase() + ".suffix",
+                ""
+        ));
     }
 
     public String getPlayerPrefix(Player player) {
-        return getRankPrefix(
-                getPlayerRank(player)
-        );
+        return getRankPrefix(getPlayerRank(player));
     }
 
     public String getPlayerSuffix(Player player) {
-        return getRankSuffix(
-                getPlayerRank(player)
-        );
+        return getRankSuffix(getPlayerRank(player));
     }
 
     public String getPlayerRankDisplayName(Player player) {
-        return getRankDisplayName(
-                getPlayerRank(player)
-        );
+        return getRankDisplayName(getPlayerRank(player));
     }
 
-    public boolean setRankDisplayName(
-            String rank,
-            String displayName
-    ) {
+    // RANK CONFIGURATION
+
+    public boolean setRankDisplayName(String rank, String displayName) {
         if (!rankExists(rank)) {
             return false;
         }
 
-        ranks.set(
-                "ranks."
-                        + rank.toLowerCase()
-                        + ".display-name",
-                displayName
-        );
+        ranks.set("ranks." + rank.toLowerCase() + ".display-name", displayName);
 
         saveRanks();
 
         return true;
     }
 
-    public boolean setRankPrefix(
-            String rank,
-            String prefix
-    ) {
+    public boolean setRankPrefix(String rank, String prefix) {
         if (!rankExists(rank)) {
             return false;
         }
 
-        ranks.set(
-                "ranks."
-                        + rank.toLowerCase()
-                        + ".prefix",
-                prefix
-        );
+        ranks.set("ranks." + rank.toLowerCase() + ".prefix", prefix);
 
         saveRanks();
 
         return true;
     }
 
-    public boolean setRankSuffix(
-            String rank,
-            String suffix
-    ) {
+    public boolean setRankSuffix(String rank, String suffix) {
         if (!rankExists(rank)) {
             return false;
         }
 
-        ranks.set(
-                "ranks."
-                        + rank.toLowerCase()
-                        + ".suffix",
-                suffix
-        );
+        ranks.set("ranks." + rank.toLowerCase() + ".suffix", suffix);
 
         saveRanks();
 
         return true;
     }
 
-    public boolean setRankInheritance(
-            String rank,
-            List<String> inheritedRanks
-    ) {
+    public boolean setRankInheritance(String rank, List<String> inheritedRanks) {
         if (!rankExists(rank)) {
             return false;
         }
@@ -325,19 +396,14 @@ public class RankSystem {
         }
 
         for (String inheritedRank : inheritedRanks) {
-            if (!rankExists(inheritedRank)) {
-                return false;
-            }
-
-            if (inheritedRank.equalsIgnoreCase(rank)) {
+            if (!rankExists(inheritedRank)
+                    || inheritedRank.equalsIgnoreCase(rank)) {
                 return false;
             }
         }
 
         ranks.set(
-                "ranks."
-                        + rank.toLowerCase()
-                        + ".inherits",
+                "ranks." + rank.toLowerCase() + ".inherits",
                 inheritedRanks
         );
 
@@ -352,11 +418,11 @@ public class RankSystem {
         }
 
         return ranks.getStringList(
-                "ranks."
-                        + rank.toLowerCase()
-                        + ".inherits"
+                "ranks." + rank.toLowerCase() + ".inherits"
         );
     }
+
+    // FILE MANAGEMENT
 
     private void saveRanks() {
         try {
@@ -375,9 +441,6 @@ public class RankSystem {
     }
 
     private String color(String text) {
-        return ChatColor.translateAlternateColorCodes(
-                '&',
-                text
-        );
+        return ChatColor.translateAlternateColorCodes('&', text);
     }
 }

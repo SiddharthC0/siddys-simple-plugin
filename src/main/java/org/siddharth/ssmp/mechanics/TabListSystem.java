@@ -1,3 +1,4 @@
+
 /*
  * Siddy's Simple Plugin©
  * Copyright © 2026 Siddharth C
@@ -17,18 +18,26 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitTask;
 import org.siddharth.ssmp.SiddysSimplePlugin;
 
+import java.io.File;
 import java.util.List;
 
 public class TabListSystem implements Listener {
 
     private final SiddysSimplePlugin plugin;
     private final RankSystem ranks;
+    private final TabListAnimations animations;
 
     private BukkitTask updateTask;
+    private long ticks;
 
     public TabListSystem(SiddysSimplePlugin plugin, RankSystem ranks) {
         this.plugin = plugin;
         this.ranks = ranks;
+
+        this.animations = new TabListAnimations(
+                plugin,
+                new File(plugin.getDataFolder(), "tablist")
+        );
     }
 
     public void start() {
@@ -36,7 +45,7 @@ public class TabListSystem implements Listener {
                 plugin,
                 this::updateAll,
                 0L,
-                10L
+                2L
         );
     }
 
@@ -47,6 +56,10 @@ public class TabListSystem implements Listener {
         }
     }
 
+    public void reloadAnimations() {
+        animations.load();
+    }
+
     public void updateAll() {
         if (!plugin.getConfig().getBoolean(
                 "modules.tablist.enabled",
@@ -54,6 +67,8 @@ public class TabListSystem implements Listener {
         )) {
             return;
         }
+
+        ticks += 2L;
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             update(player);
@@ -149,6 +164,8 @@ public class TabListSystem implements Listener {
         if (text == null) {
             return "";
         }
+
+        text = animations.apply(text, ticks);
 
         String prefix = ranks.getPlayerPrefix(player);
         String suffix = ranks.getPlayerSuffix(player);

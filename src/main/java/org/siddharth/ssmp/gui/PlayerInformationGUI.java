@@ -1,4 +1,6 @@
+
 package org.siddharth.ssmp.gui;
+
 import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
@@ -9,126 +11,126 @@ import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.siddharth.ssmp.mechanics.InfoBarSystem;
 import org.siddharth.ssmp.mechanics.PlayerInformationSystem;
 import org.siddharth.ssmp.mechanics.ScoreboardSystem;
+import org.siddharth.ssmp.mechanics.InfoBarSystem;
 import org.siddharth.ssmp.mechanics.ToggleSystem;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
 public class PlayerInformationGUI implements Listener {
+
     private final PlayerInformationSystem playerInfo;
     private ScoreboardSystem scoreboardSystem;
     private InfoBarSystem infoBarSystem;
     private ToggleSystem toggleSystem;
+
     public PlayerInformationGUI(PlayerInformationSystem playerInfo) {
         this.playerInfo = playerInfo;
     }
-    public void setInfoBarSystem(InfoBarSystem infoBarSystem) {this.infoBarSystem = infoBarSystem;}
-    public void setToggleSystem(ToggleSystem toggleSystem) {this.toggleSystem = toggleSystem;}
-    public void setScoreboardSystem(ScoreboardSystem scoreboardSystem) {
-        this.scoreboardSystem = scoreboardSystem;
-    }
+
     public void open(Player viewer, Player target) {
-        if (viewer == null) return;
-        List<ActionButton> buttons = new ArrayList<>();
-        buttons.add(createSettingsButton(viewer, "Interface", () -> openInterface(viewer)));
-        buttons.add(createSettingsButton(viewer, "Notifications", () -> viewer.closeDialog()));
-        buttons.add(createSettingsButton(viewer, "Chat", () -> viewer.closeDialog()));
-        buttons.add(createSettingsButton(viewer, "Social", () -> viewer.closeDialog()));
+        if (viewer == null || target == null) return;
 
-        if (playerInfo.hasBounties()) {buttons.add(createCommandButton(viewer, "Bounties", "bounty"));}
-        if (playerInfo.hasContracts()) {buttons.add(createCommandButton(viewer, "Contracts", "contracts"));}
-        buttons.add(
-                ActionButton.builder(Component.text("Close", NamedTextColor.GRAY)).width(200).action(createAction(viewer, viewer::closeDialog)).build()
+        List<ActionButton> buttons = new ArrayList<>();
+
+        buttons.add(createButton(viewer, "Interface", () ->
+                openCategory(viewer, "Interface", List.of(
+                        createToggleButton(viewer, "Scoreboard", "interface.scoreboard")
+                ))
+        ));
+
+        buttons.add(createButton(viewer, "Notifications", () ->
+                openCategory(viewer, "Notifications", List.of(
+                        createToggleButton(viewer, "Chat pings", "notifications.chat-pings")
+                ))
+        ));
+
+        buttons.add(createButton(viewer, "Chat", () ->
+                openCategory(viewer, "Chat", List.of(
+                        createToggleButton(viewer, "Chat enabled", "chat.enabled"),
+                        createToggleButton(viewer, "Show nicknames", "chat.show-nicknames"),
+                        createToggleButton(viewer, "Chat pings", "chat.pings")
+                ))
+        ));
+
+        buttons.add(createButton(viewer, "Social", () ->
+                openCategory(viewer, "Social", List.of())
+        ));
+
+        if (playerInfo.hasBounties()) {
+            buttons.add(createCommandButton(viewer, "Bounties", "bounty"));
+        }
+
+        if (playerInfo.hasContracts()) {
+            buttons.add(createCommandButton(viewer, "Contracts", "contracts"));
+        }
+
+        buttons.add(createButton(viewer, "Close", viewer::closeDialog));
+
+        showDialog(
+                viewer,
+                "Player Information",
+                "Manage your personal settings and access SSMP features.",
+                buttons
         );
-
-        Dialog dialog = Dialog.create(builder -> builder.empty().base(DialogBase.builder(Component.empty()).canCloseWithEscape(true).build()).type(DialogType.multiAction(buttons, null, 2)));
-        viewer.showDialog(dialog);
     }
 
-    private void openInterface(Player player) {
-        if (player == null) return;
-        List<ActionButton> buttons = new ArrayList<>();
-        buttons.add(createToggleButton(
-                player,
-                "Scoreboard",
-                "interface.scoreboard"
-        ));
+    private void openCategory(
+            Player player,
+            String title,
+            List<ActionButton> buttons
+    ) {
+        List<ActionButton> actions = new ArrayList<>(buttons);
 
-        buttons.add(createToggleButton(
-                player,
-                "Action Bar",
-                "interface.actionbar"
-        ));
+        actions.add(createButton(player, "Back", () -> open(player, player)));
 
-        buttons.add(createToggleButton(
+        showDialog(
                 player,
-                "InfoBar / Topbar",
-                "interface.infobar"
-        ));
-
-        buttons.add(createToggleButton(
-                player,
-                "Sounds",
-                "interface.sounds"
-        ));
-
-        buttons.add(ActionButton.builder(Component.text("Back", NamedTextColor.GRAY)).width(200).action(createAction(player, () -> open(player, player))).build());
-        Dialog dialog = Dialog.create(builder -> builder.empty().base(DialogBase.builder(Component.empty()).canCloseWithEscape(true).build()).type(DialogType.multiAction(buttons, null, 2)));
-        player.showDialog(dialog);
+                title,
+                "Configure your personal " + title.toLowerCase() + " settings.",
+                actions
+        );
     }
 
-    private ActionButton createToggleButton(Player player, String name, String setting) {
+    private ActionButton createToggleButton(
+            Player player,
+            String label,
+            String setting
+    ) {
         boolean enabled = playerInfo.isEnabled(player, setting);
 
-        Component text = Component.text(
-                name + ": " + (enabled ? "ON" : "OFF"),
-                enabled ? NamedTextColor.GREEN : NamedTextColor.RED
+        return createButton(
+                player,
+                label + ": " + (enabled ? "ON" : "OFF"),
+                () -> {
+                    playerInfo.toggleSetting(player, setting);
+                    open(player, player);
+                }
         );
-
-        return ActionButton.builder(text)
-                .width(200)
-                .action(createAction(player, () -> {
-
-                    if (toggleSystem != null) {
-                        toggleSystem.toggle(player, setting);
-                    } else {
-                        playerInfo.toggleSetting(player, setting);
-                    }
-
-                    if (setting.equals("interface.scoreboard") && scoreboardSystem != null) {
-                        scoreboardSystem.refreshPlayer(player);
-                    }
-
-                    if (setting.equals("interface.infobar") && infoBarSystem != null) {
-                        infoBarSystem.updatePlayer(player);
-                    }
-
-                    openInterface(player);
-                }))
-                .build();
-    }
-
-    private ActionButton createSettingsButton(Player player, String text, Runnable action) {
-        return ActionButton.builder(Component.text(text, NamedTextColor.AQUA))
-                .width(200)
-                .action(createAction(player, action))
-                .build();
     }
 
     private ActionButton createCommandButton(
             Player player,
-            String text,
+            String label,
             String command
     ) {
-        return ActionButton.builder(Component.text(text, NamedTextColor.AQUA))
+        return createButton(player, label, () -> {
+            player.closeDialog();
+            player.performCommand(command);
+        });
+    }
+
+    private ActionButton createButton(
+            Player player,
+            String label,
+            Runnable action
+    ) {
+        return ActionButton.builder(Component.text(label))
                 .width(200)
-                .action(createAction(player, () -> {
-                    player.closeDialog();
-                    player.performCommand(command);
-                }))
+                .action(createAction(player, action))
                 .build();
     }
 
@@ -146,5 +148,43 @@ public class PlayerInformationGUI implements Listener {
                         .uses(1)
                         .build()
         );
+    }
+
+    private void showDialog(
+            Player player,
+            String title,
+            String description,
+            List<ActionButton> buttons
+    ) {
+        Dialog dialog = Dialog.create(builder -> builder
+                .empty()
+                .base(
+                        DialogBase.builder(Component.text(
+                                        title,
+                                        NamedTextColor.GOLD
+                                ))
+                                .canCloseWithEscape(true)
+                                .body(List.of(
+                                        io.papermc.paper.registry.data.dialog.body.DialogBody
+                                                .plainMessage(Component.text(description))
+                                ))
+                                .build()
+                )
+                .type(DialogType.multiAction(buttons, null, 2))
+        );
+
+        player.showDialog(dialog);
+    }
+
+    public void setScoreboardSystem(ScoreboardSystem scoreboardSystem) {
+        this.scoreboardSystem = scoreboardSystem;
+    }
+
+    public void setInfoBarSystem(InfoBarSystem infoBarSystem) {
+        this.infoBarSystem = infoBarSystem;
+    }
+
+    public void setToggleSystem(ToggleSystem toggleSystem) {
+        this.toggleSystem = toggleSystem;
     }
 }

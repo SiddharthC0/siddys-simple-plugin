@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "org.siddharth"
-version = "4.1.0"
+version = "6.0.0"
 
 base {
     archivesName.set("SiddysSimplePlugin")
