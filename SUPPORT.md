@@ -15,5 +15,5 @@ Got a bug or an issue? You have many ways of reporting it. You can either choose
 - Know about even more awesome plugins, that are also just like Siddy's Simple Plugin!
 - Full freedom! 
 
-Join discord now at https://discord.gg/PgFYKvxsKn
+[Join discord now](https://discord.gg/PgFYKvxsKn)
 Because you never know that there are EVEN MORE awesome plugins that I am developing!

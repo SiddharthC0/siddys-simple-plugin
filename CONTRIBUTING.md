@@ -38,8 +38,6 @@ Now, to build the project, use the gradlew (bundled) to build through this comma
 If the build completed successfully, you will recieve 4 files in your `build/libs` folder named `SiddysSimplePlugin-X.X.X.jar`, `SiddysSimplePlugin-X.X.X-javadoc.jar`, `SiddysSimplePlugin-X.X.X-sources.jar` and `SiddysSimplePlugin-X.X.X-plain.jar`...
 
 ### Bug reporting and other information
-Uh oh! Encountered a big bug and wanna report it, you can do it either on my discord server or the issues page on github itself.
-
-[Join](https://discord.gg/PgFYKvxsKn)
+Uh oh! Encountered a big bug and wanna report it, you can do it either on my discord server or the issues page on github itself. [Join the discord here](https://discord.gg/PgFYKvxsKn)
 
 ## That's all, thanks for contributing to Siddy's Simple Plugin!
