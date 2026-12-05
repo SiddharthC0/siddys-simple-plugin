@@ -88,7 +88,10 @@ public class ChatConfig {
                 {"skip-disconnected", "true"},
                 {"sounds.enabled", "true"},
                 {"sounds.name", "message"},
-                {"sounds.exclude-sender", "false"}
+                {"sounds.exclude-sender", "false"},
+                {"pings.enabled", "true"},
+                {"pings.sound", "ENTITY_EXPERIENCE_ORB_PICKUP"},
+                {"sounds.sound", "REMOVED_DUE_TO_DISTRUBING_AND_ANNOYING_SOUND"}
         });
 
         if (changed) {

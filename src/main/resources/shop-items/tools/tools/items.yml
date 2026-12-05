@@ -1,0 +1,85 @@
+items:
+  # Pickaxes
+  WOODEN_PICKAXE:
+    buy: 18
+    sell: 5
+  STONE_PICKAXE:
+    buy: 45
+    sell: 13
+  IRON_PICKAXE:
+    buy: 140
+    sell: 45
+  GOLDEN_PICKAXE:
+    buy: 110
+    sell: 35
+  DIAMOND_PICKAXE:
+    buy: 575
+    sell: 190
+  NETHERITE_PICKAXE:
+    buy: 7800
+    sell: 3100
+
+  # Axes
+  WOODEN_AXE:
+    buy: 18
+    sell: 5
+  STONE_AXE:
+    buy: 45
+    sell: 13
+  IRON_AXE:
+    buy: 140
+    sell: 45
+  GOLDEN_AXE:
+    buy: 110
+    sell: 35
+  DIAMOND_AXE:
+    buy: 575
+    sell: 190
+  NETHERITE_AXE:
+    buy: 7800
+    sell: 3100
+
+  # Shovels
+  WOODEN_SHOVEL:
+    buy: 15
+    sell: 4
+  STONE_SHOVEL:
+    buy: 40
+    sell: 12
+  IRON_SHOVEL:
+    buy: 130
+    sell: 42
+  GOLDEN_SHOVEL:
+    buy: 100
+    sell: 32
+  DIAMOND_SHOVEL:
+    buy: 550
+    sell: 180
+  NETHERITE_SHOVEL:
+    buy: 7500
+    sell: 3000
+
+  # Hoes
+  WOODEN_HOE:
+    buy: 12
+    sell: 3
+  STONE_HOE:
+    buy: 35
+    sell: 10
+  IRON_HOE:
+    buy: 120
+    sell: 38
+  GOLDEN_HOE:
+    buy: 90
+    sell: 28
+  DIAMOND_HOE:
+    buy: 500
+    sell: 165
+  NETHERITE_HOE:
+    buy: 7000
+    sell: 2800
+
+  # Fishing Rod
+  FISHING_ROD:
+    buy: 80
+    sell: 25

@@ -34,7 +34,7 @@ public class ShopSystem implements CommandExecutor {
     private final Economy economy;
     private final SoundSystem sounds;
 
-    private final YamlConfiguration categoriesData;
+    private YamlConfiguration categoriesData;
     private final Map<String, File> categoryFolders = new LinkedHashMap<>();
     private final Map<String, YamlConfiguration> itemConfigurations = new LinkedHashMap<>();
 
@@ -63,6 +63,32 @@ public class ShopSystem implements CommandExecutor {
 
         createCategoryDirectories(categories, "", shopFolder);
     }
+
+
+    public void reload() {
+        ensureYamlFile(categoriesFile, "categories.yml", "categories:\n");
+
+        YamlConfiguration newCategoriesData = loadYaml(categoriesFile);
+
+        ConfigurationSection categories =
+                newCategoriesData.getConfigurationSection("categories");
+
+        if (categories == null) {
+            throw new IllegalStateException(
+                    "categories.yml must contain a categories section!"
+            );
+        }
+
+        categoryFolders.clear();
+        itemConfigurations.clear();
+
+        categoriesData = newCategoriesData;
+
+        createCategoryDirectories(categories, "", shopFolder);
+
+        plugin.getLogger().info("Shop configuration reloaded.");
+    }
+
 
     private void createDirectory(File directory) {
         if (!directory.exists() && !directory.mkdirs()) {
@@ -546,16 +572,37 @@ public class ShopSystem implements CommandExecutor {
             return;
         }
 
-        ItemStack item = new ItemStack(material);
-        Map<Integer, ItemStack> leftovers =
-                player.getInventory().removeItem(item);
+        ItemStack[] contents = player.getInventory().getStorageContents();
+        int remaining = 1;
 
-        if (!leftovers.isEmpty()) {
+        for (int slot = 0; slot < contents.length; slot++) {
+            ItemStack current = contents[slot];
+
+            if (current == null || current.getType() != material) {
+                continue;
+            }
+
+            int removed = Math.min(remaining, current.getAmount());
+            int left = current.getAmount() - removed;
+
+            if (left <= 0) {
+                contents[slot] = null;
+            } else {
+                current.setAmount(left);
+            }
+
+            remaining -= removed;
+
+            if (remaining == 0) break;
+        }
+
+        if (remaining > 0) {
             player.sendMessage("§cYou don't have that item.");
             play(player, "menu-error");
             return;
         }
 
+        player.getInventory().setStorageContents(contents);
         economy.addPlayerBalance(player, price);
 
         player.sendMessage(

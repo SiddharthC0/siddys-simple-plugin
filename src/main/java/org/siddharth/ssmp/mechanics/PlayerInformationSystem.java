@@ -12,6 +12,10 @@ import java.util.UUID;
 
 public class PlayerInformationSystem {
 
+    public static final String CHAT_PINGS = "chat.pings";
+    public static final String CHAT_PING_NOTIFICATIONS = "notifications.chat-pings";
+    public static final String CHAT_SOUNDS = "chat.sounds";
+
     private final SiddysSimplePlugin plugin;
     private final ContractSystem contracts;
     private final BountySystem bounties;
@@ -112,10 +116,7 @@ public class PlayerInformationSystem {
             return defaultValue;
         }
 
-        return players.getBoolean(
-                getPlayerPath(player, setting),
-                defaultValue
-        );
+        return players.getBoolean(getPlayerPath(player, setting), defaultValue);
     }
 
     public boolean isEnabled(Player player, String setting) {
@@ -125,17 +126,27 @@ public class PlayerInformationSystem {
     public void toggleSetting(Player player, String setting) {
         if (player == null || setting == null || setting.isBlank()) return;
 
-        setSetting(
-                player,
-                setting,
-                !getSetting(player, setting, true)
-        );
+        setSetting(player, setting, !getSetting(player, setting, true));
     }
 
     public boolean hasSetting(Player player, String setting) {
         if (player == null || setting == null || setting.isBlank()) return false;
 
         return players.contains(getPlayerPath(player, setting));
+    }
+
+    // Chat settings
+
+    public boolean canSendChatPings(Player player) {
+        return isEnabled(player, CHAT_PINGS);
+    }
+
+    public boolean receivesChatPings(Player player) {
+        return isEnabled(player, CHAT_PING_NOTIFICATIONS);
+    }
+
+    public boolean receivesChatSounds(Player player) {
+        return isEnabled(player, CHAT_SOUNDS);
     }
 
     public UUID getPlayerUUID(Player player) {

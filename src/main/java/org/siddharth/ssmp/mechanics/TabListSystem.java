@@ -1,11 +1,3 @@
-
-/*
- * Siddy's Simple Plugin©
- * Copyright © 2026 Siddharth C
- * Licensed under the MIT License.
- *
- * This class is part of SSMP.
- */
 package org.siddharth.ssmp.mechanics;
 
 import org.bukkit.Bukkit;
@@ -41,6 +33,10 @@ public class TabListSystem implements Listener {
     }
 
     public void start() {
+        if (updateTask != null) {
+            return;
+        }
+
         updateTask = Bukkit.getScheduler().runTaskTimer(
                 plugin,
                 this::updateAll,
@@ -58,6 +54,12 @@ public class TabListSystem implements Listener {
 
     public void reloadAnimations() {
         animations.load();
+        updateAll();
+    }
+
+    public void reload() {
+        animations.load();
+        updateAll();
     }
 
     public void updateAll() {
@@ -98,22 +100,38 @@ public class TabListSystem implements Listener {
                 true
         );
 
+        List<String> headerLines = plugin.getConfig().getStringList(
+                "modules.tablist.header.lines"
+        );
+
+        List<String> footerLines = plugin.getConfig().getStringList(
+                "modules.tablist.footer.lines"
+        );
+
+        if (headerLines.isEmpty()) {
+            headerLines = List.of(
+                    "&8&m--------------------------------",
+                    "<title_shine>",
+                    "&7Welcome, &f%player_name%",
+                    "&7Online: &a%online%&7/&a%max_players%",
+                    ""
+            );
+        }
+
+        if (footerLines.isEmpty()) {
+            footerLines = List.of(
+                    "&7Ping: &f%ping%ms",
+                    "&7Made with <rainbow_heart> by Siddy!",
+                    "&8&m--------------------------------"
+            );
+        }
+
         String header = headerEnabled
-                ? formatLines(
-                plugin.getConfig().getStringList(
-                        "modules.tablist.header.lines"
-                ),
-                player
-        )
+                ? formatLines(headerLines, player)
                 : "";
 
         String footer = footerEnabled
-                ? formatLines(
-                plugin.getConfig().getStringList(
-                        "modules.tablist.footer.lines"
-                ),
-                player
-        )
+                ? formatLines(footerLines, player)
                 : "";
 
         String playerFormat = plugin.getConfig().getString(
@@ -121,10 +139,7 @@ public class TabListSystem implements Listener {
                 "%player_prefix%%player_nickname%%player_suffix%"
         );
 
-        String playerListName = format(
-                playerFormat,
-                player
-        );
+        String playerListName = format(playerFormat, player);
 
         player.setPlayerListHeader(header);
         player.setPlayerListFooter(footer);
@@ -145,9 +160,7 @@ public class TabListSystem implements Listener {
         StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < lines.size(); i++) {
-            result.append(
-                    format(lines.get(i), player)
-            );
+            result.append(format(lines.get(i), player));
 
             if (i < lines.size() - 1) {
                 result.append("\n");
@@ -187,21 +200,15 @@ public class TabListSystem implements Listener {
                 .replace("%player_suffix%", suffix)
                 .replace(
                         "%online%",
-                        String.valueOf(
-                                Bukkit.getOnlinePlayers().size()
-                        )
+                        String.valueOf(Bukkit.getOnlinePlayers().size())
                 )
                 .replace(
                         "%max_players%",
-                        String.valueOf(
-                                Bukkit.getMaxPlayers()
-                        )
+                        String.valueOf(Bukkit.getMaxPlayers())
                 )
                 .replace(
                         "%ping%",
-                        String.valueOf(
-                                player.getPing()
-                        )
+                        String.valueOf(player.getPing())
                 );
 
         return ChatColor.translateAlternateColorCodes('&', text)

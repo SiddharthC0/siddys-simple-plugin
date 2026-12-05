@@ -36,7 +36,7 @@ public class SubShop implements Listener {
     private static final int[] LAYOUT_2 = {12, 14};
     private static final int[] LAYOUT_3 = {11, 13, 15};
     private static final int[] LAYOUT_4 = {10, 12, 14, 16};
-    private static final int[] LAYOUT_5 = {9, 11, 13, 15, 17};
+    private static final int[] LAYOUT_5 = {9, 10, 11, 12, 13};
 
     private final ShopSystem shop;
     private final ShopSystemGUI gui;
@@ -353,11 +353,9 @@ public class SubShop implements Listener {
                     continue;
                 }
 
-                Material material = shop.getMaterial(
-                        data.getString(path + ".material", "CHEST")
+                Material material = shop.getCategoryMaterial(
+                        categoryPath + "." + id
                 );
-
-                if (material == null) material = Material.CHEST;
 
                 String name = data.getString(
                         path + ".name",

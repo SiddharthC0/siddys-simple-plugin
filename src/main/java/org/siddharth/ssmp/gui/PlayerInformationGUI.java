@@ -1,4 +1,3 @@
-
 package org.siddharth.ssmp.gui;
 
 import io.papermc.paper.dialog.Dialog;
@@ -44,20 +43,29 @@ public class PlayerInformationGUI implements Listener {
 
         buttons.add(createButton(viewer, "Notifications", () ->
                 openCategory(viewer, "Notifications", List.of(
-                        createToggleButton(viewer, "Chat pings", "notifications.chat-pings")
+                        createToggleButton(
+                                viewer,
+                                "Chat Ping Notifications",
+                                PlayerInformationSystem.CHAT_PING_NOTIFICATIONS
+                        )
                 ))
         ));
 
         buttons.add(createButton(viewer, "Chat", () ->
                 openCategory(viewer, "Chat", List.of(
-                        createToggleButton(viewer, "Chat enabled", "chat.enabled"),
-                        createToggleButton(viewer, "Show nicknames", "chat.show-nicknames"),
-                        createToggleButton(viewer, "Chat pings", "chat.pings")
+                        createToggleButton(viewer, "Chat Enabled", "chat.enabled"),
+                        createToggleButton(viewer, "Show Nicknames", "chat.show-nicknames"),
+                        createToggleButton(
+                                viewer,
+                                "Send Chat Pings",
+                                PlayerInformationSystem.CHAT_PINGS
+                        ),
+                        createToggleButton(
+                                viewer,
+                                "Chat Sounds",
+                                PlayerInformationSystem.CHAT_SOUNDS
+                        )
                 ))
-        ));
-
-        buttons.add(createButton(viewer, "Social", () ->
-                openCategory(viewer, "Social", List.of())
         ));
 
         if (playerInfo.hasBounties()) {
