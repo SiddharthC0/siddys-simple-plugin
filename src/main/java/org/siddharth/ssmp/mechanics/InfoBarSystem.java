@@ -272,7 +272,7 @@ public final class InfoBarSystem implements Listener {
         values.put("%world%", player.getWorld().getName());
         values.put("%world_time%", formatWorldTime(player.getWorld().getTime()));
         values.put("%weather%", getWeather(player));
-        values.put("%biome%", player.getLocation().getBlock().getBiome().name());
+        values.put("%biome%", player.getLocation().getBlock().getBiome().getKey().asString());
         values.put("%x%", String.valueOf(player.getLocation().getBlockX()));
         values.put("%y%", String.valueOf(player.getLocation().getBlockY()));
         values.put("%z%", String.valueOf(player.getLocation().getBlockZ()));

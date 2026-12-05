@@ -1,4 +1,5 @@
 items:
+  # Navigation & Utility
   COMPASS:
     buy: 100
     sell: 35
@@ -17,6 +18,11 @@ items:
   LEAD:
     buy: 60
     sell: 22
+  BUNDLE:
+    buy: 150
+    sell: 55
+
+  # Buckets
   BUCKET:
     buy: 50
     sell: 18
@@ -32,18 +38,65 @@ items:
   POWDER_SNOW_BUCKET:
     buy: 90
     sell: 35
-  BUNDLE:
-    buy: 150
-    sell: 55
+
+  # Combat & Weapons
+  TRIDENT:
+    buy: 1500
+    sell: 600
+  BOW:
+    buy: 200
+    sell: 70
+  CROSSBOW:
+    buy: 300
+    sell: 110
+  ARROW:
+    buy: 5
+    sell: 1
+  SPECTRAL_ARROW:
+    buy: 12
+    sell: 4
+  TIPPED_ARROW:
+    buy: 20
+    sell: 7
+  SHIELD:
+    buy: 250
+    sell: 90
+  FLINT_AND_STEEL:
+    buy: 80
+    sell: 28
+
+  # Special & Rare
   ELYTRA:
     buy: 8000
     sell: 3500
-  FIREWORK_ROCKET:
-    buy: 30
-    sell: 10
   TOTEM_OF_UNDYING:
     buy: 2000
     sell: 900
+  TURTLE_HELMET:
+    buy: 400
+    sell: 150
+
+  # Horse Equipment
+  SADDLE:
+    buy: 200
+    sell: 80
+  HORSE_ARMOR_LEATHER:
+    buy: 100
+    sell: 35
+  HORSE_ARMOR_IRON:
+    buy: 200
+    sell: 75
+  HORSE_ARMOR_GOLD:
+    buy: 180
+    sell: 65
+  HORSE_ARMOR_DIAMOND:
+    buy: 600
+    sell: 220
+
+  # Consumables & Misc
+  FIREWORK_ROCKET:
+    buy: 30
+    sell: 10
   INK_SAC:
     buy: 20
     sell: 7
@@ -65,24 +118,3 @@ items:
   BONE:
     buy: 20
     sell: 7
-  SADDLE:
-    buy: 200
-    sell: 80
-  HORSE_ARMOR_LEATHER:
-    buy: 100
-    sell: 35
-  HORSE_ARMOR_IRON:
-    buy: 200
-    sell: 75
-  HORSE_ARMOR_GOLD:
-    buy: 180
-    sell: 65
-  HORSE_ARMOR_DIAMOND:
-    buy: 600
-    sell: 220
-  TURTLE_HELMET:
-    buy: 400
-    sell: 150
-  TRIDENT:
-    buy: 1500
-    sell: 600

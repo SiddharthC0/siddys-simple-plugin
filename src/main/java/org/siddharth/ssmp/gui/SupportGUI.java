@@ -115,33 +115,98 @@ public final class SupportGUI {
         return pages;
     }
 
+
     private String formatMarkdown(String line) {
         String text = line;
+        String baseColor = ChatColor.WHITE.toString();
 
+        // Headings
         if (text.startsWith("### ")) {
-            text = ChatColor.AQUA + "" + ChatColor.BOLD + text.substring(4);
+            baseColor = ChatColor.YELLOW.toString();
+            text = text.substring(4);
         } else if (text.startsWith("## ")) {
-            text = ChatColor.DARK_AQUA + "" + ChatColor.BOLD + text.substring(3);
+            baseColor = ChatColor.AQUA.toString();
+            text = text.substring(3);
         } else if (text.startsWith("# ")) {
-            text = ChatColor.DARK_AQUA + "" + ChatColor.BOLD + text.substring(2);
+            baseColor = ChatColor.GOLD.toString();
+            text = text.substring(2);
         }
 
+        // Horizontal separators
+        if (text.trim().equals("---")) {
+            return ChatColor.DARK_GRAY + "━━━━━━━━━━━━━━━━";
+        }
+
+        // Lists
         if (text.startsWith("- ") || text.startsWith("* ")) {
-            text = "• " + text.substring(2);
+            text = ChatColor.GRAY + "• "
+                    + ChatColor.WHITE + text.substring(2);
         }
 
-        Pattern boldPattern = Pattern.compile("\\*\\*(.+?)\\*\\*");
-        Matcher boldMatcher = boldPattern.matcher(text);
-        text = boldMatcher.replaceAll(ChatColor.BOLD + "$1" + ChatColor.RESET);
+        // Numbered lists
+        else if (text.matches("^\\d+\\. .*")) {
+            text = ChatColor.GRAY + text.replaceFirst(
+                    "^(\\d+\\.)", "$1"
+            ) + ChatColor.WHITE;
+        }
 
-        Pattern italicPattern = Pattern.compile("\\*(.+?)\\*");
-        Matcher italicMatcher = italicPattern.matcher(text);
-        text = italicMatcher.replaceAll(ChatColor.ITALIC + "$1" + ChatColor.RESET);
+        text = ChatColor.translateAlternateColorCodes('&', text);
 
-        Pattern codePattern = Pattern.compile("`(.+?)`");
-        Matcher codeMatcher = codePattern.matcher(text);
-        text = codeMatcher.replaceAll(ChatColor.GRAY + "$1" + ChatColor.RESET);
+        StringBuilder result = new StringBuilder(baseColor);
 
-        return ChatColor.translateAlternateColorCodes('&', text);
+        Pattern pattern = Pattern.compile(
+                "\\[([^\\]]+)]\\(([^)]+)\\)" +
+                        "|\\*\\*(.+?)\\*\\*" +
+                        "|\\*(.+?)\\*" +
+                        "|`([^`]+)`"
+        );
+
+        Matcher matcher = pattern.matcher(text);
+        int lastEnd = 0;
+
+        while (matcher.find()) {
+            result.append(text, lastEnd, matcher.start());
+
+            if (matcher.group(1) != null) {
+                // Markdown link: display its label and destination
+                result.append(ChatColor.AQUA)
+                        .append(ChatColor.UNDERLINE)
+                        .append(matcher.group(1))
+                        .append(ChatColor.DARK_GRAY)
+                        .append(" (")
+                        .append(matcher.group(2))
+                        .append(")")
+                        .append(baseColor);
+
+            } else if (matcher.group(3) != null) {
+                // Bold
+                result.append(ChatColor.BOLD)
+                        .append(matcher.group(3))
+                        .append(ChatColor.RESET)
+                        .append(baseColor);
+
+            } else if (matcher.group(4) != null) {
+                // Ilalic
+                result.append(ChatColor.ITALIC)
+                        .append(matcher.group(4))
+                        .append(ChatColor.RESET)
+                        .append(baseColor);
+
+            } else if (matcher.group(5) != null) {
+                // Inline code
+                result.append(ChatColor.DARK_AQUA)
+                        .append(matcher.group(5))
+                        .append(ChatColor.RESET)
+                        .append(baseColor);
+            }
+
+            lastEnd = matcher.end();
+        }
+
+        result.append(text.substring(lastEnd));
+        result.append(ChatColor.RESET);
+
+        return result.toString();
     }
+
 }

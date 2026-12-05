@@ -15,8 +15,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 public class RankCommands implements CommandExecutor, TabCompleter {
+
     private final RankSystem ranks;
     private final PermissionSystem permissions;
 
@@ -26,18 +28,19 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     private static final String INFO = ChatColor.GRAY + "";
 
     public RankCommands(RankSystem ranks, PermissionSystem permissions) {
-        this.ranks = ranks;
-        this.permissions = permissions;
+        this.ranks = Objects.requireNonNull(ranks, "RankSystem cannot be null");
+        this.permissions = Objects.requireNonNull(permissions, "PermissionSystem cannot be null");
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+
         if (!(sender instanceof Player player)) {
             sender.sendMessage(ERROR + "Only players can use rank commands.");
             return true;
         }
 
-        if (ranks == null || permissions == null) {
+        if (!isAvailable()) {
             player.sendMessage(ERROR + "The rank system is currently unavailable.");
             return true;
         }
@@ -74,6 +77,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void listRanks(Player player) {
+
         List<String> rankList = ranks.getRanks();
 
         player.sendMessage(PREFIX + ChatColor.WHITE + "Available Ranks");
@@ -95,6 +99,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void createRank(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.create")) {
             return;
         }
@@ -136,6 +141,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void deleteRank(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.delete")) {
             return;
         }
@@ -167,6 +173,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void giveRank(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.give")) {
             return;
         }
@@ -206,6 +213,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void removeRank(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.remove")) {
             return;
         }
@@ -233,6 +241,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void setPrefix(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.setprefix")) {
             return;
         }
@@ -265,6 +274,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void setSuffix(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.setsuffix")) {
             return;
         }
@@ -297,6 +307,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void setName(Player player, String[] args) {
+
         if (!requirePermission(player, "ssmp.rank.setname")) {
             return;
         }
@@ -329,6 +340,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void rankInfo(Player player, String[] args) {
+
         if (args.length < 2) {
             usage(player, "/rank info <rank>");
             return;
@@ -351,7 +363,12 @@ public class RankCommands implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (!(sender instanceof Player player) || !hasPermission(player, "ssmp.rank.use")) {
+
+        if (!(sender instanceof Player player) || !isAvailable()) {
+            return List.of();
+        }
+
+        if (!hasPermission(player, "ssmp.rank.use")) {
             return List.of();
         }
 
@@ -362,6 +379,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
         List<String> suggestions = new ArrayList<>();
 
         if (args.length == 1) {
+
             addSubcommand(suggestions, player, "list", "ssmp.rank.use");
             addSubcommand(suggestions, player, "create", "ssmp.rank.create");
             addSubcommand(suggestions, player, "delete", "ssmp.rank.delete");
@@ -371,11 +389,15 @@ public class RankCommands implements CommandExecutor, TabCompleter {
             addSubcommand(suggestions, player, "setsuffix", "ssmp.rank.setsuffix");
             addSubcommand(suggestions, player, "setname", "ssmp.rank.setname");
             addSubcommand(suggestions, player, "info", "ssmp.rank.use");
+
         } else if (args.length == 2) {
+
             String subcommand = args[0].toLowerCase(Locale.ROOT);
 
             switch (subcommand) {
+
                 case "delete", "setprefix", "setsuffix", "setname", "info" -> {
+
                     String permission = switch (subcommand) {
                         case "delete" -> "ssmp.rank.delete";
                         case "setprefix" -> "ssmp.rank.setprefix";
@@ -388,7 +410,9 @@ public class RankCommands implements CommandExecutor, TabCompleter {
                         addRanks(suggestions);
                     }
                 }
+
                 case "give", "remove" -> {
+
                     String permission = subcommand.equals("give")
                             ? "ssmp.rank.give"
                             : "ssmp.rank.remove";
@@ -397,10 +421,13 @@ public class RankCommands implements CommandExecutor, TabCompleter {
                         addOnlinePlayers(suggestions);
                     }
                 }
+
                 default -> {
                 }
             }
+
         } else if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
+
             if (hasPermission(player, "ssmp.rank.give")) {
                 addRanks(suggestions);
             }
@@ -410,12 +437,14 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void addSubcommand(List<String> suggestions, Player player, String subcommand, String permission) {
+
         if (hasPermission(player, permission)) {
             suggestions.add(subcommand);
         }
     }
 
     private void addRanks(List<String> suggestions) {
+
         List<String> availableRanks = ranks.getRanks();
 
         if (availableRanks == null) {
@@ -430,26 +459,38 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void addOnlinePlayers(List<String> suggestions) {
+
         for (Player online : Bukkit.getOnlinePlayers()) {
             suggestions.add(online.getName());
         }
     }
 
     private List<String> filterSuggestions(List<String> suggestions, String input) {
+
         String prefix = input.toLowerCase(Locale.ROOT);
 
         return suggestions.stream()
                 .filter(suggestion -> suggestion.toLowerCase(Locale.ROOT).startsWith(prefix))
                 .distinct()
-                .sorted(Comparator.comparing(String::toLowerCase))
+                .sorted(Comparator.comparing(s -> s.toLowerCase(Locale.ROOT)))
                 .toList();
     }
 
+    private boolean isAvailable() {
+        return ranks != null && permissions != null;
+    }
+
     private boolean hasPermission(Player player, String permission) {
+
+        if (!isAvailable()) {
+            return false;
+        }
+
         return permissions.hasPermission(player, permission);
     }
 
     private boolean requirePermission(Player player, String permission) {
+
         if (hasPermission(player, permission)) {
             return true;
         }
@@ -463,6 +504,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private String normalizeRank(String rank) {
+
         if (rank == null) {
             return "";
         }
@@ -471,6 +513,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private String joinArguments(String[] args, int start) {
+
         if (args == null || start >= args.length) {
             return "";
         }
@@ -478,6 +521,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
         StringBuilder result = new StringBuilder();
 
         for (int i = start; i < args.length; i++) {
+
             if (i > start) {
                 result.append(" ");
             }
@@ -489,6 +533,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void usage(Player player, String usage) {
+
         player.sendMessage(ERROR + "Incorrect command usage.");
         player.sendMessage(ChatColor.YELLOW + "The correct usage for the command is: " + ChatColor.WHITE + usage);
     }
@@ -506,6 +551,7 @@ public class RankCommands implements CommandExecutor, TabCompleter {
     }
 
     private void sendHelp(Player player) {
+
         player.sendMessage(PREFIX + ChatColor.WHITE + "Rank Commands");
 
         if (hasPermission(player, "ssmp.rank.use")) {

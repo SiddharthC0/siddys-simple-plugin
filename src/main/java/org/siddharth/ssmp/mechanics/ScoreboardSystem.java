@@ -69,7 +69,7 @@ public class ScoreboardSystem implements Listener {
         scoreboardFolder = new File(plugin.getDataFolder(), "scoreboard");
         configFile = new File(scoreboardFolder, "config.yml");
 
-        createConfig();
+        loadConfig();
 
         animations = new ScoreboardAnimations(plugin, scoreboardFolder);
 
@@ -92,16 +92,20 @@ public class ScoreboardSystem implements Listener {
         return playerInformationSystem == null || playerInformationSystem.isEnabled(player, SETTING);
     }
 
-    private void createConfig() {
-        if (!scoreboardFolder.exists()) {
-            scoreboardFolder.mkdirs();
+
+
+    private void loadConfig() {
+        if (!scoreboardFolder.exists() && !scoreboardFolder.mkdirs()) {
+            throw new RuntimeException("Could not create scoreboard directory.");
         }
 
         if (!configFile.exists()) {
             try {
-                configFile.createNewFile();
+                if (!configFile.createNewFile()) {
+                    throw new IOException("Could not create scoreboard config.");
+                }
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                throw new RuntimeException("Could not create scoreboard config.", e);
             }
         }
 
@@ -110,6 +114,7 @@ public class ScoreboardSystem implements Listener {
         config.addDefault("enabled", true);
         config.addDefault("update_ticks", 2);
         config.addDefault("title", "<title_shine>");
+
         config.addDefault("lines.1", "&7Welcome, &f%player%");
         config.addDefault("lines.2", "");
         config.addDefault("lines.3", "&fBalance: &a$%ssmp_balance%");
@@ -125,9 +130,11 @@ public class ScoreboardSystem implements Listener {
         try {
             config.save(configFile);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Could not save scoreboard config.", e);
         }
     }
+
+
 
     private void loadValues() {
         titleTemplate = config.getString("title", "&6&lSSMP");
@@ -149,15 +156,8 @@ public class ScoreboardSystem implements Listener {
     }
 
     public void start() {
-        if (updateTask != null || !config.getBoolean("enabled", true)) {
-            return;
-        }
-
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            refreshPlayer(player);
-        }
-
-        updateTask = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 0L, updateTicks);
+        if (updateTask != null || !config.getBoolean("enabled", true)) {return;}
+        updateTask = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1L, updateTicks);
     }
 
     public void stop() {
@@ -173,18 +173,16 @@ public class ScoreboardSystem implements Listener {
         boards.clear();
     }
 
+
     public void reload() {
         stop();
-
-        config = YamlConfiguration.loadConfiguration(configFile);
-
+        loadConfig();
         animations.load();
         loadValues();
-
         placeholderMethod = null;
-
         start();
     }
+
 
     private void tick() {
         ticks += updateTicks;

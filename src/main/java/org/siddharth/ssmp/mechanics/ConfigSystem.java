@@ -2,7 +2,6 @@
 package org.siddharth.ssmp.mechanics;
 
 import io.papermc.paper.dialog.Dialog;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
@@ -16,7 +15,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.siddharth.ssmp.SiddysSimplePlugin;
-import io.papermc.paper.command.brigadier.BasicCommand;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -61,23 +59,9 @@ public final class ConfigSystem implements Listener {
     public ConfigSystem(SiddysSimplePlugin plugin) {
         this.plugin = plugin;
 
+        // Register the listener for this ConfigSystem instance.
+        // This is safe during module reloads.
         Bukkit.getPluginManager().registerEvents(this, plugin);
-
-        plugin.getLifecycleManager().registerEventHandler(
-                LifecycleEvents.COMMANDS,
-                event -> event.registrar().register(
-                        "configp",
-                        "Opens the SSMP module configuration menu.",
-                        (sender, args) -> {
-                            if (!(sender.getSender() instanceof Player player)) {
-                                sender.getSender().sendMessage("Only players can use this command.");
-                                return;
-                            }
-
-                            openMenu(player);
-                        }
-                )
-        );
     }
 
     public void openMenu(Player player) {

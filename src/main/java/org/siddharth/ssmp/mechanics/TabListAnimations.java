@@ -106,8 +106,10 @@ public class TabListAnimations {
         YamlConfiguration defaults = new YamlConfiguration();
 
         defaults.set("settings.default_speed", 4);
+
         defaults.set("animations.rainbow_heart", rainbowHeart());
-        defaults.set("animations.title_shine", titleShine("SSMP Tablist"));
+        defaults.set("animations.title_shine", titleShine("Siddy's Default Tablist"));
+        defaults.set("animations.siddys_default_tablist", defaultTablist());
 
         try {
             file.getParentFile().mkdirs();
@@ -117,6 +119,23 @@ public class TabListAnimations {
                     "Could not write tablist animations.yml: " + e.getMessage()
             );
         }
+    }
+
+    private List<String> defaultTablist() {
+        List<String> frames = new ArrayList<>();
+
+        String[] colors = {
+                "&b", "&3", "&b", "&f",
+                "&b", "&3", "&b", "&f"
+        };
+
+        for (String color : colors) {
+            frames.add(
+                    color + "&lSIDDY'S SIMPLE PLUGIN"
+            );
+        }
+
+        return frames;
     }
 
     private List<String> rainbowHeart() {

@@ -1,66 +1,170 @@
+
 package org.siddharth.ssmp.chat;
+
 import net.md_5.bungee.api.chat.BaseComponent;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.siddharth.ssmp.SiddysSimplePlugin;
-import org.siddharth.ssmp.mechanics.SoundSystem;
+import org.siddharth.ssmp.mechanics.PlayerInformationSystem;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import java.util.Collection;
+import java.util.List;
+import java.util.Locale;
+
 public class ChatDelivery {
+
     private final SiddysSimplePlugin plugin;
     private final ChatConfig config;
-    private final SoundSystem sounds;
-    public ChatDelivery(SiddysSimplePlugin plugin, ChatConfig config, SoundSystem sounds) {
+
+    private PlayerInformationSystem playerInfo;
+
+    public ChatDelivery(SiddysSimplePlugin plugin, ChatConfig config) {
         this.plugin = plugin;
         this.config = config;
-        this.sounds = sounds;
     }
 
-    public void deliver(Player sender, Collection<Player> recipients, BaseComponent[] message) {
-        if (message == null) {
+    public void setPlayerInformationSystem(PlayerInformationSystem playerInfo) {
+        this.playerInfo = playerInfo;
+    }
+
+    public void deliver(
+            Player sender,
+            Collection<Player> recipients,
+            BaseComponent[] message
+    ) {
+        deliver(sender, recipients, message, List.of());
+    }
+
+    public void deliver(
+            Player sender,
+            Collection<Player> recipients,
+            BaseComponent[] message,
+            Collection<Player> mentionedPlayers
+    ) {
+        if (message == null || recipients == null) {
             return;
         }
 
-        String consoleMessage = BaseComponent.toLegacyText(message);
-        plugin.getLogger().info(consoleMessage);
+        plugin.getLogger().info(BaseComponent.toLegacyText(message));
 
-        if (recipients == null) {
-            return;
-        }
+        boolean skipDisconnected = config.getDelivery()
+                .getBoolean("skip-disconnected", true);
 
-        boolean skipDisconnected = config.getDelivery().getBoolean("skip-disconnected", true);
+        boolean pingsEnabled = config.getDelivery()
+                .getBoolean("pings.enabled", true);
+
+        boolean senderCanPing = playerInfo == null
+                || playerInfo.isEnabled(sender, "chat.pings");
+
+        boolean soundsEnabled = config.getDelivery()
+                .getBoolean("sounds.enabled", true);
+
+        boolean pingsAllowed = pingsEnabled && senderCanPing;
 
         for (Player recipient : recipients) {
             if (recipient == null) {
                 continue;
-            } else if (skipDisconnected && !recipient.isOnline()) {
+            }
+
+            if (skipDisconnected && !recipient.isOnline()) {
                 continue;
             }
 
             try {
                 recipient.spigot().sendMessage(message);
 
-                if (config.getDelivery().getBoolean("sounds.enabled", true)) {
-                    boolean excludeSender = config.getDelivery().getBoolean("sounds.exclude-sender", false);
+                boolean isMentioned = pingsAllowed
+                        && mentionedPlayers != null
+                        && mentionedPlayers.stream().anyMatch(
+                        mentioned -> mentioned != null
+                                && mentioned.getUniqueId().equals(
+                                recipient.getUniqueId()
+                        )
+                );
 
-                    if (!excludeSender || !recipient.getUniqueId().equals(sender.getUniqueId())) {
-                        String sound = config.getDelivery().getString("sounds.name", "message");
-                        sounds.play(recipient, sound);
-                    }
+                boolean receivesPing = isMentioned
+                        && (playerInfo == null
+                        || playerInfo.isEnabled(
+                        recipient,
+                        "notifications.chat-pings"
+                ));
+
+                if (receivesPing) {
+                    playSound(
+                            recipient,
+                            config.getDelivery().getString(
+                                    "pings.sound",
+                                    "ENTITY_EXPERIENCE_ORB_PICKUP"
+                            )
+                    );
+                    continue;
                 }
+
+                boolean excludeSender = config.getDelivery()
+                        .getBoolean("sounds.exclude-sender", false);
+
+                if (soundsEnabled
+                        && (playerInfo == null
+                        || playerInfo.isEnabled(recipient, "chat.sounds"))
+                        && (!excludeSender
+                        || !recipient.getUniqueId().equals(sender.getUniqueId()))) {
+
+                    playSound(
+                            recipient,
+                            config.getDelivery().getString(
+                                    "sounds.sound",
+                                    "BLOCK_NOTE_BLOCK_PLING"
+                            )
+                    );
+                }
+
             } catch (Exception e) {
-                plugin.getLogger().warning("Could not deliver chat to " + recipient.getName() + ": " + e.getMessage());
+                plugin.getLogger().warning(
+                        "Could not deliver chat to "
+                                + recipient.getName() + ": " + e.getMessage()
+                );
             }
         }
     }
 
-    public void deliverFallback(Player sender, Collection<Player> recipients, String message) {
+
+    private void playSound(Player player, String soundName) {
+        if (soundName == null || soundName.isBlank()) {
+            return;
+        }
+
+        try {
+            Sound sound = Sound.valueOf(soundName.trim().toUpperCase(Locale.ROOT));
+            player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
+        } catch (IllegalArgumentException e) {
+            plugin.getLogger().warning("Invalid chat sound: " + soundName);
+        }
+    }
+
+
+    public void deliverFallback(
+            Player sender,
+            Collection<Player> recipients,
+            String message
+    ) {
         if (recipients == null) {
             return;
         }
+
         String fallback = "<" + sender.getName() + "> " + message;
+
         for (Player recipient : recipients) {
-            if (recipient == null || !recipient.isOnline()) {continue;}
-            try {recipient.sendMessage(fallback);} catch (Exception e) {
-                plugin.getLogger().warning("Could not deliver fallback chat: " + e.getMessage());
+            if (recipient == null || !recipient.isOnline()) {
+                continue;
+            }
+
+            try {
+                recipient.sendMessage(fallback);
+            } catch (Exception e) {
+                plugin.getLogger().warning(
+                        "Could not deliver fallback chat: " + e.getMessage()
+                );
             }
         }
     }
