@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "org.siddharth"
-version = "6.0.0"
+version = "7.0.0"
 
 base {
     archivesName.set("SiddysSimplePlugin")
@@ -30,7 +30,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
     compileOnly("me.clip:placeholderapi:2.11.7")
     compileOnly("com.github.milkbowl:VaultAPI:1.7.1")
     compileOnly("org.apache.logging.log4j:log4j-core:2.19.0")
@@ -39,8 +39,8 @@ dependencies {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 
     withSourcesJar()
     withJavadocJar()
