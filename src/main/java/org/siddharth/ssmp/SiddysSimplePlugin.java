@@ -38,12 +38,11 @@ import org.siddharth.ssmp.moderation.ModerationSystem;
 import org.siddharth.ssmp.moderation.ModerationCommands;
 import org.siddharth.ssmp.information.SupportMain;
 import org.siddharth.ssmp.economy.playerShopSystem;
-import org.siddharth.ssmp.gui.ShopSystemGUI;
 import org.siddharth.ssmp.api.SiddyAPI;
 
 // Utility files
 import org.siddharth.ssmp.util.CoreUtilMethods;
-import org.siddharth.ssmp.commands.LegacyCommandAdapter;
+
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.command.CommandExecutor;
 
@@ -112,6 +111,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
     public CoreUtilMethods getCore() {return core;}
 
 
+    /*Registers config commands */
     private void registerConfigCommand() {
 
         getLifecycleManager().registerEventHandler(
@@ -458,11 +458,13 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         registerCommands();
 
         // configure this message if you want
-        getLogger().info("Enabled plugin version "+version);
+        getLogger().info("**************************************************");
+        getLogger().info("Enabled "+plugin_name+"plugin version "+version);
         getLogger().info("By "+creator_name);
         getLogger().info("Code "+code_name+" Release "+full_name);
         getLogger().info("Join our discord to find problems and new releases right before they even release!");
         getLogger().info("Join now at https://discord.gg/ZMzrxAUxRb");
+        getLogger().info("**************************************************");
     }
 
     // uhh this method was added for that hot reloading thing... Because we wanna hot reload some time in the near future, ts, it REQUIRED.
