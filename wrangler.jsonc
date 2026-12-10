@@ -2,7 +2,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "siddys-simple-plugin",
-  "main": "./workers.js",
+  "main": "./assets/js/worker.js",
   "compatibility_date": "2026-12-10",
 
   "assets": {
@@ -16,8 +16,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "YOUR_D1_DATABASE_NAME",
-      "database_id": "YOUR_D1_DATABASE_ID"
+      "database_name": "siddys-simple-reviews",
+      "database_id": "62c2033b-4e1b-4531-8b11-3f493b2235d2"
     }
   ]
 }
