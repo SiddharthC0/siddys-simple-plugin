@@ -4,13 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0e14">
-  <meta name="description" content="Siddy's Simple Plugin — a beginner-friendly, quick and powerful way to set up a big SMP.">
+  <meta name="description" content="Siddy's Simple Plugin is a beginner-friendly, quick and powerful way to set up a big SMP. While providing cool features, it also makes sure that your experience is FLAWLESS.">
   <title>Siddy's Simple Plugin</title>
-  <link rel="icon" type="image/png" href="external-textures/toasty-rem.png">
+  <link rel="icon" type="image/png" href="external-textures/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <meta property="og:title" content="Siddy's Simple Plugin">
+<meta property="og:description" content="Siddy's Simple Plugin is a beginner-friendly, quick and powerful way to set up a big SMP. While providing cool features, it also makes sure that your experience is FLAWLESS.">
+<meta property="og:image" content="external-textures/logo.png">
+<meta property="og:url" content="https://siddys-simple-plugin.siddy0060.workers.dev">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
@@ -197,7 +205,7 @@
   <div class="review-layout">
     <form class="review-form" id="review-form">
       <h3>Leave a review</h3>
-      <p>Your review will appear after moderation.</p>
+      <p>Whatever you write will only be in effect after its approved. Will also approve baddest of bad reviews!</p>
 
       <label for="review-name">Display name</label>
       <input id="review-name" name="name" maxlength="32" required placeholder="Your name">
@@ -210,7 +218,7 @@
       </div>
 
       <input type="hidden" id="review-rating" value="5">
-      <textarea id="review-comment" maxlength="1000" minlength="10" required placeholder="Tell us what you think about SSMP..."></textarea>
+      <textarea id="review-comment" maxlength="1000" minlength="10" required placeholder="Write whatever cruel stuff you want to, it helps!"></textarea>
 
       <input class="review-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -221,13 +229,28 @@
     <div class="review-display">
       <div class="review-summary">
         <strong id="review-average">—</strong>
-        <span class="review-summary-stars">★★★★★</span>
+        <span
+  class="review-summary-stars"
+  id="review-summary-stars"
+  aria-label="No ratings yet"
+></span>
         <small id="review-count">Loading reviews...</small>
       </div>
 
       <div id="review-list" class="review-list">
         <p>Loading community reviews...</p>
       </div>
+      <div class="review-pagination">
+  <small id="review-showing"></small>
+  <button
+    type="button"
+    id="load-more-reviews"
+    class="show-more-reviews"
+    hidden
+  >
+    Load 5 more reviews
+  </button>
+</div>
     </div>
   </div>
 

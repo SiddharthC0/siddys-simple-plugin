@@ -23,27 +23,44 @@ export default {
             const url = new URL(request.url);
 
             if (url.pathname === "/api/reviews" && request.method === "GET") {
+                const requestedLimit = Number(url.searchParams.get("limit") || 5);
+                const requestedOffset = Number(url.searchParams.get("offset") || 0);
+
+                const limit = Number.isInteger(requestedLimit)
+                    ? Math.max(1, Math.min(requestedLimit, 20))
+                    : 5;
+
+                const offset = Number.isSafeInteger(requestedOffset)
+                    ? Math.max(0, requestedOffset)
+                    : 0;
+
                 const [reviews, stats] = await Promise.all([
                     env.DB.prepare(`
                         SELECT name, rating, comment, created_at
                         FROM reviews
                         WHERE approved = 1
                         ORDER BY created_at DESC
-                        LIMIT 50
-                    `).all(),
+                        LIMIT ? OFFSET ?
+                    `).bind(limit, offset).all(),
 
                     env.DB.prepare(`
-                        SELECT COUNT(*) AS total,
-                        ROUND(AVG(rating), 1) AS average
+                        SELECT
+                            COUNT(*) AS total,
+                            ROUND(AVG(rating), 1) AS average
                         FROM reviews
                         WHERE approved = 1
                     `).first()
                 ]);
 
+                const total = Number(stats.total || 0);
+
                 return json({
                     reviews: reviews.results,
-                    total: stats.total,
-                    average: stats.average
+                    total,
+                    average: stats.average,
+                    offset,
+                    limit,
+                    hasMore: offset + reviews.results.length < total
                 });
             }
 
