@@ -18,6 +18,11 @@
       "binding": "DB",
       "database_name": "siddys-simple-reviews",
       "database_id": "62c2033b-4e1b-4531-8b11-3f493b2235d2"
+    },
+    {
+      "binding": "TELEMETRY_DB",
+      "database_name": "siddys-simple-telemetry",
+      "database_id": "2dcbaffb-c452-4248-a04d-b4cd20c6b486"
     }
   ]
 }

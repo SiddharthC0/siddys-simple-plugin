@@ -1,7 +1,7 @@
 name: SiddysSimplePlugin
-version: 6.0.0
+version: 8.0.0
 main: org.siddharth.ssmp.SiddysSimplePlugin
-description: Siddys Simple Plugin 7.0.0 | B.I.C.
+description: Siddys Simple Plugin 8.0.0 | B.I.C.
 author: Siddy
 api-version: '1.21.8'
 website: https://github.com/SiddharthC0/siddys-simple-plugin

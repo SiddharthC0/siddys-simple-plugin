@@ -335,6 +335,7 @@ public class ChatMessageBuilder {
             ).invoke(null, player, text);
 
         } catch (Exception e) {
+            plugin.reportException(e);
             plugin.getLogger().warning(
                     "PlaceholderAPI expansion failed: " + e.getMessage()
             );

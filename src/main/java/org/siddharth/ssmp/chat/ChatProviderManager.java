@@ -71,6 +71,7 @@ public class ChatProviderManager {
         try {
             return provider.apply(player);
         } catch (Exception e) {
+            plugin.reportException(e);
             plugin.getLogger().warning("Chat provider failed: " + e.getMessage());
             return null;
         }
