@@ -318,20 +318,23 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
   color: transparent;
 }
 
+.releases-hero h1,
 .hero h1 {
   position: relative;
   isolation: isolate;
-  color: black;
+  color: rgb(171, 149, 236);
 }
 .hero h1 span {
-  color: rgb(221, 255, 135);
+  color: rgb(0, 0, 0);
 }
 
+.releases-hero h1,
 .hero h1 {
   position: relative;
   isolation: isolate;
 }
 
+.releases-hero h1::before,
 .hero h1::before {
   content: "";
   position: absolute;
@@ -345,7 +348,7 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
 
   background-image: url(./cta-inner-bg.webp);
   background-size: cover;
-  background-position: center;
+  background-position: top;
 
   border-bottom-left-radius: var(--radius);
   border-bottom-right-radius: var(--radius);
@@ -1664,4 +1667,8 @@ specialtexty::before {
     .show-more-reviews {
         transition: none;
     }
+}
+
+.releases-hero h1 span {
+  color: black;
 }
