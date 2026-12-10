@@ -1,0 +1,8 @@
+workers.js
+wrangler.jsonc
+.assetsignore
+.gitignore
+.git/
+.github/
+README.md
+LICENSE
