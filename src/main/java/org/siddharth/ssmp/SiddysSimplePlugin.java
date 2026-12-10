@@ -45,6 +45,7 @@ import org.siddharth.ssmp.util.CoreUtilMethods;
 
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.command.CommandExecutor;
+import org.siddharth.ssmp.util.TelemetryManager;
 
 public final class SiddysSimplePlugin extends JavaPlugin {
     String version = getDescription().getVersion(); // If you want to customize version of plugin, consider looking resources/plugin.yml
@@ -108,6 +109,8 @@ public final class SiddysSimplePlugin extends JavaPlugin {
     private BountyCommands bountyCommands; // BOUNTYCOMMANDS
     private HomeCommands homeCommands; // HOMECOMMANDS
     private ItemLoreSystem itemLore; // ITEMLORESYSTEM
+
+    private TelemetryManager telemetry; // TELEMETRYMANAGER
     public CoreUtilMethods getCore() {return core;}
 
 
@@ -452,16 +455,21 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         new Information(this).create();
         core = new CoreUtilMethods(this);
         createConfig();
+
+        // telemetry
+        telemetry = new TelemetryManager(this);
+        telemetry.initialize();
+
         siddyAPI = new SiddyAPI(this);
         registerConfigCommand();
         initializeModules();
         registerCommands();
 
-        // configure this message if you want
+        // config this message if you want.
         getLogger().info("**************************************************");
-        getLogger().info("Enabled "+plugin_name+"plugin version "+version);
-        getLogger().info("By "+creator_name);
-        getLogger().info("Code "+code_name+" Release "+full_name);
+        getLogger().info("Enabled " + plugin_name + " plugin version " + version);
+        getLogger().info("By " + creator_name);
+        getLogger().info("Code " + code_name + " Release " + full_name);
         getLogger().info("Join our discord to find problems and new releases right before they even release!");
         getLogger().info("Join now at https://discord.gg/ZMzrxAUxRb");
         getLogger().info("**************************************************");
@@ -480,6 +488,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         try {
             ranks = new RankSystem(this);
         } catch (Exception e) {
+            reportException(e);
             ranks = null;
             getLogger().severe("The ranks system failed to load: " + e.getMessage());
             e.printStackTrace();
@@ -495,6 +504,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().warning("The permissions failed to load becauuse ranks was null.");
             }
         } catch (Exception e) {
+            reportException(e);
             permissions = null;
             getLogger().severe("The permissions system failed to load: " + e.getMessage());
             e.printStackTrace();
@@ -509,6 +519,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().severe("Rank commands were disabled because their dependencies failed to load.");
             }
         } catch (Exception e) {
+            reportException(e);
             rankCommands = null;
             getLogger().severe("Rank commands failed to load: " + e.getMessage());
             e.printStackTrace();
@@ -518,6 +529,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         try {
             sounds = new SoundSystem(this);
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("The sounds system failed to load: " + e.getMessage());
         }
 
@@ -525,6 +537,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         try {
             nicknames = new NicknameSystem(this);
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("The nicknames system failed to load: " + e.getMessage());
         }
 
@@ -537,6 +550,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().warning("The menu system was disabled because sounds failed to load");
             }
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("The menu system failed to load: " + e.getMessage());
         }
 
@@ -544,6 +558,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         try {
             support = new SupportMain(this);
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("The support system failed to load: " + e.getMessage());
         }
 
@@ -551,6 +566,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         try {
             getServer().getPluginManager().registerEvents(new JoinMotdSystem(this), this);
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("The Join MOTD system failed to load: " + e.getMessage());
         }
 
@@ -564,6 +580,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 }
             }
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("InfoBar subsystem failed: " + e.getMessage());
         }
 
@@ -572,6 +589,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
             moderation = new ModerationSystem(this);
             moderationCommandHandler = new ModerationCommands(moderation);
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("Moderation failed to load: " + e.getMessage());
             e.printStackTrace();
         }
@@ -585,6 +603,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
             optimization = new OptimizationSystem(this);
             optimization.initialize();
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start optimization system: " + e.getMessage());
             }
@@ -598,6 +617,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().warning("Fatal fallback: menu system couldn't load because some important modules were disabled. SiddysSimplePlugin will FAIL to load...");
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start menu system: " + e.getMessage());
             }
@@ -609,6 +629,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 levels = new LevelSystem(this);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start level system: " + e.getMessage());
             }
@@ -630,6 +651,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().warning("Tablist was disabled because ranks failed to load.");
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start tablist system: " + e.getMessage());
             }
@@ -642,6 +664,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(rtp, this);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start rtp system: " + e.getMessage());
             }
@@ -657,6 +680,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 kitCommands = new KitCommands(this, kits, kitGui);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start kits system: " + e.getMessage());
             }
@@ -668,6 +692,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 nicknameCommands = new NicknameCommands(nicknames);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start nickname system: " + e.getMessage());
             }
@@ -680,6 +705,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(tpa, this);
             }
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("Failed to start TPA system: " + e.getMessage());
             e.printStackTrace();
         }
@@ -713,6 +739,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 saveConfig();
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start economy system: " + e.getMessage());
             }
@@ -729,6 +756,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().info("Shop system enabled.");
             }
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("Failed to start shop system: " + e.getMessage());
             e.printStackTrace();
         }
@@ -739,6 +767,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 itemLore = new ItemLoreSystem(this, shop);
             }
         } catch (Exception e) {
+            reportException(e);
             itemLore = null;
             getLogger().severe("Failed to start Item Lore System: " + e.getMessage());
             e.printStackTrace();
@@ -756,6 +785,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 contractCommands = new ContractCommands(contractGui);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start contracts system: " + e.getMessage());
             }
@@ -773,6 +803,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 bountyCommands = new BountyCommands(bountyGui);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start bounty system: " + e.getMessage());
             }
@@ -791,6 +822,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getLogger().warning("PInfo failed to load because its dependent module failed to load.");
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start playerinfo system: " + e.getMessage());
             }
@@ -837,6 +869,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 scoreboard.reload();
             }
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("Failed to start scoreboard system: " + e.getMessage());
         }
 
@@ -847,6 +880,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(menuItem, this);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start menu system: " + e.getMessage());
             }
@@ -859,6 +893,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(auction.getGUI(), this);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start auction system: " + e.getMessage());
             }
@@ -871,6 +906,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(enderChest, this);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start enderchest system: " + e.getMessage());
             }
@@ -885,6 +921,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 homeCommands = new HomeCommands(homes);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start homes system: " + e.getMessage());
             }
@@ -900,6 +937,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(playerShopSystem, this);
             }
         } catch (Exception e) {
+            reportException(e);
             getLogger().warning("Failed to start player shop system: " + e.getMessage());
             e.printStackTrace();
         }
@@ -911,6 +949,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 warpCommands = new WarpCommands(warps);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start warpsSystem: " + e.getMessage());
             }
@@ -942,6 +981,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 placeholders = null;
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start placeholdersSystem: " + e.getMessage());
             }
@@ -961,6 +1001,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(chat, this);
             }
         } catch (Exception e) {
+            reportException(e);
             if (debug_mode == true) {
                 getLogger().warning("Failed to start chat system: " + e.getMessage());
             }
@@ -1006,12 +1047,12 @@ public final class SiddysSimplePlugin extends JavaPlugin {
             if (levels != null) {
                 levels.save();
             }
-        } catch (Exception e) {getLogger().warning("Failed to save levels: " + e.getMessage());}
+        } catch (Exception e) {reportException(e);getLogger().warning("Failed to save levels: " + e.getMessage());}
         try {
             if (bounties != null) {
                 bounties.save();
             }
-        } catch (Exception e) {getLogger().warning("Failed to save bounties: " + e.getMessage());}
+        } catch (Exception e) {reportException(e);getLogger().warning("Failed to save bounties: " + e.getMessage());}
         if (contracts != null) {
             contracts.reload();
         }
@@ -1103,6 +1144,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
             getLogger().info(plugin_name+" modules have been reloaded.");
             return true;
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("Failed to reload " + plugin_name + " modules: " + e.getMessage());
             e.printStackTrace();
             return false;
@@ -1132,9 +1174,15 @@ public final class SiddysSimplePlugin extends JavaPlugin {
             getLogger().info(plugin_name+"'s configuration has been reloaded succesfully'");
             return true;
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("Failed to reload"+plugin_name+"configuration because of exception: " + e.getMessage());
             e.printStackTrace();
             return false;
+        }
+    }
+    public void reportException(Throwable exception) {
+        if (telemetry != null) {
+            telemetry.reportException(exception);
         }
     }
 
@@ -1168,6 +1216,9 @@ public final class SiddysSimplePlugin extends JavaPlugin {
                 "Read the documentation and please report bugs on the issue tracker.",
                 "Thank you :)"
         ));
+
+        // The most important thing on top, telemetry, because ppl just can't seem to find it (blindness IV)
+        config.addDefault("telemetry.enabled", true);
 
         // These are modules with standalone configs.
         config.setComments("modules", List.of("Use this modules section to enable and disable modules (both core and standalone) and also configure some of them..."));
@@ -1233,7 +1284,6 @@ public final class SiddysSimplePlugin extends JavaPlugin {
 
         // Homes
         config.addDefault("modules.homes.max-homes", 3);
-
         config.options().copyDefaults(true);
         saveConfig();
     }
@@ -1243,6 +1293,7 @@ public final class SiddysSimplePlugin extends JavaPlugin {
         try {
             action.run();
         } catch (Exception e) {
+            reportException(e);
             getLogger().severe("Failed to shut down " + module + ": " + e.getMessage());
             e.printStackTrace();
         }

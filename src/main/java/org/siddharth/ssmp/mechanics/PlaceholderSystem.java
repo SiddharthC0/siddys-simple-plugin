@@ -52,6 +52,7 @@ public class PlaceholderSystem {
             String value = provider.apply(player);
             return value == null ? "" : value;
         } catch (Exception e) {
+            plugin.reportException(e);
             return "";
         }
     }
@@ -270,6 +271,7 @@ public class PlaceholderSystem {
             try {
                 value = entry.getValue().apply(player);
             } catch (Exception e) {
+                plugin.reportException(e);
                 value = "";
             }
 

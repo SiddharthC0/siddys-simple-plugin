@@ -120,6 +120,9 @@ public class ChatDelivery {
                 }
 
             } catch (Exception e) {
+                plugin.reportException(e);
+                plugin.reportException(e);
+                plugin.reportException(e);
                 plugin.getLogger().warning(
                         "Could not deliver chat to "
                                 + recipient.getName() + ": " + e.getMessage()

@@ -22,6 +22,10 @@ export default {
         try {
             const url = new URL(request.url);
 
+            // ==========================================
+            // REVIEWS: GET
+            // ==========================================
+
             if (url.pathname === "/api/reviews" && request.method === "GET") {
                 const requestedLimit = Number(url.searchParams.get("limit") || 5);
                 const requestedOffset = Number(url.searchParams.get("offset") || 0);
@@ -64,6 +68,10 @@ export default {
                 });
             }
 
+            // ==========================================
+            // REVIEWS: POST
+            // ==========================================
+
             if (url.pathname === "/api/reviews" && request.method === "POST") {
                 if (request.headers.get("Origin") !== url.origin) {
                     return json({ error: "Invalid request origin." }, 403);
@@ -77,7 +85,6 @@ export default {
                     return json({ error: "Invalid request." }, 400);
                 }
 
-                // Honeypot protection
                 if (data.website) {
                     return json({ success: true });
                 }
@@ -107,14 +114,14 @@ export default {
                 const ip = request.headers.get("CF-Connecting-IP") || "unknown";
                 const ipHash = await hashIP(ip);
 
-                const limit = await env.DB.prepare(`
+                const rateLimit = await env.DB.prepare(`
                     SELECT COUNT(*) AS total
                     FROM review_rate_limits
                     WHERE ip_hash = ?
                     AND created_at > datetime('now', '-1 hour')
                 `).bind(ipHash).first();
 
-                if (limit.total >= 3) {
+                if (Number(rateLimit?.total || 0) >= 3) {
                     return json({
                         error: "Please try again later."
                     }, 429);
@@ -136,9 +143,152 @@ export default {
                 }, 201);
             }
 
+            // ==========================================
+            // TELEMETRY
+            // ==========================================
+
+            if (url.pathname === "/api/telemetry" && request.method === "POST") {
+                let data;
+
+                try {
+                    const body = await request.text();
+
+                    if (new TextEncoder().encode(body).length > 8192) {
+                        return json({ error: "Payload too large." }, 413);
+                    }
+
+                    data = JSON.parse(body);
+                } catch {
+                    return json({ error: "Invalid request." }, 400);
+                }
+
+                if (!data || typeof data !== "object" || Array.isArray(data)) {
+                    return json({ error: "Invalid payload." }, 400);
+                }
+
+                const installId = String(data.install_id || "");
+                const eventType = String(data.event_type || "");
+
+                if (
+                    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(installId) ||
+                    !["INSTALL", "ERROR"].includes(eventType)
+                ) {
+                    return json({ error: "Invalid telemetry payload." }, 400);
+                }
+
+                const pluginVersion = String(data.plugin_version || "").slice(0, 32);
+                const minecraftVersion = String(data.minecraft_version || "").slice(0, 32);
+                const javaVersion = String(data.java_version || "").slice(0, 32);
+
+                // ------------------------------------------
+                // INSTALL EVENT
+                // ------------------------------------------
+
+                if (eventType === "INSTALL") {
+                    await env.TELEMETRY_DB.prepare(`
+                        INSERT INTO INSTALLS (
+                            install_id,
+                            plugin_version,
+                            minecraft_version,
+                            java_version,
+                            first_seen,
+                            last_seen
+                        )
+                        VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                        ON CONFLICT(install_id) DO UPDATE SET
+                            plugin_version = excluded.plugin_version,
+                            minecraft_version = excluded.minecraft_version,
+                            java_version = excluded.java_version,
+                            last_seen = CURRENT_TIMESTAMP
+                    `).bind(
+                        installId,
+                        pluginVersion,
+                        minecraftVersion,
+                        javaVersion
+                    ).run();
+
+                    return json({
+                        success: true,
+                        event: "INSTALL"
+                    });
+                }
+
+                // ------------------------------------------
+                // ERROR EVENT
+                // ------------------------------------------
+
+                const exceptionType = String(data.exception_type || "").slice(0, 128);
+
+                const frames = Array.isArray(data.stack_frames)
+                    ? data.stack_frames
+                        .filter(frame =>
+                            typeof frame === "string" &&
+                            frame.startsWith("org.siddharth.ssmp.")
+                        )
+                        .slice(0, 12)
+                    : [];
+
+                if (!exceptionType || frames.length === 0) {
+                    return json({ error: "Invalid error payload." }, 400);
+                }
+
+                const installation = await env.TELEMETRY_DB.prepare(`
+                    SELECT install_id
+                    FROM INSTALLS
+                    WHERE install_id = ?
+                `).bind(installId).first();
+
+                if (!installation) {
+                    return json({ error: "Unknown installation." }, 404);
+                }
+
+                const recentErrors = await env.TELEMETRY_DB.prepare(`
+                    SELECT COUNT(*) AS total
+                    FROM ERRORS
+                    WHERE install_id = ?
+                    AND occurred_at > datetime('now', '-10 minutes')
+                `).bind(installId).first();
+
+                if (Number(recentErrors?.total || 0) >= 20) {
+                    return json({ error: "Telemetry rate limit exceeded." }, 429);
+                }
+
+                await env.TELEMETRY_DB.prepare(`
+                    INSERT INTO ERRORS (
+                        install_id,
+                        exception_type,
+                        stack_frames,
+                        plugin_version,
+                        minecraft_version,
+                        java_version
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?)
+                `).bind(
+                    installId,
+                    exceptionType,
+                    JSON.stringify(frames),
+                    pluginVersion,
+                    minecraftVersion,
+                    javaVersion
+                ).run();
+
+                return json({
+                    success: true,
+                    event: "ERROR"
+                }, 201);
+            }
+
+            // ==========================================
+            // API FALLBACK
+            // ==========================================
+
             if (url.pathname.startsWith("/api/")) {
                 return json({ error: "Not found." }, 404);
             }
+
+            // ==========================================
+            // STATIC ASSETS
+            // ==========================================
 
             return env.ASSETS.fetch(request);
 

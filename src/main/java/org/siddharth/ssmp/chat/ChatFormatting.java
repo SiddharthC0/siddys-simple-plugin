@@ -93,6 +93,7 @@ public class ChatFormatting implements Listener {
                 );
 
             } catch (Exception e) {
+                plugin.reportException(e);
                 plugin.getLogger().severe(
                         "Chat formatting failed: " + e.getMessage()
                 );
