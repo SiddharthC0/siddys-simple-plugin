@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siddys-simple-plugin.siddy0060.workers.dev/sitemap.xml
+Sitemap: https://siddys-simple-plugin.siddy.workers.dev/sitemap.xml
