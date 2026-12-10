@@ -17,6 +17,11 @@ async function hashIP(ip) {
         .join("");
 }
 
+function isAdminAuthorized(request, env) {
+    const authorization = request.headers.get("Authorization") || "";
+    return authorization === `Bearer ${env.ADMIN_API_KEY}`;
+}
+
 export default {
     async fetch(request, env) {
         try {
@@ -277,6 +282,179 @@ export default {
                     event: "ERROR"
                 }, 201);
             }
+
+
+            // ==========================================
+            // ADMIN API: READ INSTALLS
+            // ==========================================
+
+            if (
+                url.pathname === "/api/admin/installs" &&
+                request.method === "GET"
+            ) {
+                if (!isAdminAuthorized(request, env)) {
+                    return json({ error: "Unauthorized." }, 401);
+                }
+
+                const result = await env.TELEMETRY_DB.prepare(`
+                    SELECT *
+                    FROM INSTALLS
+                    ORDER BY first_seen DESC
+                `).all();
+
+                return json({ rows: result.results });
+            }
+
+            // ==========================================
+            // ADMIN API: READ ERRORS
+            // ==========================================
+
+            if (
+                url.pathname === "/api/admin/errors" &&
+                request.method === "GET"
+            ) {
+                if (!isAdminAuthorized(request, env)) {
+                    return json({ error: "Unauthorized." }, 401);
+                }
+
+                const result = await env.TELEMETRY_DB.prepare(`
+                    SELECT *
+                    FROM ERRORS
+                    ORDER BY occurred_at DESC
+                `).all();
+
+                return json({ rows: result.results });
+            }
+
+            // ==========================================
+            // ADMIN API: READ REVIEWS
+            // ==========================================
+
+            if (
+                url.pathname === "/api/admin/reviews" &&
+                request.method === "GET"
+            ) {
+                if (!isAdminAuthorized(request, env)) {
+                    return json({ error: "Unauthorized." }, 401);
+                }
+
+                const result = await env.DB.prepare(`
+                    SELECT *
+                    FROM reviews
+                    ORDER BY created_at DESC
+                `).all();
+
+                return json({ rows: result.results });
+            }
+
+            // ==========================================
+            // ADMIN API: UPDATE EXISTING REVIEWS
+            // ==========================================
+
+            if (
+                url.pathname === "/api/admin/reviews" &&
+                request.method === "PATCH"
+            ) {
+                if (!isAdminAuthorized(request, env)) {
+                    return json({ error: "Unauthorized." }, 401);
+                }
+
+                let data;
+
+                try {
+                    data = await request.json();
+                } catch {
+                    return json({ error: "Invalid request." }, 400);
+                }
+
+                if (
+                    !data ||
+                    typeof data !== "object" ||
+                    Array.isArray(data) ||
+                    !Number.isSafeInteger(Number(data.id)) ||
+                    Number(data.id) <= 0
+                ) {
+                    return json({ error: "Invalid review ID." }, 400);
+                }
+
+                const allowedFields = ["name", "approved", "created_at"];
+                const suppliedFields = Object.keys(data).filter(key => key !== "id");
+
+                if (
+                    suppliedFields.length === 0 ||
+                    suppliedFields.some(key => !allowedFields.includes(key))
+                ) {
+                    return json({
+                        error: "Only name, approved and created_at can be updated."
+                    }, 400);
+                }
+
+                const updates = [];
+                const values = [];
+
+                if (Object.hasOwn(data, "name")) {
+                    if (
+                        typeof data.name !== "string" ||
+                        data.name.trim().length < 2 ||
+                        data.name.trim().length > 32
+                    ) {
+                        return json({ error: "Invalid name." }, 400);
+                    }
+
+                    updates.push("name = ?");
+                    values.push(data.name.trim());
+                }
+
+                if (Object.hasOwn(data, "approved")) {
+                    const approved = Number(data.approved);
+
+                    if (![0, 1].includes(approved)) {
+                        return json({ error: "approved must be 0 or 1." }, 400);
+                    }
+
+                    updates.push("approved = ?");
+                    values.push(approved);
+                }
+
+                if (Object.hasOwn(data, "created_at")) {
+                    if (
+                        typeof data.created_at !== "string" ||
+                        data.created_at.length > 64 ||
+                        !Number.isFinite(Date.parse(data.created_at))
+                    ) {
+                        return json({ error: "Invalid created_at value." }, 400);
+                    }
+
+                    updates.push("created_at = ?");
+                    values.push(data.created_at);
+                }
+
+                values.push(Number(data.id));
+
+                const result = await env.DB.prepare(`
+                    UPDATE reviews
+                    SET ${updates.join(", ")}
+                    WHERE id = ?
+                `).bind(...values).run();
+
+                if (Number(result.meta?.changes || 0) === 0) {
+                    return json({
+                        error: "Review not found or unchanged."
+                    }, 404);
+                }
+
+                const updated = await env.DB.prepare(`
+                    SELECT *
+                    FROM reviews
+                    WHERE id = ?
+                `).bind(Number(data.id)).first();
+
+                return json({
+                    success: true,
+                    review: updated
+                });
+            }
+
 
             // ==========================================
             // API FALLBACK
