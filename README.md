@@ -37,6 +37,7 @@ Siddy's Simple Plugin focuses entirely on user-end experience, while creating a 
 
 <div align="center">
 <h2>Economy features</h2></div>
+
 - Player shops
 - Kits
 - Server shops (with subshops too!)
