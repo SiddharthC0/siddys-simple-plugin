@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://siddys-simple-plugin.siddy0060.workers.dev/sitemap.xml
