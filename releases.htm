@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="Browse every release of Siddy's Simple Plugin. Explore features, changes and compatibility.">
+  <title>Siddy's Simple Plugin Releases</title>
+
+  <link rel="icon" type="image/png" href="external-textures/toasty-rem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/releases.js" defer></script>
+</head>
+
+<body class="releases-page">
+
+  <header class="topbar" id="top">
+    <a class="brand" href="index.html#home" aria-label="SSMP home">
+      <img src="external-textures/main-logo-newest.png" alt="" onerror="this.hidden=true">
+      <span class="brand-fallback">S</span>
+      <span class="brand-name">Siddy's Simple Plugin</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="button button-download button-small"
+        href="/index.html"
+         rel="noopener noreferrer">
+        Back to homepage <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="releases-hero section-wrap">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        SSMP / RELEASE ARCHIVE
+      </div>
+
+      <h1>What I built.<br><span>Everything of it.</span></h1>
+
+      <p class="hero-description">
+        Explore the history of SSMP. Browse releases, discover new features
+        and find the right version for your server.
+      </p>
+
+      <div class="releases-hero-meta">
+        <span> Latest release <strong>v7.0.0</strong></span>
+        |
+        <span>Release archive <strong id="release-count">—</strong></span>
+      </div>
+    </section>
+
+    <section class="release-browser section-wrap">
+      <div class="release-browser-heading">
+        <div>
+          <div class="section-kicker">01 / RELEASE ARCHIVE</div>
+          <h2>Find your <span>release.</span></h2>
+        </div>
+        <a class="text-link" href="https://github.com/SiddharthC0/siddys-simple-plugin/releases"
+          target="_blank" rel="noopener noreferrer">
+          GitHub release history
+        </a>
+      </div>
+
+      <div class="release-toolbar">
+        <div class="release-search">
+          <label for="release-search">SEARCH RELEASES</label>
+          <input id="release-search" type="search"
+            placeholder="Search versions, features..." autocomplete="off">
+        </div>
+
+        <div class="release-filter">
+          <label for="sort-releases">SORT BY</label>
+          <select id="sort-releases">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="version">Version number</option>
+          </select>
+        </div>
+
+        <div class="release-filter">
+          <label for="filter-version">SSMP VERSION</label>
+          <select id="filter-version">
+            <option value="all">All versions</option>
+          </select>
+        </div>
+
+        <div class="release-filter">
+          <label for="filter-minecraft">MINECRAFT VERSION</label>
+          <select id="filter-minecraft">
+            <option value="all">All versions</option>
+          </select>
+        </div>
+
+        <div class="release-filter">
+          <label for="filter-loader">LOADER</label>
+          <select id="filter-loader">
+            <option value="all">All loaders</option>
+            <option value="Paper">Paper</option>
+            <option value="Purpur">Purpur</option>
+            <option value="Spigot">Spigot</option>
+            <option value="Bukkit">Bukkit</option>
+          </select>
+        </div>
+
+        <button class="release-reset" id="reset-filters" type="button">
+          Reset filters ↺
+        </button>
+      </div>
+
+      <div class="release-results-bar">
+        <span id="results-label">Loading releases...</span>
+        <span class="mono">SIDDY'S SIMPLE PLUGIN</span>
+      </div>
+
+      <div class="release-list" id="release-list" aria-live="polite"></div>
+
+      <div class="release-empty" id="release-empty" hidden>
+        <div class="release-empty-icon">⌕</div>
+        <h3>No releases found.</h3>
+        <p>Try changing your search or removing some filters.</p>
+        <button class="button button-secondary" id="empty-reset" type="button">
+          Clear filters
+        </button>
+      </div>
+
+      <div class="release-archive-footer">
+        <p>Looking for older builds or additional release assets?</p>
+        <a class="text-link" href="https://github.com/SiddharthC0/siddys-simple-plugin/releases"
+          target="_blank" rel="noopener noreferrer">
+          Explore the complete GitHub archive ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="index.html#home">
+        <img src="./external-textures/main-logo-newest.png">
+        <span class="brand-name">Siddy's Simple Plugin<span class="brand-period">.</span></span>
+      </a>
+
+      <p>A beginner-friendly, quick and powerful way to set up a big SMP.</p>
+
+      <div class="footer-socials">
+        <a href="https://github.com/SiddharthC0/siddys-simple-plugin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://modrinth.com/plugin/siddys-simple-plugin" target="_blank" rel="noopener noreferrer">Modrinth</a>
+        <a href="https://www.spigotmc.org/resources/siddys-simple-plugin.140401/" target="_blank" rel="noopener noreferrer">SpigotMC</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Siddharth C. Open source under MIT.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
