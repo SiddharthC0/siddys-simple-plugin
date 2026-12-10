@@ -59,7 +59,7 @@ async function verifyTurnstile(token, request, env) {
     const valid =
         result.success === true &&
         result.action === "review" &&
-        result.hostname === "siddys-simple-plugin.siddy0060.workers.dev";
+        result.hostname === "siddys-simple-plugin.siddy.workers.dev";
 
     return {
         valid,

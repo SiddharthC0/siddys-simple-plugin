@@ -23,7 +23,7 @@ import java.util.concurrent.CompletableFuture;
 public final class TelemetryManager {
 
     private static final String ENDPOINT =
-            "https://siddys-simple-plugin.siddy0060.workers.dev/api/telemetry";
+            "https://siddys-simple-plugin.siddy.workers.dev/api/telemetry";
 
     private static final String SSMP_PACKAGE = "org.siddharth.ssmp.";
 
