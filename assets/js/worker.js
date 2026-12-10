@@ -22,6 +22,50 @@ function isAdminAuthorized(request, env) {
     return authorization === `Bearer ${env.ADMIN_API_KEY}`;
 }
 
+async function verifyTurnstile(token, request, env) {
+    if (!env.TURNSTILE_SECRET) {
+        console.error("TURNSTILE_SECRET is not configured.");
+        return { valid: false, status: 503 };
+    }
+
+    if (typeof token !== "string" || !token || token.length > 2048) {
+        return { valid: false, status: 400 };
+    }
+
+    const formData = new FormData();
+    formData.append("secret", env.TURNSTILE_SECRET);
+    formData.append("response", token);
+
+    const ip = request.headers.get("CF-Connecting-IP");
+    if (ip) {
+        formData.append("remoteip", ip);
+    }
+
+    const response = await fetch(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {
+            method: "POST",
+            body: formData
+        }
+    );
+
+    if (!response.ok) {
+        console.error("Turnstile verification request failed:", response.status);
+        return { valid: false, status: 503 };
+    }
+
+    const result = await response.json();
+
+    const valid =
+        result.success === true &&
+        result.action === "review" &&
+        result.hostname === "siddys-simple-plugin.siddy0060.workers.dev";
+
+    return {
+        valid,
+        status: valid ? 200 : 403
+    };
+}
 export default {
     async fetch(request, env) {
         try {
@@ -93,6 +137,20 @@ export default {
                 if (data.website) {
                     return json({ success: true });
                 }
+
+                const turnstile = await verifyTurnstile(
+    data.turnstileToken || data["cf-turnstile-response"],
+    request,
+    env
+);
+
+if (!turnstile.valid) {
+    return json({
+        error: turnstile.status === 503
+            ? "Verification service unavailable. Please try again."
+            : "Verification failed. Please try again."
+    }, turnstile.status);
+}
 
                 const name = String(data.name || "").trim();
                 const comment = String(data.comment || "").trim();

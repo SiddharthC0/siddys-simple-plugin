@@ -295,29 +295,6 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
     overflow: visible;
 }
 
-.intro-section h2 span,
-.release-section h2 span,
-.features-section h2 span,
-.wiki-section h2 span,
-.roadmap-section h2 span,
-.feature-icon,
-.community-section h2 span,
-.release-version {
-  font-weight: 900;
-  
-  /* 1. Set the image as the background */
-  background-image: url(./cta-inner-bg.webp);
-  background-size: cover;
-  background-position: center;
-  
-  /* 2. Clip the background to the shape of the text */
-  background-clip: text;
-  -webkit-background-clip: text; /* Required for Chrome, Safari, Edge */
-  
-  /* 3. Make the text fill transparent so the image shows through */
-  color: transparent;
-}
-
 .releases-hero h1,
 .hero h1 {
   position: relative;
@@ -326,6 +303,13 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
 }
 .hero h1 span {
   color: rgb(0, 0, 0);
+}
+
+.review-turnstile {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 12px 0;
 }
 
 .releases-hero h1,
