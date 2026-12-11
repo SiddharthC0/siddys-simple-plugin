@@ -1,0 +1,1 @@
+import{_ as e,o as t,c as a}from"./chunks/framework.DVgSfqSH.js";const i=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/ranks.md","filePath":"modules/ranks.md"}'),s={name:"modules/ranks.md"};function r(o,n,c,d,m,p){return t(),a("div")}const l=e(s,[["render",r]]);export{i as __pageData,l as default};

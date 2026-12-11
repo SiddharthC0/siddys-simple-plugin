@@ -1,0 +1,1 @@
+import{_ as e,o as t,c as r}from"./chunks/framework.DVgSfqSH.js";const i=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/rtp.md","filePath":"modules/rtp.md"}'),a={name:"modules/rtp.md"};function o(s,c,n,p,d,m){return t(),r("div")}const l=e(a,[["render",o]]);export{i as __pageData,l as default};

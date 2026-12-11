@@ -1,0 +1,1 @@
+import{_ as e,o as t,c as a}from"./chunks/framework.DVgSfqSH.js";const _=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/menu.md","filePath":"modules/menu.md"}'),o={name:"modules/menu.md"};function n(s,r,m,c,d,p){return t(),a("div")}const i=e(o,[["render",n]]);export{_ as __pageData,i as default};

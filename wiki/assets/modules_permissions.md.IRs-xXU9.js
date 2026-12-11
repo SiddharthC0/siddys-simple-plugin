@@ -1,0 +1,1 @@
+import{_ as e,o as s,c as t}from"./chunks/framework.DVgSfqSH.js";const _=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/permissions.md","filePath":"modules/permissions.md"}'),o={name:"modules/permissions.md"};function r(a,n,i,m,c,p){return s(),t("div")}const l=e(o,[["render",r]]);export{_ as __pageData,l as default};

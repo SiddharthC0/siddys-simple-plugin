@@ -1,0 +1,1 @@
+import{_ as e,o as s,c as t}from"./chunks/framework.DVgSfqSH.js";const i=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/homes_warps.md","filePath":"modules/homes_warps.md"}'),a={name:"modules/homes_warps.md"};function o(r,m,c,n,p,_){return s(),t("div")}const l=e(a,[["render",o]]);export{i as __pageData,l as default};

@@ -1,0 +1,1 @@
+import{_ as e,o as t,c as o}from"./chunks/framework.DVgSfqSH.js";const p=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/auctionhouse.md","filePath":"modules/auctionhouse.md"}'),a={name:"modules/auctionhouse.md"};function s(c,n,r,u,i,d){return t(),o("div")}const _=e(a,[["render",s]]);export{p as __pageData,_ as default};

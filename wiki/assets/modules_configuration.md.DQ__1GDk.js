@@ -1,0 +1,71 @@
+import{_ as n,o as e,c as a,a2 as i}from"./chunks/framework.DVgSfqSH.js";const u=JSON.parse('{"title":"Configuration","description":"","frontmatter":{},"headers":[],"relativePath":"modules/configuration.md","filePath":"modules/configuration.md"}'),l={name:"modules/configuration.md"};function p(t,s,o,d,c,r){return e(),a("div",null,[...s[0]||(s[0]=[i(`<h1 id="configuration" tabindex="-1">Configuration <a class="header-anchor" href="#configuration" aria-label="Permalink to &quot;Configuration&quot;">​</a></h1><p>Learn how to configure and personalize your server through SSMP. So, basically, SSMP plugin generates a folder inside your <code>plugins</code> folder, which contains all of the config files and data that the plugin uses. The main file is the <code>config.yml</code>. Its the core file that is accessed by the main class of the plugin, so its really important. That file looks something like this: :::spoiler config.yml : 2.0.0</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>modules:</span></span>
+<span class="line"><span>  ranks:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  permissions:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  economy:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  shop:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  auction:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>    max-auction-price: 1000000</span></span>
+<span class="line"><span>    negate-buy-price: 0</span></span>
+<span class="line"><span>    max-pages: 10</span></span>
+<span class="line"><span>    non-sellable-items:</span></span>
+<span class="line"><span>    - COMPASS</span></span>
+<span class="line"><span>  tablist:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>    header:</span></span>
+<span class="line"><span>      enabled: true</span></span>
+<span class="line"><span>      lines:</span></span>
+<span class="line"><span>      - &#39;&#39;</span></span>
+<span class="line"><span>      - &lt;#55FFFF&gt;&amp;cSiddy&#39;s Tablist</span></span>
+<span class="line"><span>      - &#39;&amp;7Welcome, %player_nickname%&#39;</span></span>
+<span class="line"><span>      - &#39;&#39;</span></span>
+<span class="line"><span>    footer:</span></span>
+<span class="line"><span>      enabled: true</span></span>
+<span class="line"><span>      lines:</span></span>
+<span class="line"><span>      - &#39;&#39;</span></span>
+<span class="line"><span>      - &#39;&amp;7Online: &amp;f%online%&amp;7/&amp;f%max_players%&#39;</span></span>
+<span class="line"><span>      - &#39;&amp;7This is siddy&#39;&#39;s default tablist. Change in SiddysSimplePlugin/config.yml&#39;</span></span>
+<span class="line"><span>      - &#39;&amp;7Or completely disable this module from there.&#39;</span></span>
+<span class="line"><span>      - &#39;&#39;</span></span>
+<span class="line"><span>    player-list:</span></span>
+<span class="line"><span>      enabled: true</span></span>
+<span class="line"><span>      format: &#39;%player_prefix%%player_nickname%%player_suffix% &amp;8• &amp;7%ping%ms&#39;</span></span>
+<span class="line"><span>  scoreboard:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  chat:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  placeholders:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  menu:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  enderchest:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>    doubled: false</span></span>
+<span class="line"><span>  homes:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>    max-homes: 3</span></span>
+<span class="line"><span>  warps:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  kits:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>  rtp:</span></span>
+<span class="line"><span>    enabled: true</span></span></code></pre></div><p>:::</p><p>And I know, most of you, might have not a slight idea what it is. So allow me to explain it to you in simple steps. This is the configuration of a modular plugin. You can enable and disable plugins here, and customize the <em>tablist</em> and <em>auction house</em> from here. This document piece will guide you through all about configuring the specific files, not in deep details and all, but in a short and breif manner. This guide will consist of:</p><ul><li>Module toggle</li><li>Module editing</li><li>Sound system</li></ul><h2 id="module-toggles" tabindex="-1">Module toggles <a class="header-anchor" href="#module-toggles" aria-label="Permalink to &quot;Module toggles&quot;">​</a></h2><p>All the modules present in this plugin can be toggled, that&#39;s what makes it a modular design. The modules present in this plugin are wide. And there might be some that may be of no use of you. Well, to fix that problem, this plugin is designed such that you can toggle the modules on and off. This can be achieved through changing the <code>enabled</code> tag of a specific module <code>true</code> or <code>false</code>. Simple as that. For example, the below code turns the <code>warps</code> module off:</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>warps:</span></span>
+<span class="line"><span>  enabled: false</span></span></code></pre></div><p>and same for turning it on:</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>warps:</span></span>
+<span class="line"><span>  enabled: true</span></span></code></pre></div><p>Thats simple as that.</p><h2 id="module-editing" tabindex="-1">Module editing <a class="header-anchor" href="#module-editing" aria-label="Permalink to &quot;Module editing&quot;">​</a></h2><p>I&#39;ve decided to name the modules based on their kinds. There are currently 3 types of modules. The <code>core</code> module, which has its configuration present right in the core config.yml. The <code>standalone</code> module, which has its own folder for its configuration. And the last, the <code>internal</code> module, this is the one that has its hardcoded code and <strong>CANNOT</strong> be configured, as in basic terms not.</p><p>Editing modules is kind of easy. For this example, we are going to edit the <code>plugins/siddyssimpleplugin/scoreboard/scoreboard.yml</code>. Scoreboard is kind of the simplest module to edit because it doesn&#39;t require that much of knowledge. The code looks something like this:</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>enabled: true</span></span>
+<span class="line"><span>title: &#39;&amp;6&amp;lSiddy&#39;&#39;s SB&#39;</span></span>
+<span class="line"><span>lines:</span></span>
+<span class="line"><span>  &#39;1&#39;: &#39;&amp;7Welcome, &amp;f%player%&#39;</span></span>
+<span class="line"><span>  &#39;2&#39;: &#39;&#39;</span></span>
+<span class="line"><span>  &#39;3&#39;: &#39;&amp;fBalance: &amp;a$%balance%&#39;</span></span>
+<span class="line"><span>  &#39;4&#39;: &#39;&amp;fOnline: &amp;e%online%&amp;7/&amp;e%max_players%&#39;</span></span>
+<span class="line"><span>  &#39;5&#39;: &#39;&#39;</span></span>
+<span class="line"><span>  &#39;6&#39;: &#39;&amp;7World: &amp;f%world%&#39;</span></span>
+<span class="line"><span>  &#39;7&#39;: &#39;&amp;7XYZ: &amp;f%x% %y% %z%&#39;</span></span></code></pre></div><p>Right off, it looks kind of confusing, but its simple as it gets. There are a few things present in this configuration. I will be explaining it in kind of breif:</p><ul><li><code>enabled: true</code>: Just like before, this line of code is used to enable to disable the module from its config file itself, just in case you forgot to from the <code>config.yml</code>. I dunno why I did that, but seems like it.</li><li><code>title: ...</code>: As it says, this is the title. You may have seen the ampersand and number / letter. That is the color, to be set beforehand.</li><li><code>lines: ...</code>: These are the main lines shown. The text between the percentage symbol is a placeholder, which is rather unique for every player. <strong>SSMP</strong> handles placeholders like these through <code>PlaceholderSystem</code>, in which many of these percentage placeholders have been defined. You can learn more about them <a href="#modules-placeholders">here</a></li></ul><h2 id="sound-system" tabindex="-1">Sound System <a class="header-anchor" href="#sound-system" aria-label="Permalink to &quot;Sound System&quot;">​</a></h2><p>The sound system is also pretty straightforward too. Its very simple. As in many other plugins, certain events have certain sounds playing. However, those are not configurable, not that easily. <strong>SSMP</strong> makes it far more easy, as you can configure each event&#39;s <code>volume</code>, <code>pitch</code> and <code>sound_played</code>. All these sounds can be controlled through <code>plugins/siddyssimpleplugin/sounds/config.yml</code>. Putting the full default file here is of no use. So, to just explain configuration, I will briefly describe this sound system in a short manner. This is an example sound event:</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>menu-open:</span></span>
+<span class="line"><span>    enabled: true</span></span>
+<span class="line"><span>    sound: minecraft:block.chest.open</span></span>
+<span class="line"><span>    volume: 1.0</span></span>
+<span class="line"><span>    pitch: 1.0</span></span></code></pre></div><p>This code snipper contains the following things:</p><ul><li><code>event-name</code>: This is the name of the event, i.e. the event at which the sound plays. This event cannot be simply any event. This event must be one matching the <code>soundsystem</code> table. That soundsystem table can be found either on the page you downloaded <strong>SSMP</strong> from, which are currently in the bottom of the sidebar, or <a href="#resources-sounds">here</a>.</li><li><code>enabled: ...</code>: This decides weather the sound is enabled or not. Another way of disabling is <em>deleting the entire snippet itself</em>, but this feature has been provided so that you don&#39;t have to go around searching for documentation after you&#39;ve deleted something important.</li><li><code>sound: ...</code>: This is the sound that plays on the event. It must be matching the resource-pack / datapack or be a valid in-game sound.</li><li><code>volume</code> &amp; <code>pitch</code>: Do what they are, 1.0 is the default value of both.</li></ul><p>Well then, now you know how to set up configs. This same format can also be reflected upon other plugins. Very simple.</p>`,24)])])}const m=n(l,[["render",p]]);export{u as __pageData,m as default};

@@ -16,11 +16,13 @@ const siteDescription =
 
 export default defineConfig({
   title: "SSMP Docs",
+
+  base: '/wiki/',
+  outDir: '../wiki',
   titleTemplate: ':title | SSMP Docs',
 
   description: siteDescription,
   lang: 'en-US',
-  base: '/wiki/',
 
   head: [
     // Favicon

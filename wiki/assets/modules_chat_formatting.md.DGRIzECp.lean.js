@@ -1,0 +1,1 @@
+import{_ as t,o as e,c as a}from"./chunks/framework.DVgSfqSH.js";const f=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/chat_formatting.md","filePath":"modules/chat_formatting.md"}'),o={name:"modules/chat_formatting.md"};function r(c,n,s,m,_,i){return e(),a("div")}const p=t(o,[["render",r]]);export{f as __pageData,p as default};

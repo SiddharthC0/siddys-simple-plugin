@@ -1,0 +1,1 @@
+import{_ as e,o,c as r}from"./chunks/framework.DVgSfqSH.js";const i=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/scoreboard.md","filePath":"modules/scoreboard.md"}'),t={name:"modules/scoreboard.md"};function a(s,c,d,n,m,p){return o(),r("div")}const l=e(t,[["render",a]]);export{i as __pageData,l as default};

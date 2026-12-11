@@ -1,0 +1,1 @@
+import{_ as t,o as e,c as a}from"./chunks/framework.DVgSfqSH.js";const p=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"modules/tablist.md","filePath":"modules/tablist.md"}'),s={name:"modules/tablist.md"};function o(r,c,n,i,l,d){return e(),a("div")}const _=t(s,[["render",o]]);export{p as __pageData,_ as default};
