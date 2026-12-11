@@ -4,7 +4,19 @@ const json = (data, status = 200) =>
         status,
         headers: {
             "Content-Type": "application/json",
-            "Cache-Control": "no-store"
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff"
+        }
+    });
+
+// Separate response helper for public AI information endpoints.
+const aiJson = (data, status = 200) =>
+    new Response(JSON.stringify(data, null, 2), {
+        status,
+        headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=300, s-maxage=300",
+            "X-Content-Type-Options": "nosniff"
         }
     });
 
@@ -18,8 +30,14 @@ async function hashIP(ip) {
 }
 
 function isAdminAuthorized(request, env) {
+    const key = env.ADMIN_API_KEY;
+
+    if (typeof key !== "string" || !key) {
+        return false;
+    }
+
     const authorization = request.headers.get("Authorization") || "";
-    return authorization === `Bearer ${env.ADMIN_API_KEY}`;
+    return authorization === `Bearer ${key}`;
 }
 
 async function verifyTurnstile(token, request, env) {
@@ -37,53 +55,75 @@ async function verifyTurnstile(token, request, env) {
     formData.append("response", token);
 
     const ip = request.headers.get("CF-Connecting-IP");
+
     if (ip) {
         formData.append("remoteip", ip);
     }
 
-    const response = await fetch(
-        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-        {
-            method: "POST",
-            body: formData
-        }
-    );
+    try {
+        const response = await fetch(
+            "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
 
-    if (!response.ok) {
-        console.error("Turnstile verification request failed:", response.status);
+        if (!response.ok) {
+            console.error(
+                "Turnstile verification request failed:",
+                response.status
+            );
+
+            return { valid: false, status: 503 };
+        }
+
+        const result = await response.json();
+
+        const valid =
+            result.success === true &&
+            result.action === "review" &&
+            result.hostname === "siddys-simple-plugin.siddy.workers.dev";
+
+        if (!valid) {
+            console.warn("Turnstile verification rejected:", {
+                success: result.success,
+                action: result.action,
+                hostname: result.hostname,
+                errorCodes: result["error-codes"]
+            });
+        }
+
+        return {
+            valid,
+            status: valid ? 200 : 403
+        };
+    } catch (error) {
+        console.error("Turnstile verification error:", error);
         return { valid: false, status: 503 };
     }
-
-    const result = await response.json();
-
-const aiJson = (data, status = 200) =>
-    new Response(JSON.stringify(data, null, 2), {
-        status,
-        headers: {
-            "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "public, max-age=300, s-maxage=300",
-            "X-Content-Type-Options": "nosniff"
-        }
-    });
-
-
-    const valid =
-        result.success === true &&
-        result.action === "review" &&
-        result.hostname === "siddys-simple-plugin.siddy.workers.dev";
-
-    return {
-        valid,
-        status: valid ? 200 : 403
-    };
 }
+
 export default {
     async fetch(request, env) {
         try {
             const url = new URL(request.url);
-            if (url.pathname === "/api/reviews" && request.method === "GET") {
-                const requestedLimit = Number(url.searchParams.get("limit") || 5);
-                const requestedOffset = Number(url.searchParams.get("offset") || 0);
+
+            // ==========================================
+            // REVIEWS: GET
+            // ==========================================
+
+            if (
+                url.pathname === "/api/reviews" &&
+                request.method === "GET"
+            ) {
+                const requestedLimit = Number(
+                    url.searchParams.get("limit") || 5
+                );
+
+                const requestedOffset = Number(
+                    url.searchParams.get("offset") || 0
+                );
 
                 const limit = Number.isInteger(requestedLimit)
                     ? Math.max(1, Math.min(requestedLimit, 20))
@@ -111,15 +151,16 @@ export default {
                     `).first()
                 ]);
 
-                const total = Number(stats.total || 0);
+                const reviewRows = reviews.results || [];
+                const total = Number(stats?.total || 0);
 
                 return json({
-                    reviews: reviews.results,
+                    reviews: reviewRows,
                     total,
-                    average: stats.average,
+                    average: stats?.average ?? null,
                     offset,
                     limit,
-                    hasMore: offset + reviews.results.length < total
+                    hasMore: offset + reviewRows.length < total
                 });
             }
 
@@ -127,9 +168,14 @@ export default {
             // REVIEWS: POST
             // ==========================================
 
-            if (url.pathname === "/api/reviews" && request.method === "POST") {
+            if (
+                url.pathname === "/api/reviews" &&
+                request.method === "POST"
+            ) {
                 if (request.headers.get("Origin") !== url.origin) {
-                    return json({ error: "Invalid request origin." }, 403);
+                    return json({
+                        error: "Invalid request origin."
+                    }, 403);
                 }
 
                 let data;
@@ -137,26 +183,40 @@ export default {
                 try {
                     data = await request.json();
                 } catch {
-                    return json({ error: "Invalid request." }, 400);
+                    return json({
+                        error: "Invalid request."
+                    }, 400);
                 }
 
+                if (
+                    !data ||
+                    typeof data !== "object" ||
+                    Array.isArray(data)
+                ) {
+                    return json({
+                        error: "Invalid payload."
+                    }, 400);
+                }
+
+                // Honeypot field.
                 if (data.website) {
                     return json({ success: true });
                 }
 
                 const turnstile = await verifyTurnstile(
-    data.turnstileToken || data["cf-turnstile-response"],
-    request,
-    env
-);
+                    data.turnstileToken ||
+                    data["cf-turnstile-response"],
+                    request,
+                    env
+                );
 
-if (!turnstile.valid) {
-    return json({
-        error: turnstile.status === 503
-            ? "Verification service unavailable. Please try again."
-            : "Verification failed. Please try again."
-    }, turnstile.status);
-}
+                if (!turnstile.valid) {
+                    return json({
+                        error: turnstile.status === 503
+                            ? "Verification service unavailable. Please try again."
+                            : "Verification failed. Please try again."
+                    }, turnstile.status);
+                }
 
                 const name = String(data.name || "").trim();
                 const comment = String(data.comment || "").trim();
@@ -174,7 +234,11 @@ if (!turnstile.valid) {
                     }, 400);
                 }
 
-                if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+                if (
+                    !Number.isInteger(rating) ||
+                    rating < 1 ||
+                    rating > 5
+                ) {
                     return json({
                         error: "Invalid rating."
                     }, 400);
@@ -216,38 +280,90 @@ if (!turnstile.valid) {
             // TELEMETRY
             // ==========================================
 
-            if (url.pathname === "/api/telemetry" && request.method === "POST") {
+            if (
+                url.pathname === "/api/telemetry" &&
+                request.method === "POST"
+            ) {
                 let data;
+                let body;
 
                 try {
-                    const body = await request.text();
+                    body = await request.text();
 
-                    if (new TextEncoder().encode(body).length > 8192) {
-                        return json({ error: "Payload too large." }, 413);
+                    const bodySize = new TextEncoder().encode(body).length;
+
+                    if (bodySize > 8192) {
+                        return json({
+                            error: "Payload too large."
+                        }, 413);
                     }
 
                     data = JSON.parse(body);
-                } catch {
-                    return json({ error: "Invalid request." }, 400);
-                }
+                } catch (error) {
+                    console.warn("[Telemetry] Invalid request:", {
+                        error: String(error),
+                        bodyLength: body?.length ?? 0,
+                        contentType: request.headers.get("Content-Type")
+                    });
 
-                if (!data || typeof data !== "object" || Array.isArray(data)) {
-                    return json({ error: "Invalid payload." }, 400);
+                    return json({
+                        error: "Invalid request."
+                    }, 400);
                 }
-
-                const installId = String(data.install_id || "");
-                const eventType = String(data.event_type || "");
 
                 if (
-                    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(installId) ||
-                    !["INSTALL", "ERROR"].includes(eventType)
+                    !data ||
+                    typeof data !== "object" ||
+                    Array.isArray(data)
                 ) {
-                    return json({ error: "Invalid telemetry payload." }, 400);
+                    console.warn("[Telemetry] Invalid payload structure.");
+
+                    return json({
+                        error: "Invalid payload."
+                    }, 400);
                 }
 
-                const pluginVersion = String(data.plugin_version || "").slice(0, 32);
-                const minecraftVersion = String(data.minecraft_version || "").slice(0, 32);
-                const javaVersion = String(data.java_version || "").slice(0, 32);
+                const installId = String(
+                    data.install_id || ""
+                ).trim();
+
+                const eventType = String(
+                    data.event_type || ""
+                ).trim().toUpperCase();
+
+                const validInstallId =
+                    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+                        .test(installId);
+
+                if (
+                    !validInstallId ||
+                    !["INSTALL", "ERROR"].includes(eventType)
+                ) {
+                    console.warn("[Telemetry] Invalid identity or event:", {
+                        validInstallId,
+                        receivedEventType: eventType
+                    });
+
+                    return json({
+                        error: "Invalid telemetry payload.",
+                        details: {
+                            valid_install_id: validInstallId,
+                            received_event_type: eventType
+                        }
+                    }, 400);
+                }
+
+                const pluginVersion = String(
+                    data.plugin_version || ""
+                ).slice(0, 32);
+
+                const minecraftVersion = String(
+                    data.minecraft_version || ""
+                ).slice(0, 32);
+
+                const javaVersion = String(
+                    data.java_version || ""
+                ).slice(0, 32);
 
                 // ------------------------------------------
                 // INSTALL EVENT
@@ -286,19 +402,49 @@ if (!turnstile.valid) {
                 // ERROR EVENT
                 // ------------------------------------------
 
-                const exceptionType = String(data.exception_type || "").slice(0, 128);
+                const exceptionType = String(
+                    data.exception_type || ""
+                ).slice(0, 128);
 
-                const frames = Array.isArray(data.stack_frames)
-                    ? data.stack_frames
-                        .filter(frame =>
-                            typeof frame === "string" &&
-                            frame.startsWith("org.siddharth.ssmp.")
-                        )
-                        .slice(0, 12)
-                    : [];
+                if (!exceptionType) {
+                    console.warn(
+                        "[Telemetry] ERROR event missing exception_type."
+                    );
 
-                if (!exceptionType || frames.length === 0) {
-                    return json({ error: "Invalid error payload." }, 400);
+                    return json({
+                        error: "Missing exception_type."
+                    }, 400);
+                }
+
+                if (!Array.isArray(data.stack_frames)) {
+                    console.warn(
+                        "[Telemetry] ERROR event has invalid stack_frames."
+                    );
+
+                    return json({
+                        error: "stack_frames must be an array."
+                    }, 400);
+                }
+
+                // Only accept stack frames belonging to SSMP.
+                const frames = data.stack_frames
+                    .filter(frame =>
+                        typeof frame === "string" &&
+                        frame.startsWith("org.siddharth.ssmp.")
+                    )
+                    .slice(0, 12);
+
+                if (frames.length === 0) {
+                    console.warn("[Telemetry] No valid SSMP stack frames:", {
+                        receivedFrameCount: data.stack_frames.length,
+                        acceptedFrameCount: frames.length
+                    });
+
+                    return json({
+                        error: "No valid SSMP stack frames found.",
+                        received_frames: data.stack_frames.length,
+                        expected_prefix: "org.siddharth.ssmp."
+                    }, 400);
                 }
 
                 const installation = await env.TELEMETRY_DB.prepare(`
@@ -308,7 +454,9 @@ if (!turnstile.valid) {
                 `).bind(installId).first();
 
                 if (!installation) {
-                    return json({ error: "Unknown installation." }, 404);
+                    return json({
+                        error: "Unknown installation."
+                    }, 404);
                 }
 
                 const recentErrors = await env.TELEMETRY_DB.prepare(`
@@ -319,7 +467,9 @@ if (!turnstile.valid) {
                 `).bind(installId).first();
 
                 if (Number(recentErrors?.total || 0) >= 20) {
-                    return json({ error: "Telemetry rate limit exceeded." }, 429);
+                    return json({
+                        error: "Telemetry rate limit exceeded."
+                    }, 429);
                 }
 
                 await env.TELEMETRY_DB.prepare(`
@@ -347,7 +497,6 @@ if (!turnstile.valid) {
                 }, 201);
             }
 
-
             // ==========================================
             // ADMIN API: READ INSTALLS
             // ==========================================
@@ -357,7 +506,9 @@ if (!turnstile.valid) {
                 request.method === "GET"
             ) {
                 if (!isAdminAuthorized(request, env)) {
-                    return json({ error: "Unauthorized." }, 401);
+                    return json({
+                        error: "Unauthorized."
+                    }, 401);
                 }
 
                 const result = await env.TELEMETRY_DB.prepare(`
@@ -366,7 +517,9 @@ if (!turnstile.valid) {
                     ORDER BY first_seen DESC
                 `).all();
 
-                return json({ rows: result.results });
+                return json({
+                    rows: result.results
+                });
             }
 
             // ==========================================
@@ -378,7 +531,9 @@ if (!turnstile.valid) {
                 request.method === "GET"
             ) {
                 if (!isAdminAuthorized(request, env)) {
-                    return json({ error: "Unauthorized." }, 401);
+                    return json({
+                        error: "Unauthorized."
+                    }, 401);
                 }
 
                 const result = await env.TELEMETRY_DB.prepare(`
@@ -387,7 +542,9 @@ if (!turnstile.valid) {
                     ORDER BY occurred_at DESC
                 `).all();
 
-                return json({ rows: result.results });
+                return json({
+                    rows: result.results
+                });
             }
 
             // ==========================================
@@ -399,7 +556,9 @@ if (!turnstile.valid) {
                 request.method === "GET"
             ) {
                 if (!isAdminAuthorized(request, env)) {
-                    return json({ error: "Unauthorized." }, 401);
+                    return json({
+                        error: "Unauthorized."
+                    }, 401);
                 }
 
                 const result = await env.DB.prepare(`
@@ -408,7 +567,9 @@ if (!turnstile.valid) {
                     ORDER BY created_at DESC
                 `).all();
 
-                return json({ rows: result.results });
+                return json({
+                    rows: result.results
+                });
             }
 
             // ==========================================
@@ -420,7 +581,9 @@ if (!turnstile.valid) {
                 request.method === "PATCH"
             ) {
                 if (!isAdminAuthorized(request, env)) {
-                    return json({ error: "Unauthorized." }, 401);
+                    return json({
+                        error: "Unauthorized."
+                    }, 401);
                 }
 
                 let data;
@@ -428,7 +591,9 @@ if (!turnstile.valid) {
                 try {
                     data = await request.json();
                 } catch {
-                    return json({ error: "Invalid request." }, 400);
+                    return json({
+                        error: "Invalid request."
+                    }, 400);
                 }
 
                 if (
@@ -438,15 +603,25 @@ if (!turnstile.valid) {
                     !Number.isSafeInteger(Number(data.id)) ||
                     Number(data.id) <= 0
                 ) {
-                    return json({ error: "Invalid review ID." }, 400);
+                    return json({
+                        error: "Invalid review ID."
+                    }, 400);
                 }
 
-                const allowedFields = ["name", "approved", "created_at"];
-                const suppliedFields = Object.keys(data).filter(key => key !== "id");
+                const allowedFields = [
+                    "name",
+                    "approved",
+                    "created_at"
+                ];
+
+                const suppliedFields = Object.keys(data)
+                    .filter(key => key !== "id");
 
                 if (
                     suppliedFields.length === 0 ||
-                    suppliedFields.some(key => !allowedFields.includes(key))
+                    suppliedFields.some(
+                        key => !allowedFields.includes(key)
+                    )
                 ) {
                     return json({
                         error: "Only name, approved and created_at can be updated."
@@ -462,7 +637,9 @@ if (!turnstile.valid) {
                         data.name.trim().length < 2 ||
                         data.name.trim().length > 32
                     ) {
-                        return json({ error: "Invalid name." }, 400);
+                        return json({
+                            error: "Invalid name."
+                        }, 400);
                     }
 
                     updates.push("name = ?");
@@ -473,7 +650,9 @@ if (!turnstile.valid) {
                     const approved = Number(data.approved);
 
                     if (![0, 1].includes(approved)) {
-                        return json({ error: "approved must be 0 or 1." }, 400);
+                        return json({
+                            error: "approved must be 0 or 1."
+                        }, 400);
                     }
 
                     updates.push("approved = ?");
@@ -486,7 +665,9 @@ if (!turnstile.valid) {
                         data.created_at.length > 64 ||
                         !Number.isFinite(Date.parse(data.created_at))
                     ) {
-                        return json({ error: "Invalid created_at value." }, 400);
+                        return json({
+                            error: "Invalid created_at value."
+                        }, 400);
                     }
 
                     updates.push("created_at = ?");
@@ -519,17 +700,16 @@ if (!turnstile.valid) {
                 });
             }
 
-
             // ==========================================
             // AI API: PROJECT INFORMATION
             // ==========================================
 
             if (url.pathname.startsWith("/api/ai/")) {
                 if (request.method !== "GET") {
-                    return aiJson(
-                        { error: "Method not allowed." , allowed: ["GET"] },
-                        405
-                    );
+                    return aiJson({
+                        error: "Method not allowed.",
+                        allowed: ["GET"]
+                    }, 405);
                 }
 
                 // ------------------------------------------
@@ -540,8 +720,9 @@ if (!turnstile.valid) {
                     return aiJson({
                         name: "Siddy's Simple Plugin",
                         abbreviation: "SSMP",
+
                         description:
-                            "A beginner-friendly, quick and powerful way to set up a big SMP. SSMP combines multiple server features into one configurable Minecraft plugin. Siddy's Simple Plugin (SSMP) is an open-source Minecraft server plugin developed by Siddharth C. It combines multiple server management, gameplay, customization and utility features into one configurable plugin. Whilst adding new and cool features, it also aims on making a better environment for both the users and developers, having an easy-to-understand language, and multiple implementations so that other plugins can communicate with it. All in one, totally free and the best choice currently present. ",
+                            "A beginner-friendly, quick and powerful way to set up a big SMP. SSMP combines multiple server features into one configurable Minecraft plugin. Siddy's Simple Plugin (SSMP) is an open-source Minecraft server plugin developed by Siddharth C. It combines multiple server management, gameplay, customization and utility features into one configurable plugin. Whilst adding new and cool features, it also aims on making a better environment for both the users and developers, having an easy-to-understand language, and multiple implementations so that other plugins can communicate with it. All in one, totally free and the best choice currently present.",
 
                         category: "Minecraft Server Plugin",
                         developer: "Siddharth C",
@@ -598,8 +779,10 @@ if (!turnstile.valid) {
                         downloads: {
                             modrinth:
                                 "https://modrinth.com/plugin/siddys-simple-plugin",
+
                             spigot:
                                 "https://www.spigotmc.org/resources/140401/",
+
                             hangar:
                                 "https://hangar.papermc.io/SiddharthC0/SiddysSimplePlugin"
                         },
@@ -645,6 +828,7 @@ if (!turnstile.valid) {
                         source: "GitHub Releases",
                         repository:
                             "https://github.com/SiddharthC0/siddys-simple-plugin",
+
                         count: releases.length,
 
                         releases: releases
@@ -652,8 +836,10 @@ if (!turnstile.valid) {
                             .map(release => ({
                                 name: release.name,
                                 version: release.tag_name,
+
                                 description:
                                     String(release.body || "").slice(0, 6000),
+
                                 published_at: release.published_at,
                                 prerelease: release.prerelease,
                                 url: release.html_url
@@ -668,6 +854,7 @@ if (!turnstile.valid) {
                 if (url.pathname === "/api/ai/docs") {
                     return aiJson({
                         title: "SSMP Documentation",
+
                         base_url:
                             "https://siddharthc0.github.io/siddys-simple-plugin/",
 
@@ -725,20 +912,23 @@ if (!turnstile.valid) {
                     return aiJson({
                         total: Number(stats?.total || 0),
                         average: stats?.average ?? null,
-                        reviews: result.results
+                        reviews: result.results || []
                     });
                 }
 
-                return aiJson({ error: "Not found." }, 404);
+                return aiJson({
+                    error: "Not found."
+                }, 404);
             }
-
 
             // ==========================================
             // API FALLBACK
             // ==========================================
 
             if (url.pathname.startsWith("/api/")) {
-                return json({ error: "Not found." }, 404);
+                return json({
+                    error: "Not found."
+                }, 404);
             }
 
             // ==========================================
