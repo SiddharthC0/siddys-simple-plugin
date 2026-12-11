@@ -427,12 +427,19 @@ export default {
                 }
 
                 // Only accept stack frames belonging to SSMP.
-                const frames = data.stack_frames
-                    .filter(frame =>
-                        typeof frame === "string" &&
-                        frame.startsWith("org.siddharth.ssmp.")
-                    )
-                    .slice(0, 12);
+                
+const frames = data.stack_frames
+    .filter(frame => {
+        if (typeof frame !== "string") {
+            return false;
+        }
+
+        const normalized = frame.trim().replace(/^at\s+/, "");
+
+        return /^org\.siddharth\.ssmp\.[\w.$]+\(/.test(normalized);
+    })
+    .slice(0, 12);
+
 
                 if (frames.length === 0) {
                     console.warn("[Telemetry] No valid SSMP stack frames:", {
