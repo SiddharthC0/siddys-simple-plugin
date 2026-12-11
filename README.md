@@ -19,7 +19,54 @@ The first time experience has been <b>COMPLETELY OVERHAULED</b>. I have tested e
 <br><p align="center">
 Siddy's Simple Plugin focuses entirely on user-end experience, while creating a better environment for the server owner to configure each and every aspect of the plugin by introducing a <b>Modular design</b> and <b>Many choices to configure the modules</b>. The main features of this plugin, that make it unique to all others is its modularity, features, optimization and connectivity (Get it? Bonds with other plugins!).
 <br>It can automatically handle different errors, without crashing the entire plugin. So if you messed up bad at some point in the yml configuration drama, the plugin will try its best to revert changes and fix the error while keeping its data! If something goes terribly wrong, instead of printing big exceptions, the plugin uses simple english to express the error to you. How cool!
+</p><br>
+<hr>
+<h2>Performance benchmark through Siddy's Plugins : Spark Result Calculator</h2>
+<p>Note that this profiler is itself present in the main Siddy's Simple Plugin GitHub page, in the performance folder. This profiler was written to accept .sparkprofiler files completely in python. Written initially by me, this was later on improved by Cursor (Because of the lack of other metrics). Information captured on a paper 26.3 server with ONLY SSMP installed and spark.</p>
+<p>Tested over **~29 minutes** (34,242 ticks) on a **2 GB heap** server with **1 player** online.</p>
+
+<p>
+  <strong><code>SiddysSimplePlugin</code> CPU Share:</strong>
+  <strong>0.55%</strong> of total sampled thread time
+  (<code>9.62 ms</code> self time).
 </p>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Unit</th>
+        <th>Min</th>
+        <th>Mean</th>
+        <th>Median</th>
+        <th>P95</th>
+        <th>Max</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th>TPS</th><td>ticks/s</td><td>6.56</td><td>19.76</td><td>20.00</td><td>20.02</td><td>20.05</td></tr>
+      <tr><th>Tick Duration (Mean)</th><td>ms</td><td>0.17</td><td>8.08</td><td>7.13</td><td>22.96</td><td>126.01</td></tr>
+      <tr><th>Tick Duration (Median)</th><td>ms</td><td>0.14</td><td>5.81</td><td>6.56</td><td>15.86</td><td>31.89</td></tr>
+      <tr><th>Tick Duration (Max)</th><td>ms</td><td>0.91</td><td>143.41</td><td>22.81</td><td>179.77</td><td>3,798.59*</td></tr>
+      <tr><th>CPU Usage (Process)</th><td>%</td><td>0.19</td><td>9.82</td><td>5.33</td><td>41.66</td><td>67.67</td></tr>
+      <tr><th>Heap Memory Used</th><td>MiB</td><td>272.63</td><td>629.34</td><td>573.97</td><td>1,125.87</td><td>1,252.23</td></tr>
+      <tr><th>Memory Allocation Rate</th><td>MiB/s</td><td>0.66</td><td>30.14</td><td>24.83</td><td>99.04</td><td>148.30</td></tr>
+      <tr><th>Loaded Entities</th><td>count</td><td>1</td><td>158</td><td>164</td><td>218</td><td>242</td></tr>
+      <tr><th>Loaded Chunks</th><td>count</td><td>1</td><td>629</td><td>625</td><td>777</td><td>930</td></tr>
+      <tr><th>Loaded Tile Entities</th><td>count</td><td>14</td><td>691</td><td>524</td><td>1,239</td><td>1,411</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  <em>
+    *Note: The isolated maximum tick-duration spike occurred during a period
+    of host system CPU saturation (100% system CPU). It should be interpreted
+    separately from typical server performance.
+  </em>
+</p>
+vanilla chunk loading, not `SiddysSimplePlugin`.</i>
 <br><hr>
 </div>
 <br>

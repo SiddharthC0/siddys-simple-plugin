@@ -1,0 +1,15 @@
+
+APP_NAME = "SP-SRC"
+APP_TITLE = "Siddy's Plugins Spark Result Calculator"
+APP_VERSION = "0.2.0"
+
+WINDOW_WIDTH = 900
+WINDOW_HEIGHT = 650
+
+CHART_DPI = 160
+MAX_HOTSPOTS = 50
+
+DEFAULT_OUTPUT_NAME = "SP-SRC-Analysis"
+SUPPORTED_INPUTS = {".sparkprofile", ".json"}
+CHART_HEIGHT = 6
+CHART_WIDTH = 12
