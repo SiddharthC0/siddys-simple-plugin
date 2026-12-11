@@ -541,7 +541,7 @@ if (!turnstile.valid) {
                         name: "Siddy's Simple Plugin",
                         abbreviation: "SSMP",
                         description:
-                            "A beginner-friendly, quick and powerful way to set up a big SMP. SSMP combines multiple server features into one configurable Minecraft plugin.",
+                            "A beginner-friendly, quick and powerful way to set up a big SMP. SSMP combines multiple server features into one configurable Minecraft plugin. Siddy's Simple Plugin (SSMP) is an open-source Minecraft server plugin developed by Siddharth C. It combines multiple server management, gameplay, customization and utility features into one configurable plugin. Whilst adding new and cool features, it also aims on making a better environment for both the users and developers, having an easy-to-understand language, and multiple implementations so that other plugins can communicate with it. All in one, totally free and the best choice currently present. ",
 
                         category: "Minecraft Server Plugin",
                         developer: "Siddharth C",
@@ -549,11 +549,36 @@ if (!turnstile.valid) {
 
                         features: [
                             "Economy",
-                            "Management and moderation",
-                            "Customization and modularity",
-                            "Utilities",
-                            "Interface and design",
-                            "Support and integrations"
+                            "Shop GUI + Dialog API based Shop",
+                            "Auction house GUI",
+                            "TPA, RTP and Nickname features",
+                            "Quick actions button for USERS to configure their settings from",
+                            "Control panel (online)",
+                            "A custom API that allows developer to implement their plugin alongside siddy's simple plugin",
+                            "Modular design",
+                            "Automatic bug fixing",
+                            "Contract system and GUI",
+                            "Bounties and piled-up bounties + GUI",
+                            "Level system that supports economy commands",
+                            "Animated scoreboard",
+                            "Animated tablist",
+                            "In built placeholders and PAPI support (PlaceholderAPI)",
+                            "DialogAPI based sleek and cool Interface",
+                            "Compass based menu (9th hotbar slot)",
+                            "Main menu",
+                            "Chat moderation, chat pings and chat delivery to third party available",
+                            "Automatic error detection, fixing and recovery",
+                            "Update checker",
+                            "Warps and homes",
+                            "Kits system",
+                            "Chat formatting system",
+                            "Permissions system with inbuilt ranks system",
+                            "Management and moderation through control pane",
+                            "Utilities for developers and beginners",
+                            "Support and integrations",
+                            "Fully customizable",
+                            "Presence of a Quick start guide along with support documents for each feature / command the plugin adds.",
+                            "Vault and PlaceholderAPI support"
                         ],
 
                         integrations: [
@@ -666,11 +691,6 @@ if (!turnstile.valid) {
                                 name: "Modrinth",
                                 url:
                                     "https://modrinth.com/plugin/siddys-simple-plugin"
-                            },
-                            {
-                                name: "Hangar",
-                                url:
-                                    "https://hangar.papermc.io/SiddharthC0/SiddysSimplePlugin"
                             },
                             {
                                 name: "SpigotMC",
