@@ -1,0 +1,104 @@
+# Siddy's Simple Plugin (SSMP)
+
+> A beginner-friendly, quick and powerful way to set up a big Minecraft SMP, just like DonutSMP...
+
+Siddy's Simple Plugin (SSMP) is an open-source Minecraft server plugin developed by Siddharth C. It combines a wide range of server management, gameplay, customization, and utility features into one configurable plugin.
+
+Beyond introducing new features, SSMP aims to create a better experience for both server users and developers. It emphasizes an easy-to-understand configuration and implementation structure while providing a custom API that allows developers to build their own plugins alongside SSMP.
+
+SSMP is completely free and open-source under the MIT License.
+
+## Project Information
+
+- Developer: Siddharth C
+- License: MIT
+- Latest major release: Version 8
+- Source code: https://github.com/SiddharthC0/siddys-simple-plugin
+- Website: https://siddys-simple-plugin.siddy.workers.dev
+
+## Features
+
+### Gameplay and Economy
+- Economy system
+- Shop with inventory GUI and Dialog API interfaces
+- Auction house with GUI
+- Teleportation requests (TPA)
+- Random teleportation (RTP)
+- Player nicknames
+- Contracts and contract GUI
+- Bounties, including accumulated bounties and GUI
+- Player level system with economy command integration
+- Warps and homes
+- Kits system
+
+### Interface and Customization
+- Compass-based menu accessible through the ninth hotbar slot
+- Main menu
+- Quick Actions button allowing users to configure their personal settings
+- Online control panel
+- Dialog API-based interface
+- Animated scoreboard
+- Animated tablist
+- Chat formatting system
+- Fully customizable features and configuration
+
+### Server Management and Moderation
+- Chat moderation
+- Chat pings and chat delivery integrations
+- Permissions system with built-in ranks
+- Server management and moderation through the control panel
+- Update checker
+- Modular architecture with configurable modules
+
+### Developer Features
+- Custom SSMP API for third-party plugin integration
+- Built-in placeholders
+- PlaceholderAPI support
+- Utilities for developers and beginners
+- Multiple implementation options for plugin interoperability
+- Support documentation for features and commands
+
+### Diagnostics and Reliability
+- Automatic error detection
+- Error recovery and supported automatic fixes
+- Bug detection and recovery mechanisms
+
+### Documentation and Support
+- Quick Start Guide
+- Feature-specific documentation
+- Command documentation
+- Developer and integration support resources
+
+## Integrations
+
+- Vault
+- PlaceholderAPI
+
+## Downloads
+
+- Modrinth: https://modrinth.com/plugin/siddys-simple-plugin
+- SpigotMC: https://www.spigotmc.org/resources/140401/
+- GitHub: https://github.com/SiddharthC0/siddys-simple-plugin
+- Main Website and Releases: https://siddys-simple-plugin.siddy.workers.dev/releases
+
+## Source Code
+
+- GitHub Repository: https://github.com/SiddharthC0/siddys-simple-plugin
+- GitHub README: https://github.com/SiddharthC0/siddys-simple-plugin/blob/main/README.md
+
+## Machine-Readable Information
+
+The following public API endpoints provide structured information about SSMP:
+
+- Project Information: /api/ai/info
+- Releases: /api/ai/releases
+- Documentation Index: /api/ai/docs
+- Public Reviews: /api/ai/reviews
+
+All endpoints are read-only and return JSON responses.
+
+## Important Information
+
+SSMP is an actively maintained open-source project.
+
+For the latest release information, consult the live releases API or the official GitHub repository. For installation instructions, configuration details, and feature documentation, refer to the official documentation.

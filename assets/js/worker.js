@@ -56,6 +56,17 @@ async function verifyTurnstile(token, request, env) {
 
     const result = await response.json();
 
+const aiJson = (data, status = 200) =>
+    new Response(JSON.stringify(data, null, 2), {
+        status,
+        headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=300, s-maxage=300",
+            "X-Content-Type-Options": "nosniff"
+        }
+    });
+
+
     const valid =
         result.success === true &&
         result.action === "review" &&
@@ -70,11 +81,6 @@ export default {
     async fetch(request, env) {
         try {
             const url = new URL(request.url);
-
-            // ==========================================
-            // REVIEWS: GET
-            // ==========================================
-
             if (url.pathname === "/api/reviews" && request.method === "GET") {
                 const requestedLimit = Number(url.searchParams.get("limit") || 5);
                 const requestedOffset = Number(url.searchParams.get("offset") || 0);
@@ -511,6 +517,199 @@ if (!turnstile.valid) {
                     success: true,
                     review: updated
                 });
+            }
+
+
+            // ==========================================
+            // AI API: PROJECT INFORMATION
+            // ==========================================
+
+            if (url.pathname.startsWith("/api/ai/")) {
+                if (request.method !== "GET") {
+                    return aiJson(
+                        { error: "Method not allowed." , allowed: ["GET"] },
+                        405
+                    );
+                }
+
+                // ------------------------------------------
+                // PROJECT INFORMATION
+                // ------------------------------------------
+
+                if (url.pathname === "/api/ai/info") {
+                    return aiJson({
+                        name: "Siddy's Simple Plugin",
+                        abbreviation: "SSMP",
+                        description:
+                            "A beginner-friendly, quick and powerful way to set up a big SMP. SSMP combines multiple server features into one configurable Minecraft plugin.",
+
+                        category: "Minecraft Server Plugin",
+                        developer: "Siddharth C",
+                        license: "MIT",
+
+                        features: [
+                            "Economy",
+                            "Management and moderation",
+                            "Customization and modularity",
+                            "Utilities",
+                            "Interface and design",
+                            "Support and integrations"
+                        ],
+
+                        integrations: [
+                            "Vault",
+                            "PlaceholderAPI"
+                        ],
+
+                        repository:
+                            "https://github.com/SiddharthC0/siddys-simple-plugin",
+
+                        documentation:
+                            "https://siddharthc0.github.io/siddys-simple-plugin/",
+
+                        website:
+                            "https://siddys-simple-plugin.siddy.workers.dev",
+
+                        downloads: {
+                            modrinth:
+                                "https://modrinth.com/plugin/siddys-simple-plugin",
+                            spigot:
+                                "https://www.spigotmc.org/resources/140401/",
+                            hangar:
+                                "https://hangar.papermc.io/SiddharthC0/SiddysSimplePlugin"
+                        },
+
+                        api: {
+                            info: "/api/ai/info",
+                            releases: "/api/ai/releases",
+                            docs: "/api/ai/docs",
+                            reviews: "/api/ai/reviews"
+                        }
+                    });
+                }
+
+                // ------------------------------------------
+                // RELEASE INFORMATION
+                // ------------------------------------------
+
+                if (url.pathname === "/api/ai/releases") {
+                    const response = await fetch(
+                        "https://api.github.com/repos/SiddharthC0/siddys-simple-plugin/releases?per_page=10",
+                        {
+                            headers: {
+                                "Accept": "application/vnd.github+json",
+                                "User-Agent": "SSMP-AI-Information-API"
+                            }
+                        }
+                    );
+
+                    if (!response.ok) {
+                        console.error(
+                            "GitHub releases request failed:",
+                            response.status
+                        );
+
+                        return aiJson({
+                            error: "Release information is temporarily unavailable."
+                        }, 503);
+                    }
+
+                    const releases = await response.json();
+
+                    return aiJson({
+                        source: "GitHub Releases",
+                        repository:
+                            "https://github.com/SiddharthC0/siddys-simple-plugin",
+                        count: releases.length,
+
+                        releases: releases
+                            .filter(release => !release.draft)
+                            .map(release => ({
+                                name: release.name,
+                                version: release.tag_name,
+                                description:
+                                    String(release.body || "").slice(0, 6000),
+                                published_at: release.published_at,
+                                prerelease: release.prerelease,
+                                url: release.html_url
+                            }))
+                    });
+                }
+
+                // ------------------------------------------
+                // DOCUMENTATION INDEX
+                // ------------------------------------------
+
+                if (url.pathname === "/api/ai/docs") {
+                    return aiJson({
+                        title: "SSMP Documentation",
+                        base_url:
+                            "https://siddharthc0.github.io/siddys-simple-plugin/",
+
+                        resources: [
+                            {
+                                name: "Documentation",
+                                url:
+                                    "https://siddharthc0.github.io/siddys-simple-plugin/"
+                            },
+                            {
+                                name: "GitHub Repository",
+                                url:
+                                    "https://github.com/SiddharthC0/siddys-simple-plugin"
+                            },
+                            {
+                                name: "GitHub README",
+                                url:
+                                    "https://github.com/SiddharthC0/siddys-simple-plugin/blob/main/README.md"
+                            },
+                            {
+                                name: "Modrinth",
+                                url:
+                                    "https://modrinth.com/plugin/siddys-simple-plugin"
+                            },
+                            {
+                                name: "Hangar",
+                                url:
+                                    "https://hangar.papermc.io/SiddharthC0/SiddysSimplePlugin"
+                            },
+                            {
+                                name: "SpigotMC",
+                                url:
+                                    "https://www.spigotmc.org/resources/140401/"
+                            }
+                        ]
+                    });
+                }
+
+                // ------------------------------------------
+                // APPROVED PUBLIC REVIEWS
+                // ------------------------------------------
+
+                if (url.pathname === "/api/ai/reviews") {
+                    const result = await env.DB.prepare(`
+                        SELECT name, rating, comment, created_at
+                        FROM reviews
+                        WHERE approved = 1
+                        ORDER BY created_at DESC
+                        LIMIT 20
+                    `).all();
+
+                    const stats = await env.DB.prepare(`
+                        SELECT
+                            COUNT(*) AS total,
+                            ROUND(AVG(rating), 1) AS average
+                        FROM reviews
+                        WHERE approved = 1
+                    `).first();
+
+                    return aiJson({
+                        total: Number(stats?.total || 0),
+                        average: stats?.average ?? null,
+                        reviews: result.results
+                    });
+                }
+
+                return aiJson({ error: "Not found." }, 404);
             }
 
 
