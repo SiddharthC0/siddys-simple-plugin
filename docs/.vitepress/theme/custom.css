@@ -1,0 +1,699 @@
+
+/* =========================================
+   SSMP DOCUMENTATION — LIGHT MODE
+   ========================================= */
+
+html:not(.dark) {
+  color-scheme: light;
+
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f8f8f8;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f3f3f3;
+
+  --vp-c-text-1: #171717;
+  --vp-c-text-2: #525252;
+  --vp-c-text-3: #858585;
+
+  --vp-c-divider: #e5e5e5;
+  --vp-c-border: #dedede;
+  --vp-c-gutter: #f0f0f0;
+
+  --vp-c-brand-1: #171717;
+  --vp-c-brand-2: #404040;
+  --vp-c-brand-3: #666666;
+  --vp-c-brand-soft: rgba(0, 0, 0, 0.06);
+
+  --vp-code-block-bg: #f7f7f7;
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #171717;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #404040;
+}
+
+/* GLOBAL */
+
+html:not(.dark) body {
+  background: #ffffff;
+}
+
+html:not(.dark) ::selection {
+  color: #ffffff;
+  background: #171717;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+/* NAVIGATION */
+
+html:not(.dark) .VPNav {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+html:not(.dark) .VPNavBar {
+  background: transparent !important;
+}
+
+html:not(.dark) .VPNavBarMenuLink {
+  color: #777777 !important;
+}
+
+html:not(.dark) .VPNavBarMenuLink:hover,
+html:not(.dark) .VPNavBarMenuLink.active {
+  color: #111111 !important;
+}
+
+/* SIDEBAR */
+
+html:not(.dark) .VPSidebar {
+  background: #fafafa !important;
+  border-right: 1px solid #e5e5e5;
+}
+
+html:not(.dark) .VPSidebar .link:hover {
+  background: #eeeeee;
+}
+
+html:not(.dark) .VPSidebarItem.level-0 > .item > .text {
+  color: #777777;
+}
+
+html:not(.dark) .VPSidebarItem.is-active > .item > .link {
+  background: #eaeaea;
+}
+
+html:not(.dark) .VPSidebarItem.is-active > .item > .link .text {
+  color: #111111;
+}
+
+/* DOCUMENT */
+
+html:not(.dark) .VPContent,
+html:not(.dark) .VPDoc {
+  background: #ffffff;
+}
+
+html:not(.dark) .VPDoc h1,
+html:not(.dark) .VPDoc h2,
+html:not(.dark) .VPDoc h3 {
+  color: #171717;
+}
+
+html:not(.dark) .VPDoc h2 {
+  border-bottom-color: #e5e5e5;
+}
+
+html:not(.dark) .VPDoc p,
+html:not(.dark) .VPDoc li {
+  color: #525252;
+}
+
+html:not(.dark) .VPDoc strong {
+  color: #171717;
+}
+
+html:not(.dark) .VPDoc a {
+  color: #171717;
+  text-decoration-color: #b5b5b5;
+}
+
+html:not(.dark) .VPDoc a:hover {
+  color: #666666;
+}
+
+/* CODE BLOCKS */
+
+html:not(.dark) div[class*="language-"] {
+  background: #f7f7f7 !important;
+  border: 1px solid #e5e5e5;
+}
+
+html:not(.dark) div[class*="language-"] pre {
+  background: transparent !important;
+}
+
+html:not(.dark) div[class*="language-"] .lang {
+  color: #999999;
+}
+
+/* CUSTOM CONTAINERS */
+
+html:not(.dark) .vp-doc .custom-block {
+  background: #f8f8f8;
+  border-color: #e2e2e2;
+}
+
+html:not(.dark) .vp-doc .custom-block .custom-block-title {
+  color: #171717;
+}
+
+/* TABLES */
+
+html:not(.dark) .vp-doc table {
+  border-color: #e2e2e2;
+}
+
+html:not(.dark) .vp-doc th {
+  background: #f0f0f0;
+  color: #171717;
+}
+
+html:not(.dark) .vp-doc td {
+  background: #ffffff;
+  color: #525252;
+}
+
+html:not(.dark) .vp-doc th,
+html:not(.dark) .vp-doc td {
+  border-color: #e5e5e5;
+}
+
+/* SEARCH */
+
+html:not(.dark) .DocSearch-Button,
+html:not(.dark) .VPLocalSearchBox .shell {
+  background: #f7f7f7 !important;
+  border: 1px solid #e2e2e2 !important;
+}
+
+/* OUTLINE */
+
+html:not(.dark) .VPDoc .outline {
+  border-left-color: #e5e5e5;
+}
+
+html:not(.dark) .VPDoc .outline-title {
+  color: #777777;
+}
+
+/* FOOTER */
+
+html:not(.dark) .VPDocFooter {
+  border-top-color: #e5e5e5;
+}
+
+html:not(.dark) .VPDocFooter .prev,
+html:not(.dark) .VPDocFooter .next {
+  background: #fafafa;
+  border-color: #e5e5e5;
+}
+
+html:not(.dark) .VPDocFooter .prev:hover,
+html:not(.dark) .VPDocFooter .next:hover {
+  background: #f0f0f0;
+  border-color: #cccccc;
+}
+
+
+/* =========================================
+   SSMP — TRUE OLED DARK MODE
+   ========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --vp-c-brand-1: #ffffff;
+  --vp-c-brand-2: #d4d4d4;
+  --vp-c-brand-3: #a3a3a3;
+  --vp-c-brand-soft: rgba(255, 255, 255, 0.08);
+}
+
+.dark {
+  /* Every surface is OLED black */
+  --vp-c-bg: #000000;
+  --vp-c-bg-alt: #000000;
+  --vp-c-bg-elv: #000000;
+  --vp-c-bg-soft: #000000;
+
+  /* Typography */
+  --vp-c-text-1: #ffffff;
+  --vp-c-text-2: #b3b3b3;
+  --vp-c-text-3: #737373;
+
+  /* Subtle separation */
+  --vp-c-divider: #1a1a1a;
+  --vp-c-border: #202020;
+  --vp-c-gutter: #000000;
+
+  /* Code */
+  --vp-code-block-bg: #000000;
+  --vp-code-line-highlight-color: rgba(255,255,255,0.04);
+}
+
+/* Main backgrounds */
+.dark body,
+.dark .VPContent,
+.dark .VPDoc,
+.dark .VPNav,
+.dark .VPNavBar,
+.dark .VPSidebar,
+.dark .VPNavScreen,
+.dark .VPLocalSearchBox,
+.dark .VPDoc .aside {
+  background: #000000 !important;
+}
+
+/* Navbar */
+.dark .VPNav {
+  background: rgba(21, 21, 21, 0.92) !important;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+/* Sidebar */
+.dark .VPSidebar {
+  background: #000000 !important;
+  border-right: 1px solid #1a1a1a;
+}
+
+.dark .VPSidebarItem.is-active > .item > .link {
+  background: #141414;
+}
+
+/* Code blocks */
+.dark div[class*="language-"] {
+  background: #000000 !important;
+  border: 1px solid #202020;
+  box-shadow: none !important;
+}
+
+.dark div[class*="language-"] pre {
+  background: #000000 !important;
+}
+
+/* Tables */
+.dark .vp-doc th {
+  background: #101010;
+}
+
+.dark .vp-doc td {
+  background: #000000;
+}
+
+/* Custom blocks */
+.dark .vp-doc .custom-block {
+  background: #000000;
+  border: 1px solid #242424;
+}
+
+/* Search */
+.dark .VPLocalSearchBox .shell {
+  background: #000000 !important;
+  border: 1px solid #252525 !important;
+}
+
+/* Footer navigation */
+.dark .VPDocFooter .prev,
+.dark .VPDocFooter .next {
+  background: #000000;
+  border: 1px solid #252525;
+}
+
+
+/* =========================================
+   CUSTOM OLED SCROLLBAR
+   ========================================= */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #444444 #000000;
+}
+
+/* Chromium, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303030;
+  border-radius: 999px;
+  border: 2px solid #000000;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #888888;
+}
+
+/* Hide scrollbar corner */
+::-webkit-scrollbar-corner {
+  background: #000000;
+}
+
+
+/* =========================================
+   SSMP WIKI — ROUNDED DESIGN SYSTEM
+   Inspired by the main website
+   ========================================= */
+
+:root {
+  --wiki-radius-sm: 8px;
+  --wiki-radius-md: 12px;
+  --wiki-radius-lg: 18px;
+  --wiki-radius-xl: 22px;
+
+  --wiki-accent: #7090bd;
+  --wiki-accent-strong: #779de2;
+}
+
+/* =========================================
+   GLOBAL
+   ========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #444444 transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(112, 144, 189, 0.35);
+  color: inherit;
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444444;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  min-height: 35px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7090bd;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+/* Search button */
+.DocSearch-Button,
+.VPLocalSearchBox .search-bar {
+  border-radius: var(--wiki-radius-md) !important;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.VPSidebar {
+  border-radius: 0 var(--wiki-radius-lg) var(--wiki-radius-lg) 0;
+}
+
+.VPSidebarItem .item .link {
+  border-radius: var(--wiki-radius-sm);
+  transition:
+    background .2s ease,
+    color .2s ease;
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  border-radius: var(--wiki-radius-sm);
+}
+
+/* =========================================
+   DOCUMENT CONTENT
+   ========================================= */
+
+.VPDoc h1,
+.VPDoc h2,
+.VPDoc h3 {
+  letter-spacing: -0.045em;
+}
+
+.VPDoc h2 {
+  padding-bottom: 12px;
+}
+
+/* Links */
+.vp-doc a {
+  transition: color .2s ease;
+}
+
+/* =========================================
+   CODE BLOCKS
+   ========================================= */
+
+div[class*="language-"] {
+  border-radius: var(--wiki-radius-lg) !important;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: none !important;
+}
+
+div[class*="language-"] pre {
+  border-radius: var(--wiki-radius-lg);
+}
+
+div[class*="language-"] .lang {
+  top: 12px;
+  right: 15px;
+}
+
+/* Inline code */
+.vp-doc :not(pre) > code {
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+/* =========================================
+   CUSTOM CONTAINERS
+   ========================================= */
+
+.vp-doc .custom-block {
+  padding: 18px 20px;
+  border-radius: var(--wiki-radius-md);
+  border-width: 1px;
+}
+
+/* =========================================
+   TABLES
+   ========================================= */
+
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--wiki-radius-lg);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc th:first-child {
+  border-top-left-radius: var(--wiki-radius-md);
+}
+
+.vp-doc th:last-child {
+  border-top-right-radius: var(--wiki-radius-md);
+}
+
+/* =========================================
+   SEARCH DIALOG
+   ========================================= */
+
+.VPLocalSearchBox .shell {
+  border-radius: var(--wiki-radius-xl) !important;
+  overflow: hidden;
+}
+
+.VPLocalSearchBox .search-bar {
+  border-radius: var(--wiki-radius-md);
+}
+
+.VPLocalSearchBox .result {
+  border-radius: var(--wiki-radius-sm);
+}
+
+/* =========================================
+   OUTLINE
+   ========================================= */
+
+.VPDoc .outline-link {
+  border-radius: 6px;
+  transition:
+    color .2s ease,
+    background .2s ease;
+}
+
+/* =========================================
+   FOOTER NAVIGATION
+   ========================================= */
+
+.VPDocFooter .prev,
+.VPDocFooter .next {
+  border-radius: var(--wiki-radius-lg);
+  transition:
+    border-color .2s ease,
+    background .2s ease,
+    transform .2s ease;
+}
+
+.VPDocFooter .prev:hover,
+.VPDocFooter .next:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.VPButton {
+  border-radius: var(--wiki-radius-md) !important;
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    border-color .2s ease;
+}
+
+.VPButton:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PAGINATION / NAVIGATION
+   ========================================= */
+
+.VPLink {
+  border-radius: var(--wiki-radius-md);
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+  .VPSidebar {
+    border-radius: 0;
+  }
+
+  .VPNavBar {
+    border-radius: 0;
+  }
+
+  div[class*="language-"] {
+    border-radius: var(--wiki-radius-md) !important;
+  }
+
+  .VPDocFooter .prev,
+  .VPDocFooter .next {
+    border-radius: var(--wiki-radius-md);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* =========================================
+   NAVBAR — ROUNDED GLASS SURFACE
+   ========================================= */
+
+/* Keep the outer layers transparent */
+.VPNav {
+  background: transparent !important;
+}
+
+/* The actual navbar becomes the rounded surface */
+.VPNavBar {
+  background: rgba(6, 6, 6, 0.92) !important;
+  border: 1px solid rgba(204, 204, 205, 0.13);
+  border-top: none;
+  overflow: hidden;
+}
+
+/* Remove rectangular backgrounds from inner layers */
+.VPNavBar .wrapper,
+.VPNavBar .container {
+  background: transparent !important;
+}
+
+/* OLED dark mode */
+.dark .VPNavBar {
+  background: rgba(0, 0, 0, 0.94) !important;
+  border-color: #1a1a1a;
+}
+
+/* Light mode */
+html:not(.dark) .VPNavBar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: #e5e5e5;
+}
+
+/* =========================================
+   OLED SEARCH DIALOG
+   ========================================= */
+
+.dark .VPLocalSearchBox {
+  background: transparent !important;
+}
+
+.dark .VPLocalSearchBox .backdrop {
+  background: rgba(0, 0, 0, 0.65) !important;
+}
+
+.dark .VPLocalSearchBox .shell {
+  background: #000000 !important;
+  border: 1px solid #252525 !important;
+  border-radius: var(--wiki-radius-xl) !important;
+}

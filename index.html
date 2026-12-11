@@ -35,31 +35,56 @@
   <meta name="twitter:image" content="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-logo-newest.png">
   <meta name="twitter:image:alt" content="Siddy's Simple Plugin logo">
   <script src="assets/js/app.js" defer></script>
+  
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Siddy's Simple Plugin",
-    "alternateName": "SSMP",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Minecraft Java Edition",
-    "description": "A feature-rich Minecraft server plugin combining economy, moderation, management, customization and utilities. Easier, quicker and better way of making a minecraft server.",
-    "url": "https://siddys-simple-plugin.siddy.workers.dev/",
-    "author": {
-      "@type": "Person",
-      "name": "Siddharth C."
-    },
-    "license": "https://opensource.org/license/mit"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Siddy's Simple Plugin",
-    "alternateName": "SSMP",
-    "url": "https://siddys-simple-plugin.siddy.workers.dev/"
-  }
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://siddys-simple-plugin.siddy.workers.dev/#website",
+          "name": "Siddy's Simple Plugin",
+          "alternateName": "SSMP",
+          "url": "https://siddys-simple-plugin.siddy.workers.dev/"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://siddys-simple-plugin.siddy.workers.dev/#software",
+          "name": "Siddy's Simple Plugin",
+          "alternateName": "SSMP",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Minecraft Java Edition",
+          "description": "A free, open-source Minecraft server plugin combining economy, moderation, management, customization and utilities.",
+          "url": "https://siddys-simple-plugin.siddy.workers.dev/",
+          "image": "https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/main/external-textures/main-logo-newest.png",
+          "author": {
+            "@type": "Person",
+            "name": "Siddharth C."
+          },
+          "license": "https://opensource.org/license/mit",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "codeRepository": "https://github.com/SiddharthC0/siddys-simple-plugin",
+          "downloadUrl": "https://modrinth.com/plugin/siddys-simple-plugin",
+          "softwareVersion": "8.0.0",
+          "featureList": [
+            "Minecraft server economy",
+            "Server shops and auction house",
+            "Player management and moderation",
+            "Ranks and permissions",
+            "Homes, warps and teleportation",
+            "Animated scoreboards and tablists",
+            "Modular configuration",
+            "Vault integration",
+            "PlaceholderAPI integration",
+            "Developer API"
+          ]
+        }
+      ]
+    }
   </script>
 </head>
 <body>
