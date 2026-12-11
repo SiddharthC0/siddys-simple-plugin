@@ -1,6 +1,6 @@
 <div align="center">
-<img src="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-title_fai-edition.png" alt="Siddy's Simple Pugin Title Image"><br>
-<img alt="website" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/documentation/website_vector.svg" href="https://siddys-simple-plugin.siddy.workers.dev"><br>
+<img src="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-title_fai-edition.png" alt="Siddy's Simple Pugin Title Image"><br><br>
+<a href="https://siddys-simple-plugin.siddy.workers.dev"><img alt="website" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/documentation/website_vector.svg"></a><br>
 <h2>⚠️ Before moving on, read this quickly! ⚠️</h2>
 <p>Support for Spigot and Bukkit has been revoked. Now, the plugin's newer versions only support paper, because of the requirement of Paper's DialogAPI. So you must make sure that all the latest versions of the plugin are <b>ONLY</b> present in the Paper / Purpur releases, and if you nag after getting an older one, I told you!</p>
 
@@ -37,6 +37,7 @@ Siddy's Simple Plugin focuses entirely on user-end experience, while creating a 
 
 <div align="center">
 <h2>Economy features</h2></div>
+
 - Player shops
 - Kits
 - Server shops (with subshops too!)
