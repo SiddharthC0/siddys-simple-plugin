@@ -99,7 +99,7 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
 .feature-card p { color: var(--muted); font-size: 11px; line-height: 1.8; min-height: 42px; margin-bottom: 18px; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }.tag-row span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; color: #a9b5c4; font: 9px "DM Mono", monospace; }
 .release-section { padding-top: 40px; padding-bottom: 100px; }
-.release-panel { margin-top: 22px; display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.19); border-radius: 20px; background: radial-gradient(circle at 12% 5%, rgba(0, 0, 0, 0.12), transparent 42%), #121923; }
+.release-panel { margin-top: 22px; display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.19); border-radius: 20px; background: radial-gradient(circle at 12% 5%, rgba(0, 0, 0, 0.12), transparent 42%), #151617; }
 .release-main { padding: 42px 45px; position: relative; }
 .release-topline { display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #8190a2; font: 9px "DM Mono", monospace; letter-spacing: .08em; }
 .status-pill { color: var(--accent); display: flex; align-items: center; gap: 7px; }.status-pill i { width: 5px; height: 5px; }
@@ -325,7 +325,7 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
   z-index: -1;
 
   top: -100%;
-  bottom: -10px;
+  bottom: -150px;
 
   left: calc(49% - 50vw);
   width: 100vw;
@@ -333,6 +333,20 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
   background-image: url(./cta-inner-bg.webp);
   background-size: cover;
   background-position: top;
+
+  /* Fade the image into the black page background */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 20%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 20%,
+    transparent 100%
+  );
 
   border-bottom-left-radius: var(--radius);
   border-bottom-right-radius: var(--radius);
@@ -740,7 +754,7 @@ h2 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.0
   position: relative;
   padding: 27px 30px 20px;
   overflow: hidden;
-  background: rgba(255,255,255,.025);
+  background: rgba(42, 38, 38, 0.025);
   border: 1px solid rgba(255,255,255,.09);
   border-radius: 12px;
   transition: border-color .2s ease, transform .2s ease, background .2s ease;
@@ -1653,6 +1667,12 @@ specialtexty::before {
     }
 }
 
+.hero h1 span,
 .releases-hero h1 span {
+  color: white;
+}
+
+.hero h1,
+.releases-hero h1 {
   color: black;
 }
