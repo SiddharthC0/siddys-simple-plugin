@@ -7,9 +7,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/*"
-    ],
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
   },
 
@@ -24,5 +22,12 @@
       "database_name": "siddys-simple-telemetry",
       "database_id": "2dcbaffb-c452-4248-a04d-b4cd20c6b486"
     }
-  ]
+  ],
+
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  }
 }

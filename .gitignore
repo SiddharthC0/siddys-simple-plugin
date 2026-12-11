@@ -1,15 +1,13 @@
-<<<<<<< HEAD
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 .kotlin
-
-performance/SP-SRC-Analysis
+# SP-SRC generated analysis
+performance/SP-SRC-Analysis/
 performance/decoded_profile.json
 performance/siddys-simple-plugin.sparkprofile
-
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
@@ -60,7 +58,7 @@ bin/
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+*.sparkprofile
 *.jar
 *.war
 *.nar
@@ -69,7 +67,5 @@ bin/
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
->>>>>>> 0e86689d7f71722924381eed862503151be7ef47
