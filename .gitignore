@@ -6,6 +6,10 @@ build/
 !**/src/test/**/build/
 .kotlin
 
+performance/SP-SRC-Analysis
+performance/decoded_profile.json
+performance/siddys-simple-plugin.sparkprofile
+
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
