@@ -5,11 +5,11 @@ import org.bukkit.entity.Player;
 
 public final class ToggleSystem {
 
-    private final PlayerInformationSystem playerInfo;
+    private final PlayerConfigurationSystem playerInfo;
     private ScoreboardSystem scoreboardSystem;
     private InfoBarSystem infoBarSystem;
 
-    public ToggleSystem(PlayerInformationSystem playerInfo) {
+    public ToggleSystem(PlayerConfigurationSystem playerInfo) {
         this.playerInfo = playerInfo;
     }
 

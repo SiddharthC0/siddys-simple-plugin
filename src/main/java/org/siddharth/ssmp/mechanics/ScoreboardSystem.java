@@ -6,7 +6,6 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
-import org.siddharth.ssmp.mechanics.PlaceholderSystem;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -55,7 +54,7 @@ public class ScoreboardSystem implements Listener {
     private final Map<UUID, Board> boards = new HashMap<>();
 
     private YamlConfiguration config;
-    private PlayerInformationSystem playerInformationSystem;
+    private PlayerConfigurationSystem playerConfigurationSystem;
     private BukkitTask updateTask;
     private Method placeholderMethod;
     private List<String> lineTemplates = new ArrayList<>();
@@ -76,8 +75,8 @@ public class ScoreboardSystem implements Listener {
         loadValues();
     }
 
-    public void setPlayerInformationSystem(PlayerInformationSystem system) {
-        this.playerInformationSystem = system;
+    public void setPlayerInformationSystem(PlayerConfigurationSystem system) {
+        this.playerConfigurationSystem = system;
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             refreshPlayer(player);
@@ -89,7 +88,7 @@ public class ScoreboardSystem implements Listener {
             return false;
         }
 
-        return playerInformationSystem == null || playerInformationSystem.isEnabled(player, SETTING);
+        return playerConfigurationSystem == null || playerConfigurationSystem.isEnabled(player, SETTING);
     }
 
 

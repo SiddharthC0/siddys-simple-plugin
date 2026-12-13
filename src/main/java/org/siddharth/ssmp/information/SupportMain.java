@@ -22,6 +22,9 @@ public final class SupportMain implements CommandExecutor, TabCompleter {
     private final SupportGUI gui;
     private final Map<String, supportTopic> topics = new LinkedHashMap<>();
 
+    private String bookColor(String content) {
+        return ChatColor.BLACK + ChatColor.stripColor(color(content));
+    }
     // Because i care about you, i added msgs right here :D
     private String message_sendSupportMessage = "&cNeed assistance? Use /ssmp help to open the help menu";
     private String message_sendSupportLocation = "&cSupport is available through /ssmp support or /support";
@@ -127,7 +130,7 @@ public final class SupportMain implements CommandExecutor, TabCompleter {
                 }
             }
 
-            openSupportBook(player, topic.name, content.toString());
+            openSupportBook(player, topic.name, bookColor(content.toString()));
             return true;
         }
 
@@ -138,7 +141,8 @@ public final class SupportMain implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        openSupportBook(player, topic.name + " - " + section.name, section.content.toString());
+        openSupportBook(player, topic.name + " - " + section.name,
+        bookColor(section.content.toString()));
         return true;
     }
 

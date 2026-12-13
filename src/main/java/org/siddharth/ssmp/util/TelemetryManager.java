@@ -19,20 +19,21 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public final class TelemetryManager {
 
-    private static final String ENDPOINT =
-            "https://siddys-simple-plugin.siddy.workers.dev/api/telemetry";
-
+    private static final String ENDPOINT = "https://siddys-simple-plugin.siddy.workers.dev/api/telemetry";
     private static final String SSMP_PACKAGE = "org.siddharth.ssmp.";
-
     private final SiddysSimplePlugin plugin;
     private final HttpClient client;
-
     private final Path installIdFile;
     private final String installId;
 
+    private static final int MAX_ERROR_REPORTS = 5;
+    private final Map<String, AtomicInteger> errorCounts = new ConcurrentHashMap<>();
     public TelemetryManager(SiddysSimplePlugin plugin) {
         this.plugin = plugin;
 
@@ -64,6 +65,7 @@ public final class TelemetryManager {
 
     /**
      * Reports an exception to the ERRORS table.
+     * first time using javadoc, is me smart?
      */
     public void reportException(Throwable exception) {
         if (!isEnabled() || exception == null) {
@@ -93,9 +95,22 @@ public final class TelemetryManager {
             return;
         }
 
+        String exceptionType = exception.getClass().getName();
+
+        String errorKey = exceptionType + "|" + String.join("|", frames);
+
+        int count = errorCounts.computeIfAbsent(
+                errorKey,
+                key -> new AtomicInteger()
+        ).incrementAndGet();
+
+        if (count > MAX_ERROR_REPORTS) {
+            return;
+        }
+
         send(
                 "ERROR",
-                exception.getClass().getName(),
+                exceptionType,
                 frames
         );
     }

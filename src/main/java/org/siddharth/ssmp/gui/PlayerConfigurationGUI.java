@@ -10,7 +10,7 @@ import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.siddharth.ssmp.mechanics.PlayerInformationSystem;
+import org.siddharth.ssmp.mechanics.PlayerConfigurationSystem;
 import org.siddharth.ssmp.mechanics.ScoreboardSystem;
 import org.siddharth.ssmp.mechanics.InfoBarSystem;
 import org.siddharth.ssmp.mechanics.ToggleSystem;
@@ -19,14 +19,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class PlayerInformationGUI implements Listener {
+public class PlayerConfigurationGUI implements Listener {
 
-    private final PlayerInformationSystem playerInfo;
+    private final PlayerConfigurationSystem playerInfo;
     private ScoreboardSystem scoreboardSystem;
     private InfoBarSystem infoBarSystem;
     private ToggleSystem toggleSystem;
 
-    public PlayerInformationGUI(PlayerInformationSystem playerInfo) {
+    public PlayerConfigurationGUI(PlayerConfigurationSystem playerInfo) {
         this.playerInfo = playerInfo;
     }
 
@@ -46,7 +46,7 @@ public class PlayerInformationGUI implements Listener {
                         createToggleButton(
                                 viewer,
                                 "Chat Ping Notifications",
-                                PlayerInformationSystem.CHAT_PING_NOTIFICATIONS
+                                PlayerConfigurationSystem.CHAT_PING_NOTIFICATIONS
                         )
                 ))
         ));
@@ -58,12 +58,12 @@ public class PlayerInformationGUI implements Listener {
                         createToggleButton(
                                 viewer,
                                 "Send Chat Pings",
-                                PlayerInformationSystem.CHAT_PINGS
+                                PlayerConfigurationSystem.CHAT_PINGS
                         ),
                         createToggleButton(
                                 viewer,
                                 "Chat Sounds",
-                                PlayerInformationSystem.CHAT_SOUNDS
+                                PlayerConfigurationSystem.CHAT_SOUNDS
                         )
                 ))
         ));

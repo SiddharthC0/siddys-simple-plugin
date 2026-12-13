@@ -6,12 +6,12 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.siddharth.ssmp.gui.PlayerInformationGUI;
+import org.siddharth.ssmp.gui.PlayerConfigurationGUI;
 
 public class PlayerInformationCommands implements CommandExecutor {
-    private final PlayerInformationGUI gui;
+    private final PlayerConfigurationGUI gui;
 
-    public PlayerInformationCommands(PlayerInformationGUI gui) {
+    public PlayerInformationCommands(PlayerConfigurationGUI gui) {
         this.gui = gui;
     }
 

@@ -10,7 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.siddharth.ssmp.SiddysSimplePlugin;
 import org.siddharth.ssmp.mechanics.PlaceholderSystem;
-import org.siddharth.ssmp.mechanics.PlayerInformationSystem;
+import org.siddharth.ssmp.mechanics.PlayerConfigurationSystem;
 import org.siddharth.ssmp.mechanics.RankSystem;
 
 import java.util.ArrayList;
@@ -19,6 +19,8 @@ import java.util.List;
 import java.util.function.Function;
 
 public class ChatFormatting implements Listener {
+
+
 
     private final SiddysSimplePlugin plugin;
     private final ChatConfig config;
@@ -39,8 +41,9 @@ public class ChatFormatting implements Listener {
         delivery = new ChatDelivery(plugin, config);
     }
 
-    public void setPlayerInformationSystem(PlayerInformationSystem playerInfo) {
+    public void setPlayerInformationSystem(PlayerConfigurationSystem playerInfo) {
         delivery.setPlayerInformationSystem(playerInfo);
+        builder.setPlayerInformationSystem(playerInfo);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -80,15 +83,13 @@ public class ChatFormatting implements Listener {
                     recipients.remove(sender);
                 }
 
-                BaseComponent[] components = builder.build(sender, message);
-
                 List<Player> mentionedPlayers =
                         builder.getMentionedPlayers(message);
 
                 delivery.deliver(
                         sender,
                         recipients,
-                        components,
+                        recipient -> builder.build(sender, message, recipient),
                         mentionedPlayers
                 );
 

@@ -10,7 +10,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
-public class PlayerInformationSystem {
+public class PlayerConfigurationSystem {
 
     public static final String CHAT_PINGS = "chat.pings";
     public static final String CHAT_PING_NOTIFICATIONS = "notifications.chat-pings";
@@ -26,7 +26,7 @@ public class PlayerInformationSystem {
     private final YamlConfiguration config;
     private final YamlConfiguration players;
 
-    public PlayerInformationSystem(
+    public PlayerConfigurationSystem(
             SiddysSimplePlugin plugin,
             Economy economy,
             LevelSystem levels,
@@ -167,6 +167,24 @@ public class PlayerInformationSystem {
 
     public YamlConfiguration getConfig() {
         return config;
+    }
+
+    public void setSetting(UUID uuid, String setting, boolean value) {
+        if (uuid == null || setting == null || setting.isBlank()) return;
+
+        players.set("players." + uuid + "." + setting, value);
+        savePlayers();
+    }
+
+    public boolean getSetting(UUID uuid, String setting, boolean defaultValue) {
+        if (uuid == null || setting == null || setting.isBlank()) {
+            return defaultValue;
+        }
+
+        return players.getBoolean(
+                "players." + uuid + "." + setting,
+                defaultValue
+        );
     }
 
     public YamlConfiguration getPlayers() {

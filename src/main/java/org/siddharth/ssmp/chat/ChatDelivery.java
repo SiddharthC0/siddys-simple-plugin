@@ -5,35 +5,26 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.siddharth.ssmp.SiddysSimplePlugin;
-import org.siddharth.ssmp.mechanics.PlayerInformationSystem;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
+import org.siddharth.ssmp.mechanics.PlayerConfigurationSystem;
+
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
-
+import java.util.function.Function;
 public class ChatDelivery {
 
     private final SiddysSimplePlugin plugin;
     private final ChatConfig config;
 
-    private PlayerInformationSystem playerInfo;
+    private PlayerConfigurationSystem playerInfo;
 
     public ChatDelivery(SiddysSimplePlugin plugin, ChatConfig config) {
         this.plugin = plugin;
         this.config = config;
     }
 
-    public void setPlayerInformationSystem(PlayerInformationSystem playerInfo) {
+    public void setPlayerInformationSystem(PlayerConfigurationSystem playerInfo) {
         this.playerInfo = playerInfo;
-    }
-
-    public void deliver(
-            Player sender,
-            Collection<Player> recipients,
-            BaseComponent[] message
-    ) {
-        deliver(sender, recipients, message, List.of());
     }
 
     public void deliver(
@@ -42,11 +33,24 @@ public class ChatDelivery {
             BaseComponent[] message,
             Collection<Player> mentionedPlayers
     ) {
-        if (message == null || recipients == null) {
+        deliver(sender, recipients, recipient -> message, mentionedPlayers);
+    }
+
+    public void deliver(
+            Player sender,
+            Collection<Player> recipients,
+            Function<Player, BaseComponent[]> messageProvider,
+            Collection<Player> mentionedPlayers
+    ) {
+        if (messageProvider == null || recipients == null) {
             return;
         }
 
-        plugin.getLogger().info(BaseComponent.toLegacyText(message));
+        BaseComponent[] logMessage = messageProvider.apply(sender);
+
+        if (logMessage != null) {
+            plugin.getLogger().info(BaseComponent.toLegacyText(logMessage));
+        }
 
         boolean skipDisconnected = config.getDelivery()
                 .getBoolean("skip-disconnected", true);
@@ -72,23 +76,24 @@ public class ChatDelivery {
             }
 
             try {
+                BaseComponent[] message = messageProvider.apply(recipient);
+
+                if (message == null) {
+                    continue;
+                }
+
                 recipient.spigot().sendMessage(message);
 
                 boolean isMentioned = pingsAllowed
                         && mentionedPlayers != null
                         && mentionedPlayers.stream().anyMatch(
                         mentioned -> mentioned != null
-                                && mentioned.getUniqueId().equals(
-                                recipient.getUniqueId()
-                        )
+                                && mentioned.getUniqueId().equals(recipient.getUniqueId())
                 );
 
                 boolean receivesPing = isMentioned
                         && (playerInfo == null
-                        || playerInfo.isEnabled(
-                        recipient,
-                        "notifications.chat-pings"
-                ));
+                        || playerInfo.isEnabled(recipient, "notifications.chat-pings"));
 
                 if (receivesPing) {
                     playSound(
@@ -120,8 +125,6 @@ public class ChatDelivery {
                 }
 
             } catch (Exception e) {
-                plugin.reportException(e);
-                plugin.reportException(e);
                 plugin.reportException(e);
                 plugin.getLogger().warning(
                         "Could not deliver chat to "

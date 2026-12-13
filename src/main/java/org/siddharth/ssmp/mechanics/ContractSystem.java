@@ -33,7 +33,7 @@ public class ContractSystem implements Listener {
     private final File contractsFile;
     private final File dataFile;
     private final YamlConfiguration config;
-    private final YamlConfiguration contracts;
+    private YamlConfiguration contracts;
     private final YamlConfiguration data;
     public ContractSystem(JavaPlugin plugin, Economy economy, LevelSystem levels) {
         this.plugin = plugin;
@@ -56,6 +56,7 @@ public class ContractSystem implements Listener {
         config = YamlConfiguration.loadConfiguration(configFile);
         contracts = YamlConfiguration.loadConfiguration(contractsFile);
         data = YamlConfiguration.loadConfiguration(dataFile);
+        generateDefaultContracts();
 
         config.addDefault("settings.max-active-contracts", 0);
         config.addDefault("settings.save-on-change", true);
@@ -66,6 +67,156 @@ public class ContractSystem implements Listener {
             save(contracts, contractsFile);
         }
     }
+
+
+    private void generateDefaultContracts() {
+        boolean changed = false;
+
+        changed |= addDefaultContract(
+                "woodcutter", "Woodcutter", "Collect 32 oak logs.",
+                "EASY",
+                List.of(task("Collect Oak Logs", "collectresource", "OAK_LOG", 32)),
+                150, 50, 0
+        );
+
+        changed |= addDefaultContract(
+                "miner", "Deep Miner", "Gather valuable underground resources.",
+                "NORMAL",
+                List.of(
+                        task("Collect Iron Ore", "collectresource", "IRON_ORE", 16),
+                        task("Collect Coal", "collectresource", "COAL", 32)
+                ),
+                350, 150, 0
+        );
+
+        changed |= addDefaultContract(
+                "farmer", "Farmer's Duty", "Gather crops for the village.",
+                "EASY",
+                List.of(
+                        task("Obtain Wheat", "obtainitem", "WHEAT", 32),
+                        task("Obtain Carrots", "obtainitem", "CARROT", 16)
+                ),
+                200, 75, 0
+        );
+
+        changed |= addDefaultContract(
+                "hunter", "Monster Hunter", "Defeat hostile creatures.",
+                "NORMAL",
+                List.of(
+                        task("Defeat Zombies", "killtarget", "ZOMBIE", 10),
+                        task("Defeat Skeletons", "killtarget", "SKELETON", 10)
+                ),
+                400, 200, 0
+        );
+
+        changed |= addDefaultContract(
+                "angler", "Experienced Angler", "Catch some fish.",
+                "EASY",
+                List.of(task("Obtain Cod", "obtainitem", "COD", 10)),
+                175, 100, 0
+        );
+
+        changed |= addDefaultContract(
+                "blacksmith", "Blacksmith's Order", "Craft valuable equipment.",
+                "NORMAL",
+                List.of(
+                        task("Obtain Iron Sword", "obtainitem", "IRON_SWORD", 1),
+                        task("Obtain Iron Pickaxe", "obtainitem", "IRON_PICKAXE", 1)
+                ),
+                450, 250, 0
+        );
+
+        changed |= addDefaultContract(
+                "slayer", "The Slayer", "Defeat powerful enemies.",
+                "HARD",
+                List.of(
+                        task("Defeat Endermen", "killtarget", "ENDERMAN", 5),
+                        task("Defeat Blazes", "killtarget", "BLAZE", 5)
+                ),
+                650, 350, 1
+        );
+
+        changed |= addDefaultContract(
+                "treasure", "Treasure Collector", "Collect precious materials.",
+                "HARD",
+                List.of(
+                        task("Obtain Diamonds", "obtainitem", "DIAMOND", 8),
+                        task("Obtain Emeralds", "obtainitem", "EMERALD", 5)
+                ),
+                800, 400, 1
+        );
+
+        changed |= addDefaultContract(
+                "bountyhunter", "Bounty Hunter", "Claim a player bounty.",
+                "HARD",
+                List.of(task("Claim a Bounty", "bountyhunter", "", 1)),
+                1000, 500, 1
+        );
+
+        changed |= addDefaultContract(
+                "boss", "Boss Slayer", "Defeat the mighty Wither.",
+                "VERY_HARD",
+                List.of(task("Defeat the Wither", "defeatboss", "WITHER", 1)),
+                2000, 1000, 2
+        );
+
+        if (changed) {
+            save(contracts, contractsFile);
+        }
+    }
+
+    private boolean addDefaultContract(
+            String id,
+            String name,
+            String description,
+            String difficulty,
+            List<Map<String, Object>> tasks,
+            double money,
+            long xp,
+            int levelUpgrade
+    ) {
+        String path = "contracts." + id;
+
+        if (contracts.contains(path)) {
+            return false;
+        }
+
+        contracts.set(path + ".name", name);
+        contracts.set(path + ".description", description);
+        contracts.set(path + ".difficulty", difficulty);
+        contracts.set(path + ".tasks", tasks);
+        contracts.set(path + ".rewards.money", money);
+        contracts.set(path + ".rewards.xp", xp);
+        contracts.set(path + ".rewards.level-upgrade", levelUpgrade);
+
+        return true;
+    }
+
+    private Map<String, Object> task(
+            String name,
+            String type,
+            String material,
+            int amount
+    ) {
+        return Map.of(
+                "name", name,
+                "type", type,
+                "material", material,
+                "amount", amount
+        );
+    }
+
+
+    public void reloadContracts() {
+        contracts = YamlConfiguration.loadConfiguration(contractsFile);
+
+        generateDefaultContracts();
+
+        plugin.getLogger().info(
+                "Reloaded " + getContracts().size() + " contracts."
+        );
+    }
+
 
     private void migrateLegacyFile(File source, File destination) {
         if (destination.exists() || !source.exists()) {return;}
@@ -235,7 +386,7 @@ public class ContractSystem implements Listener {
             return;
         }
 
-        Player killer = entity instanceof Player player ? player.getKiller() : null;
+        Player killer = event.getEntity().getKiller();
 
         if (killer == null) {
             return;
@@ -384,7 +535,7 @@ public class ContractSystem implements Listener {
     }
 
     public void reload() {
-        save();
+        reloadContracts();
     }
 
     public YamlConfiguration getConfig() {

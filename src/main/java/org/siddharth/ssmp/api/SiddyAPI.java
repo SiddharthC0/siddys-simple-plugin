@@ -46,8 +46,8 @@ public final class SiddyAPI {
     public ContractGUI getContractGui() {return plugin.getContractGui();}
     public BountySystem getBounties() {return plugin.getBounties();}
     public BountyGUI getBountyGui() {return plugin.getBountyGui();}
-    public PlayerInformationSystem getPlayerInfo() {return plugin.getPlayerInfo();}
-    public PlayerInformationGUI getPlayerInfoGui() {return plugin.getPlayerInfoGui();}
+    public PlayerConfigurationSystem getPlayerInfo() {return plugin.getPlayerInfo();}
+    public PlayerConfigurationGUI getPlayerInfoGui() {return plugin.getPlayerInfoGui();}
     public ControlPanel getControl() {return plugin.getControl();}
     public ModerationSystem getModeration() {return plugin.getModeration();}
     public SupportMain getSupport() {return plugin.getSupport();}

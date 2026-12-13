@@ -2,9 +2,9 @@
 
 > A beginner-friendly, quick and powerful way to set up a big Minecraft SMP, just like DonutSMP...
 
-Siddy's Simple Plugin (SSMP) is an open-source Minecraft server plugin developed by Siddharth C. It combines a wide range of server management, gameplay, customization, and utility features into one configurable plugin.
+Siddy's Simple Plugin (SSMP) is an open-source Minecraft server plugin developed by Siddharth C. It combines a wide range of server management, gameplay, customization, and utility features into one configurable plugin. It comes with 200+ commands, 300+ permissions and 180+ identified issue resolver cases.
 
-Beyond introducing new features, SSMP aims to create a better experience for both server users and developers. It emphasizes an easy-to-understand configuration and implementation structure while providing a custom API that allows developers to build their own plugins alongside SSMP.
+Beyond introducing new features, SSMP aims to create a better experience for both server users and developers. It emphasizes an easy-to-understand configuration and implementation structure while providing a custom API that allows developers to build their own plugins alongside SSMP. 
 
 SSMP is completely free and open-source under the MIT License.
 
@@ -12,7 +12,7 @@ SSMP is completely free and open-source under the MIT License.
 
 - Developer: Siddharth C
 - License: MIT
-- Latest major release: Version 8
+- Latest major release: Version 9 Type 1 Iteration 27
 - Source code: https://github.com/SiddharthC0/siddys-simple-plugin
 - Website: https://siddys-simple-plugin.siddy.workers.dev
 
@@ -49,6 +49,7 @@ SSMP is completely free and open-source under the MIT License.
 - Server management and moderation through the control panel
 - Update checker
 - Modular architecture with configurable modules
+- Registeration and password protection + encryption through PKDF hash
 
 ### Developer Features
 - Custom SSMP API for third-party plugin integration
@@ -62,6 +63,8 @@ SSMP is completely free and open-source under the MIT License.
 - Automatic error detection
 - Error recovery and supported automatic fixes
 - Bug detection and recovery mechanisms
+- Automatic issue resolver
+- Isuue database with upto 180 identified error cases
 
 ### Documentation and Support
 - Quick Start Guide

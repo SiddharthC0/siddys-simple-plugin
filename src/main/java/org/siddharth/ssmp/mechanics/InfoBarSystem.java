@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
 public final class InfoBarSystem implements Listener {
 
     private final JavaPlugin plugin;
-    private PlayerInformationSystem playerInformationSystem;
+    private PlayerConfigurationSystem playerConfigurationSystem;
     private final Map<UUID, BossBar> bars = new HashMap<>();
     private final Map<UUID, String> lastTitles = new HashMap<>();
     private final Set<UUID> suspended = new HashSet<>();
@@ -72,8 +72,8 @@ public final class InfoBarSystem implements Listener {
         }
     }
 
-    public void setPlayerInformationSystem(PlayerInformationSystem system) {
-        this.playerInformationSystem = system;
+    public void setPlayerInformationSystem(PlayerConfigurationSystem system) {
+        this.playerConfigurationSystem = system;
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             updatePlayer(player);
@@ -304,8 +304,8 @@ public final class InfoBarSystem implements Listener {
                 true
         );
 
-        boolean interfaceEnabled = playerInformationSystem == null
-                || playerInformationSystem.isEnabled(player, "interface.infobar");
+        boolean interfaceEnabled = playerConfigurationSystem == null
+                || playerConfigurationSystem.isEnabled(player, "interface.infobar");
 
         return legacyEnabled && interfaceEnabled;
     }

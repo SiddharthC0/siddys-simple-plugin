@@ -468,6 +468,23 @@ public class NicknameSystem {
         }
     }
 
+    public boolean setNickname(UUID uuid, String nickname) {
+        if (uuid == null || !isValidNickname(nickname)) {
+            return false;
+        }
+
+        nickname = nickname.trim();
+
+        // First nickname is assigned only once.
+        if (nicknameData.containsKey(uuid)) {
+            return false;
+        }
+
+        nicknameData.put(uuid, nickname);
+        saveNickname(uuid);
+        return true;
+    }
+
     public File getNicknameFile() {
         return nicknameFile;
     }

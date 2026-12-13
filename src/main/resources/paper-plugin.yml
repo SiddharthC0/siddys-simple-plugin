@@ -1,12 +1,25 @@
 name: SiddysSimplePlugin
-version: 8.0.0
+version: 9.1.27
 main: org.siddharth.ssmp.SiddysSimplePlugin
-description: Siddys Simple Plugin 8.0.0 | B.I.C.
+description: >
+  A beginner friendly, quick and easy way to add tons of features to your server, without grinding for plugins for too long
+  Version 9.1.27 | B.U.I. 08 | V.I. 09
 author: Siddy
 api-version: '1.21.8'
-website: https://github.com/SiddharthC0/siddys-simple-plugin
+website: https://siddys-simple-plugin.siddy.workers.dev
 prefix: SiddysSimplePlugin
 bootstrapper: org.siddharth.ssmp.mechanics.Bootstrap
+
+dependencies:
+  server:
+    Vault:
+      load: OMIT
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: OMIT
+      required: false
+      join-classpath: true
 
 commands:
 
@@ -239,8 +252,525 @@ commands:
     usage: /tpcancel
     permission: ssmp.tpa
 
-permissions:
+  feed:
+    description: Restores your hunger.
+    permission: ssmp.player.feed
 
+  heal:
+    description: Restores your health.
+    permission: ssmp.player.heal
+
+  fly:
+    description: Toggles flight.
+    permission: ssmp.player.fly
+
+  god:
+    description: Toggles god mode.
+    permission: ssmp.player.god
+
+  near:
+    description: Finds nearby players.
+    permission: ssmp.player.near
+
+  repair:
+    description: Repairs your held item.
+    permission: ssmp.player.repair
+
+  trash:
+    description: Opens a disposal inventory.
+    permission: ssmp.player.trash
+
+  msg:
+    description: Sends a private message to a player.
+    aliases: [ tell, whisper ]
+    permission: ssmp.communication.message
+
+  reply:
+    description: Replies to your last private message.
+    aliases: [ r ]
+    permission: ssmp.communication.reply
+
+  mail:
+    description: Manages your mailbox.
+    permission: ssmp.communication.mail.read
+
+  anvil:
+    description: Opens a portable anvil.
+    permission: ssmp.inventory.anvil
+
+  enchanting:
+    description: Opens a portable enchanting table.
+    permission: ssmp.inventory.enchanting
+
+  grindstone:
+    description: Opens a portable grindstone.
+    permission: ssmp.inventory.grindstone
+
+  smithingtable:
+    description: Opens a portable smithing table.
+    permission: ssmp.inventory.smithingtable
+
+  loom:
+    description: Opens a portable loom.
+    permission: ssmp.inventory.loom
+
+  cartographytable:
+    description: Opens a portable cartography table.
+    permission: ssmp.inventory.cartographytable
+
+  stonecutter:
+    description: Opens a portable stonecutter.
+    permission: ssmp.inventory.stonecutter
+
+  furnace:
+    description: Opens a portable furnace.
+    permission: ssmp.inventory.furnace
+
+  blastfurnace:
+    description: Opens a portable blast furnace.
+    permission: ssmp.inventory.blastfurnace
+
+  smoker:
+    description: Opens a portable smoker.
+    permission: ssmp.inventory.smoker
+
+  brewingstand:
+    description: Opens a portable brewing stand.
+    permission: ssmp.inventory.brewingstand
+
+  more:
+    description: Fills your held item stack.
+    permission: ssmp.inventory.more
+
+  repairall:
+    description: Repairs all damaged inventory items.
+    permission: ssmp.inventory.repairall
+
+  rename:
+    description: Renames your held item.
+    permission: ssmp.inventory.rename
+
+  lore:
+    description: Edits your held item's lore.
+    permission: ssmp.inventory.lore
+
+  iteminfo:
+    description: Displays held item information.
+    permission: ssmp.inventory.iteminfo
+
+  itemdb:
+    description: Displays held item material information.
+    permission: ssmp.inventory.itemdb
+
+  durability:
+    description: Displays held item durability.
+    permission: ssmp.inventory.durability
+
+  clear:
+    description: Clears your inventory.
+    permission: ssmp.inventory.clear
+
+  stack:
+    description: Combines compatible inventory stacks.
+    permission: ssmp.inventory.stack
+
+  compact:
+    description: Compacts materials into blocks.
+    permission: ssmp.inventory.compact
+
+  uncompact:
+    description: Converts blocks back into materials.
+    permission: ssmp.inventory.uncompact
+
+  equip:
+    description: Equips held armor.
+    permission: ssmp.inventory.equip
+
+  unequip:
+    description: Unequips armor.
+    permission: ssmp.inventory.unequip
+
+  invsee:
+    description: Views another player's inventory.
+    permission: ssmp.inventory.invsee
+
+  endersee:
+    description: Views another player's ender chest.
+    permission: ssmp.inventory.endersee
+
+  recipe:
+    description: Displays recipes for an item.
+    permission: ssmp.inventory.recipe
+
+  recipes:
+    description: Displays recipe information.
+    permission: ssmp.inventory.recipes
+
+  invinfo:
+    description: Displays inventory statistics.
+    permission: ssmp.inventory.invinfo
+
+  armor:
+    description: Displays equipped armor.
+    permission: ssmp.inventory.armor
+
+  team:
+    description: Manages SSMP teams.
+    usage: /team <create|disband|list|info|invite|accept|deny|leave|kick|promote|demote|transfer|rename|chat|ally|unally>
+    permission: ssmp.team.use
+    aliases:
+      - teams
+
+  ping:
+    description: View your or another player's ping.
+    usage: /ping [player]
+    permission: ssmp.player.ping
+  pingall:
+    description: View the ping of every online player.
+    usage: /pingall
+    permission: ssmp.player.pingall
+  playtime:
+    description: View a player's total playtime.
+    usage: /playtime [player]
+    permission: ssmp.player.playtime
+  playtimetop:
+    description: View the top online players by playtime.
+    usage: /playtimetop
+    permission: ssmp.player.playtimetop
+  seen:
+    description: View when a player was last online.
+    usage: /seen <player>
+    permission: ssmp.player.seen
+  firstjoin:
+    description: View when a player first joined.
+    usage: /firstjoin <player>
+    permission: ssmp.player.firstjoin
+  lastonline:
+    description: View a player's last online date.
+    usage: /lastonline <player>
+    permission: ssmp.player.lastonline
+  online:
+    description: View the online player count.
+    usage: /online
+    permission: ssmp.player.online
+  onlinecount:
+    description: Display the number of online players.
+    usage: /onlinecount
+    permission: ssmp.player.onlinecount
+  playerlist:
+    description: List online players.
+    usage: /playerlist
+    permission: ssmp.player.playerlist
+  whois:
+    description: View detailed player information.
+    usage: /whois <player>
+    permission: ssmp.player.whois
+  getuuid:
+    description: Retrieve a player's UUID.
+    usage: /getuuid <player>
+    permission: ssmp.player.getuuid
+  coords:
+    description: View a player's coordinates.
+    usage: /coords [player]
+    permission: ssmp.player.coords
+  location:
+    description: View a player's location.
+    usage: /location [player]
+    permission: ssmp.player.location
+  biome:
+    description: View your current biome.
+    usage: /biome
+    permission: ssmp.player.biome
+  worldinfo:
+    description: View information about your current world.
+    usage: /worldinfo
+    permission: ssmp.player.worldinfo
+  worldlist:
+    description: List available worlds.
+    usage: /worldlist
+    permission: ssmp.player.worldlist
+  height:
+    description: View your current height.
+    usage: /height
+    permission: ssmp.player.height
+  depth:
+    description: View your current depth.
+    usage: /depth
+    permission: ssmp.player.depth
+  direction:
+    description: View your facing direction.
+    usage: /direction
+    permission: ssmp.player.direction
+  compass:
+    description: View your compass direction and target.
+    usage: /compass
+    permission: ssmp.player.compass
+  distance:
+    description: Calculate distance to another player.
+    usage: /distance <player>
+    permission: ssmp.player.distance
+  healthinfo:
+    description: View a player's health information.
+    usage: /healthinfo [player]
+    permission: ssmp.player.healthinfo
+  foodinfo:
+    description: View your food level.
+    usage: /foodinfo
+    permission: ssmp.player.foodinfo
+  saturation:
+    description: View your saturation.
+    usage: /saturation
+    permission: ssmp.player.saturation
+  exhaustion:
+    description: View your exhaustion.
+    usage: /exhaustion
+    permission: ssmp.player.exhaustion
+  airinfo:
+    description: View your remaining air.
+    usage: /airinfo
+    permission: ssmp.player.airinfo
+  expinfo:
+    description: View your experience information.
+    usage: /expinfo
+    permission: ssmp.player.expinfo
+  levelinfo:
+    description: View your experience level information.
+    usage: /levelinfo
+    permission: ssmp.player.levelinfo
+  walkspeed:
+    description: Change your walking speed.
+    usage: /walkspeed <0.0-1.0>
+    permission: ssmp.player.walkspeed
+  flyspeed:
+    description: Change your flying speed.
+    usage: /flyspeed <0.0-1.0>
+    permission: ssmp.player.flyspeed
+  speedreset:
+    description: Reset your movement speeds.
+    usage: /speedreset
+    permission: ssmp.player.speedreset
+  ptime:
+    description: Change your personal time.
+    usage: /ptime <ticks>
+    permission: ssmp.player.ptime
+  pweather:
+    description: Change your personal weather.
+    usage: /pweather <clear|downfall>
+    permission: ssmp.player.pweather
+  resetptime:
+    description: Reset your personal time.
+    usage: /resetptime
+    permission: ssmp.player.resetptime
+  resetpweather:
+    description: Reset your personal weather.
+    usage: /resetpweather
+    permission: ssmp.player.resetpweather
+  hat:
+    description: Wear your held item as a hat.
+    usage: /hat
+    permission: ssmp.player.hat
+  afk:
+    description: Toggle your AFK status.
+    usage: /afk
+    permission: ssmp.player.afk
+  serveruptime:
+    description: View server uptime.
+    usage: /serveruptime
+    permission: ssmp.player.serveruptime
+  tps:
+    description: View server TPS.
+    usage: /tps
+    permission: ssmp.player.tps
+  memory:
+    description: View server memory usage.
+    usage: /memory
+    permission: ssmp.player.memory
+  entitycount:
+    description: Count entities in your current world.
+    usage: /entitycount
+    permission: ssmp.player.entitycount
+  chunkinfo:
+    description: View information about your current chunk.
+    usage: /chunkinfo
+    permission: ssmp.player.chunkinfo
+  blockinfo:
+    description: View information about the block beneath you.
+    usage: /blockinfo
+    permission: ssmp.player.blockinfo
+  targetblock:
+    description: View information about the block you are looking at.
+    usage: /targetblock
+    permission: ssmp.player.targetblock
+  lightlevel:
+    description: View your current block's light level.
+    usage: /lightlevel
+    permission: ssmp.player.lightlevel
+  worldtime:
+    description: View your current world's time.
+    usage: /worldtime
+    permission: ssmp.player.worldtime
+  worldweather:
+    description: View your current world's weather.
+    usage: /worldweather
+    permission: ssmp.player.worldweather
+  gamemodeinfo:
+    description: View a player's gamemode.
+    usage: /gamemodeinfo [player]
+    permission: ssmp.player.gamemodeinfo
+  helditem:
+    description: View a player's held item.
+    usage: /helditem [player]
+    permission: ssmp.player.helditem
+  armorinfo:
+    description: View a player's armor.
+    usage: /armorinfo [player]
+    permission: ssmp.player.armorinfo
+  maxhealthinfo:
+    description: View a player's maximum health.
+    usage: /maxhealthinfo [player]
+    permission: ssmp.player.maxhealthinfo
+  highestblock:
+    description: Find the highest block at your coordinates.
+    usage: /highestblock
+    permission: ssmp.player.highestblock
+  spawninfo:
+    description: View your world's spawn coordinates.
+    usage: /spawninfo
+    permission: ssmp.player.spawninfo
+  pingtop:
+    description: View the players with the highest ping.
+    usage: /pingtop
+    permission: ssmp.player.pingtop
+  flames:
+    description: Surround a player with flame particles.
+    usage: /flames [player]
+    permission: ssmp.fun.flames
+  smoke:
+    description: Create a smoke effect around a player.
+    usage: /smoke [player]
+    permission: ssmp.fun.smoke
+  sparkle:
+    description: Create a sparkling particle effect.
+    usage: /sparkle [player]
+    permission: ssmp.fun.sparkle
+  lightningfx:
+    description: Create cosmetic lightning.
+    usage: /lightningfx [player]
+    permission: ssmp.fun.lightningfx
+  explosionfx:
+    description: Create a fake explosion effect.
+    usage: /explosionfx [player]
+    permission: ssmp.fun.explosionfx
+  lavafx:
+    description: Create a cosmetic lava effect.
+    usage: /lavafx [player]
+    permission: ssmp.fun.lavafx
+  soulfire:
+    description: Create a soul-fire particle effect.
+    usage: /soulfire [player]
+    permission: ssmp.fun.soulfire
+  totemfx:
+    description: Play a totem activation effect.
+    usage: /totemfx [player]
+    permission: ssmp.fun.totemfx
+  portal:
+    description: Create portal particles.
+    usage: /portal [player]
+    permission: ssmp.fun.portal
+  enderfx:
+    description: Play an enderman teleport effect.
+    usage: /enderfx [player]
+    permission: ssmp.fun.enderfx
+  scare:
+    description: Surprise a player with a spooky effect.
+    usage: /scare [player]
+    permission: ssmp.fun.scare
+  creeper:
+    description: Play a creeper fuse sound.
+    usage: /creeper [player]
+    permission: ssmp.fun.creeper
+  ghast:
+    description: Play a ghast sound.
+    usage: /ghast [player]
+    permission: ssmp.fun.ghast
+  burp:
+    description: Play a burp sound.
+    usage: /burp [player]
+    permission: ssmp.fun.burp
+  laugh:
+    description: Play a funny villager sound.
+    usage: /laugh [player]
+    permission: ssmp.fun.laugh
+  yeet:
+    description: Give a player a harmless upward launch.
+    usage: /yeet [player]
+    permission: ssmp.fun.yeet
+  spin:
+    description: Turn a player around.
+    usage: /spin [player]
+    permission: ssmp.fun.spin
+  confuse:
+    description: Briefly confuse a player.
+    usage: /confuse [player]
+    permission: ssmp.fun.confuse
+  vanishfx:
+    description: Create a fake vanish effect.
+    usage: /vanishfx [player]
+    permission: ssmp.fun.vanishfx
+  jumpscare:
+    description: Surprise a player with a jumpscare.
+    usage: /jumpscare [player]
+    permission: ssmp.fun.jumpscare
+  meteor:
+    description: Create a cosmetic meteor effect.
+    usage: /meteor [player]
+    permission: ssmp.fun.meteor
+  rainbow:
+    description: Create a rainbow particle effect.
+    usage: /rainbow [player]
+    permission: ssmp.fun.rainbow
+  fireworks:
+    description: Create a firework particle display.
+    usage: /fireworks [player]
+    permission: ssmp.fun.fireworks
+  disco:
+    description: Start a server-wide disco effect.
+    usage: /disco
+    permission: ssmp.fun.disco
+  earthquake:
+    description: Create a cosmetic earthquake effect.
+    usage: /earthquake [player]
+    permission: ssmp.fun.earthquake
+  thunderstorm:
+    description: Create a server-wide cosmetic thunderstorm.
+    usage: /thunderstorm
+    permission: ssmp.fun.thunderstorm
+  confetti:
+    description: Create a server-wide confetti effect.
+    usage: /confetti
+    permission: ssmp.fun.confetti
+  party:
+    description: Start a server-wide party effect.
+    usage: /party
+    permission: ssmp.fun.party
+  celebrate:
+    description: Celebrate around a player.
+    usage: /celebrate [player]
+    permission: ssmp.fun.celebrate
+  firecircle:
+    description: Create a circle of flame particles.
+    usage: /firecircle [player]
+    permission: ssmp.fun.firecircle
+  lavashower:
+    description: Create a cosmetic lava shower.
+    usage: /lavashower [player]
+    permission: ssmp.fun.lavashower
+  soulstorm:
+    description: Create a soul particle storm.
+    usage: /soulstorm [player]
+    permission: ssmp.fun.soulstorm
+
+permissions:
   ssmp.moderation.admin:
     description: Full moderation access
     default: op
@@ -263,49 +793,38 @@ permissions:
       ssmp.rank.setprefix: true
       ssmp.rank.setsuffix: true
       ssmp.rank.setname: true
-
       ssmp.permission.use: true
       ssmp.permission.player: true
       ssmp.permission.rank: true
-
       ssmp.economy.use: true
       ssmp.economy.balance: true
       ssmp.economy.pay: true
       ssmp.economy.give: true
       ssmp.economy.take: true
       ssmp.economy.set: true
-
       ssmp.shop.use: true
-
       ssmp.enderchest.use: true
-
       ssmp.auction.use: true
       ssmp.auction.sell: true
       ssmp.auction.buy: true
       ssmp.auction.remove: true
-
       ssmp.orders.use: true
       ssmp.orders.create: true
       ssmp.orders.fulfill: true
       ssmp.orders.cancel: true
-
       ssmp.kits.use: true
       ssmp.kits.create: true
       ssmp.kits.delete: true
       ssmp.kits.give: true
-
       ssmp.crates.use: true
       ssmp.crates.create: true
       ssmp.crates.delete: true
       ssmp.crates.give: true
-
       ssmp.nickname.use: true
       ssmp.nickname.color: true
-
       ssmp.homes.use: true
       ssmp.homes.sethome: true
       ssmp.homes.delete: true
-
       ssmp.warps.use: true
       ssmp.warps.set: true
       ssmp.warps.delete: true
@@ -317,7 +836,6 @@ permissions:
       default: op
   ssmp.moderation.warn:
       default: op
-
   ssmp.moderation.ban:
       default: op
   ssmp.moderation.unban:
@@ -333,55 +851,66 @@ permissions:
   ssmp.moderation.bypass:
       description: Bypass chat moderation
       default: op
-
+  ssmp.player.feed:
+    default: true
+  ssmp.player.heal:
+    default: true
+  ssmp.player.fly:
+    default: op
+  ssmp.player.god:
+    default: op
+  ssmp.player.near:
+    default: true
+  ssmp.player.repair:
+    default: op
+  ssmp.player.trash:
+    default: true
+  ssmp.communication.message:
+    default: true
+  ssmp.communication.reply:
+    default: true
+  ssmp.communication.mail.send:
+    default: true
+  ssmp.communication.mail.read:
+    default: true
+  ssmp.communication.mail.clear:
+    default: true
   ssmp.revealname:
     description: Allows revealing names from nicknames.
     default: true
-
   ssmp.rank.use:
     description: Allows the use of SSMP rank commands.
     default: op
-
   ssmp.config:
     description: Allows access to the SSMP module manager.
     default: op
-
   ssmp.infobar.reload:
     description: Allows reloading the InfoBar configuration
     default: op
-
   ssmp.rank.create:
     description: Allows creating ranks.
     default: op
-
   ssmp.rank.delete:
     description: Allows deleting ranks.
     default: op
-
   ssmp.rank.give:
     description: Allows assigning ranks to players.
     default: op
-
   ssmp.rank.remove:
     description: Allows removing ranks from players.
     default: op
-
   ssmp.rank.setprefix:
     description: Allows changing rank prefixes.
     default: op
-
   ssmp.cpanel:
     description: Allows access to the SSMP Control Panel server controls.
     default: op
-
   ssmp.rank.setsuffix:
     description: Allows changing rank suffixes.
     default: op
-
   ssmp.rank.setname:
     description: Allows changing rank display names.
     default: op
-
   ssmp.kits.use:
     description: Allows using SSMP kits.
     default: true
@@ -397,104 +926,78 @@ permissions:
   ssmp.rtp.use:
     description: Allows using SSMP Random Teleport.
     default: true
-
-
   ssmp.permission.use:
     description: Allows using SSMP permission management.
     default: op
-
   ssmp.permission.player:
     description: Allows managing player permissions.
     default: op
-
   ssmp.permission.rank:
     description: Allows managing rank permissions.
     default: op
-
   ssmp.economy.use:
     description: Allows use of SSMP economy management commands.
     default: op
-
   ssmp.economy.balance:
     description: Allows viewing balances.
     default: true
-
   ssmp.economy.pay:
     description: Allows sending money to players.
     default: true
-
   ssmp.economy.give:
     description: Allows giving money to players.
     default: op
-
   ssmp.economy.take:
     description: Allows taking money from players.
     default: op
-
   ssmp.economy.set:
     description: Allows setting player balances.
     default: op
-
   ssmp.shop.use:
     description: Allows using the SSMP shop.
     default: true
-
   ssmp.enderchest.use:
     description: Allows using the SSMP ender chest.
     default: true
-
   ssmp.auction.use:
     description: Allows using the Auction House.
     default: true
-
   ssmp.auction.sell:
     description: Allows listing items on the Auction House.
     default: true
-
   ssmp.auction.buy:
     description: Allows buying items from the Auction House.
     default: true
-
   ssmp.auction.remove:
     description: Allows removing own Auction House listings.
     default: true
-
   ssmp.crates.give:
     description: Allows giving crate keys.
     default: op
-
   ssmp.nickname.use:
     description: Allows using nicknames.
     default: op
-
   ssmp.nickname.color:
     description: Allows changing nickname colors.
     default: op
-
   ssmp.homes.use:
     description: Allows using and viewing homes.
     default: true
-
   ssmp.homes.sethome:
     description: Allows setting homes.
     default: true
-
   ssmp.homes.delete:
     description: Allows deleting homes.
     default: true
-
   ssmp.warps.use:
     description: Allows using server warps.
     default: true
-
   ssmp.warps.set:
     description: Allows setting server warps.
     default: op
-
   ssmp.warps.delete:
     description: Allows deleting server warps.
     default: op
-
   ssmp.contracts.use:
     description: Allows using contracts GUI
     default: true
@@ -504,15 +1007,384 @@ permissions:
   ssmp.playerinfo.use:
     description: Allows using player info GUI
     default: true
-
   ssmp.playershop:
     description: Allows players to use the player shop system
     default: true
-
   ssmp.tpa:
     description: Allows players to teleport to each other
     default: true
-
-softdepend:
-  - PlaceholderAPI
-  - Vault
+  ssmp.inventory.anvil:
+    default: true
+  ssmp.inventory.enchanting:
+    default: true
+  ssmp.inventory.grindstone:
+    default: true
+  ssmp.inventory.smithingtable:
+    default: true
+  ssmp.inventory.loom:
+    default: true
+  ssmp.inventory.cartographytable:
+    default: true
+  ssmp.inventory.stonecutter:
+    default: true
+  ssmp.inventory.furnace:
+    default: true
+  ssmp.inventory.blastfurnace:
+    default: true
+  ssmp.inventory.smoker:
+    default: true
+  ssmp.inventory.brewingstand:
+    default: true
+  ssmp.inventory.more:
+    default: op
+  ssmp.inventory.repairall:
+    default: op
+  ssmp.inventory.rename:
+    default: op
+  ssmp.inventory.lore:
+    default: op
+  ssmp.inventory.iteminfo:
+    default: true
+  ssmp.inventory.itemdb:
+    default: true
+  ssmp.inventory.durability:
+    default: true
+  ssmp.inventory.clear:
+    default: op
+  ssmp.inventory.stack:
+    default: true
+  ssmp.inventory.compact:
+    default: true
+  ssmp.inventory.uncompact:
+    default: true
+  ssmp.inventory.equip:
+    default: true
+  ssmp.inventory.unequip:
+    default: true
+  ssmp.inventory.invsee:
+    default: op
+  ssmp.inventory.endersee:
+    default: op
+  ssmp.inventory.recipe:
+    default: true
+  ssmp.inventory.recipes:
+    default: true
+  ssmp.inventory.invinfo:
+    default: true
+  ssmp.inventory.armor:
+    default: true
+  ssmp.team.use:
+    description: Allows using team commands.
+    default: true
+  ssmp.team.create:
+    description: Allows creating teams.
+    default: true
+  ssmp.team.disband:
+    description: Allows disbanding teams.
+    default: true
+  ssmp.team.list:
+    description: Allows listing teams.
+    default: true
+  ssmp.team.info:
+    description: Allows viewing team information.
+    default: true
+  ssmp.team.invite:
+    description: Allows inviting players to teams.
+    default: true
+  ssmp.team.accept:
+    description: Allows accepting team invitations.
+    default: true
+  ssmp.team.deny:
+    description: Allows declining team invitations.
+    default: true
+  ssmp.team.leave:
+    description: Allows leaving teams.
+    default: true
+  ssmp.team.kick:
+    description: Allows removing team members.
+    default: true
+  ssmp.team.promote:
+    description: Allows promoting team members.
+    default: true
+  ssmp.team.demote:
+    description: Allows demoting team members.
+    default: true
+  ssmp.team.transfer:
+    description: Allows transferring team ownership.
+    default: true
+  ssmp.team.rename:
+    description: Allows renaming teams.
+    default: true
+  ssmp.team.chat:
+    description: Allows using team chat.
+    default: true
+  ssmp.team.ally:
+    description: Allows creating team alliances.
+    default: true
+  ssmp.team.unally:
+    description: Allows removing team alliances.
+    default: true
+  ssmp.player.ping:
+    description: Allows viewing player ping.
+    default: true
+  ssmp.player.pingall:
+    description: Allows viewing all player pings.
+    default: true
+  ssmp.player.playtime:
+    description: Allows viewing player playtime.
+    default: true
+  ssmp.player.playtimetop:
+    description: Allows viewing playtime rankings.
+    default: true
+  ssmp.player.seen:
+    description: Allows checking last online dates.
+    default: true
+  ssmp.player.firstjoin:
+    description: Allows checking first join dates.
+    default: true
+  ssmp.player.lastonline:
+    description: Allows checking last online dates.
+    default: true
+  ssmp.player.online:
+    description: Allows viewing online status.
+    default: true
+  ssmp.player.onlinecount:
+    description: Allows viewing online player counts.
+    default: true
+  ssmp.player.playerlist:
+    description: Allows listing online players.
+    default: true
+  ssmp.player.whois:
+    description: Allows viewing player information.
+    default: true
+  ssmp.player.getuuid:
+    description: Allows retrieving player UUIDs.
+    default: true
+  ssmp.player.coords:
+    description: Allows viewing player coordinates.
+    default: true
+  ssmp.player.location:
+    description: Allows viewing player locations.
+    default: true
+  ssmp.player.biome:
+    description: Allows viewing the current biome.
+    default: true
+  ssmp.player.worldinfo:
+    description: Allows viewing world information.
+    default: true
+  ssmp.player.worldlist:
+    description: Allows listing worlds.
+    default: true
+  ssmp.player.height:
+    description: Allows viewing current height.
+    default: true
+  ssmp.player.depth:
+    description: Allows viewing current depth.
+    default: true
+  ssmp.player.direction:
+    description: Allows viewing facing direction.
+    default: true
+  ssmp.player.compass:
+    description: Allows viewing compass information.
+    default: true
+  ssmp.player.distance:
+    description: Allows calculating player distances.
+    default: true
+  ssmp.player.healthinfo:
+    description: Allows viewing player health.
+    default: true
+  ssmp.player.foodinfo:
+    description: Allows viewing food level.
+    default: true
+  ssmp.player.saturation:
+    description: Allows viewing saturation.
+    default: true
+  ssmp.player.exhaustion:
+    description: Allows viewing exhaustion.
+    default: true
+  ssmp.player.airinfo:
+    description: Allows viewing remaining air.
+    default: true
+  ssmp.player.expinfo:
+    description: Allows viewing experience information.
+    default: true
+  ssmp.player.levelinfo:
+    description: Allows viewing level information.
+    default: true
+  ssmp.player.walkspeed:
+    description: Allows changing walking speed.
+    default: true
+  ssmp.player.flyspeed:
+    description: Allows changing flying speed.
+    default: true
+  ssmp.player.speedreset:
+    description: Allows resetting movement speeds.
+    default: true
+  ssmp.player.ptime:
+    description: Allows changing personal time.
+    default: true
+  ssmp.player.pweather:
+    description: Allows changing personal weather.
+    default: true
+  ssmp.player.resetptime:
+    description: Allows resetting personal time.
+    default: true
+  ssmp.player.resetpweather:
+    description: Allows resetting personal weather.
+    default: true
+  ssmp.player.hat:
+    description: Allows wearing held items as hats.
+    default: true
+  ssmp.player.afk:
+    description: Allows toggling AFK status.
+    default: true
+  ssmp.player.serveruptime:
+    description: Allows viewing server uptime.
+    default: true
+  ssmp.player.tps:
+    description: Allows viewing server TPS.
+    default: true
+  ssmp.player.memory:
+    description: Allows viewing server memory.
+    default: true
+  ssmp.player.entitycount:
+    description: Allows counting world entities.
+    default: true
+  ssmp.player.chunkinfo:
+    description: Allows viewing chunk information.
+    default: true
+  ssmp.player.blockinfo:
+    description: Allows viewing block information.
+    default: true
+  ssmp.player.targetblock:
+    description: Allows viewing target block information.
+    default: true
+  ssmp.player.lightlevel:
+    description: Allows viewing light levels.
+    default: true
+  ssmp.player.worldtime:
+    description: Allows viewing world time.
+    default: true
+  ssmp.player.worldweather:
+    description: Allows viewing world weather.
+    default: true
+  ssmp.player.gamemodeinfo:
+    description: Allows viewing player gamemodes.
+    default: true
+  ssmp.player.helditem:
+    description: Allows viewing held items.
+    default: true
+  ssmp.player.armorinfo:
+    description: Allows viewing player armor.
+    default: true
+  ssmp.player.maxhealthinfo:
+    description: Allows viewing maximum health.
+    default: true
+  ssmp.player.highestblock:
+    description: Allows checking highest block positions.
+    default: true
+  ssmp.player.spawninfo:
+    description: Allows viewing world spawn information.
+    default: true
+  ssmp.player.pingtop:
+    description: Allows viewing ping rankings.
+    default: true
+  ssmp.fun.flames:
+    description: Allows using the flames command.
+    default: op
+  ssmp.fun.smoke:
+    description: Allows using the smoke command.
+    default: op
+  ssmp.fun.sparkle:
+    description: Allows using the sparkle command.
+    default: op
+  ssmp.fun.lightningfx:
+    description: Allows using the lightningfx command.
+    default: op
+  ssmp.fun.explosionfx:
+    description: Allows using the explosionfx command.
+    default: op
+  ssmp.fun.lavafx:
+    description: Allows using the lavafx command.
+    default: op
+  ssmp.fun.soulfire:
+    description: Allows using the soulfire command.
+    default: op
+  ssmp.fun.totemfx:
+    description: Allows using the totemfx command.
+    default: op
+  ssmp.fun.portal:
+    description: Allows using the portal command.
+    default: op
+  ssmp.fun.enderfx:
+    description: Allows using the enderfx command.
+    default: op
+  ssmp.fun.scare:
+    description: Allows using the scare command.
+    default: op
+  ssmp.fun.creeper:
+    description: Allows using the creeper command.
+    default: op
+  ssmp.fun.ghast:
+    description: Allows using the ghast command.
+    default: op
+  ssmp.fun.burp:
+    description: Allows using the burp command.
+    default: op
+  ssmp.fun.laugh:
+    description: Allows using the laugh command.
+    default: op
+  ssmp.fun.yeet:
+    description: Allows using the yeet command.
+    default: op
+  ssmp.fun.spin:
+    description: Allows using the spin command.
+    default: op
+  ssmp.fun.confuse:
+    description: Allows using the confuse command.
+    default: op
+  ssmp.fun.vanishfx:
+    description: Allows using the vanishfx command.
+    default: op
+  ssmp.fun.jumpscare:
+    description: Allows using the jumpscare command.
+    default: op
+  ssmp.fun.meteor:
+    description: Allows using the meteor command.
+    default: op
+  ssmp.fun.rainbow:
+    description: Allows using the rainbow command.
+    default: op
+  ssmp.fun.fireworks:
+    description: Allows using the fireworks command.
+    default: op
+  ssmp.fun.disco:
+    description: Allows using the disco command.
+    default: op
+  ssmp.fun.earthquake:
+    description: Allows using the earthquake command.
+    default: op
+  ssmp.fun.thunderstorm:
+    description: Allows using the thunderstorm command.
+    default: op
+  ssmp.fun.confetti:
+    description: Allows using the confetti command.
+    default: op
+  ssmp.fun.party:
+    description: Allows using the party command.
+    default: op
+  ssmp.fun.celebrate:
+    description: Allows using the celebrate command.
+    default: op
+  ssmp.fun.firecircle:
+    description: Allows using the firecircle command.
+    default: op
+  ssmp.fun.lavashower:
+    description: Allows using the lavashower command.
+    default: op
+  ssmp.fun.soulstorm:
+    description: Allows using the soulstorm command.
+    default: op
+  ssmp.homes.icon:
+    description: Allows changing home icons
+    default: true

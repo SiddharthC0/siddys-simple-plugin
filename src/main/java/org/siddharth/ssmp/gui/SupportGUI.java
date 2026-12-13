@@ -118,7 +118,7 @@ public final class SupportGUI {
 
     private String formatMarkdown(String line) {
         String text = line;
-        String baseColor = ChatColor.WHITE.toString();
+        String baseColor = ChatColor.BLACK.toString();
 
         // Headings
         if (text.startsWith("### ")) {
@@ -140,7 +140,7 @@ public final class SupportGUI {
         // Lists
         if (text.startsWith("- ") || text.startsWith("* ")) {
             text = ChatColor.GRAY + "• "
-                    + ChatColor.WHITE + text.substring(2);
+                    + ChatColor.BLACK + text.substring(2);
         }
 
         // Numbered lists
@@ -204,7 +204,7 @@ public final class SupportGUI {
         }
 
         result.append(text.substring(lastEnd));
-        result.append(ChatColor.RESET);
+        result.append(ChatColor.BLACK);
 
         return result.toString();
     }

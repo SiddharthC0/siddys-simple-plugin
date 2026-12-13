@@ -588,3 +588,173 @@ document.querySelectorAll("*").forEach(el => {
         backgroundObserver.observe(el);
     }
 });
+
+
+
+(() => {
+    const carousel = document.getElementById('showcase-carousel');
+    if (!carousel) return;
+
+    const images = [...carousel.querySelectorAll('.showcase-image')];
+
+    const stage = document.getElementById('showcase-stage');
+    const title = document.getElementById('showcase-title');
+    const description = document.getElementById('showcase-description');
+    const counter = document.getElementById('showcase-counter');
+    const progress = document.getElementById('showcase-progress');
+
+    const previous = document.getElementById('showcase-prev');
+    const next = document.getElementById('showcase-next');
+
+    if (!images.length) return;
+
+    let current = Math.max(
+        0,
+        images.findIndex(image => image.classList.contains('is-active'))
+    );
+
+    let timer;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const dots = images.map((image, index) => {
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'showcase-progress-pill';
+
+        button.setAttribute(
+            'aria-label',
+            `Show ${image.getAttribute('title') || `image ${index + 1}`}`
+        );
+
+        button.addEventListener('click', () => show(index, true));
+
+        progress.appendChild(button);
+
+        return button;
+    });
+
+    
+function show(index, restartTimer = false) {
+    current = (index + images.length) % images.length;
+
+    const previousIndex =
+        (current - 1 + images.length) % images.length;
+
+    const nextIndex =
+        (current + 1) % images.length;
+
+    images.forEach((image, i) => {
+        image.classList.remove(
+            'is-active',
+            'is-prev',
+            'is-next'
+        );
+
+        image.setAttribute(
+            'aria-hidden',
+            i === current ? 'false' : 'true'
+        );
+
+        if (i === current) {
+            image.classList.add('is-active');
+        } else if (i === previousIndex) {
+            image.classList.add('is-prev');
+        } else if (i === nextIndex) {
+            image.classList.add('is-next');
+        }
+    });
+
+    const active = images[current];
+
+    title.textContent =
+        active.getAttribute('title') || `Feature ${current + 1}`;
+
+    description.textContent =
+        active.getAttribute('desc') || '';
+
+    counter.textContent =
+        `${String(current + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === current);
+
+        dot.setAttribute(
+            'aria-current',
+            i === current ? 'true' : 'false'
+        );
+    });
+
+    if (restartTimer) startTimer();
+}
+
+
+    function startTimer() {
+        clearInterval(timer);
+
+        if (
+            !document.hidden &&
+            !reduceMotion.matches &&
+            images.length > 1
+        ) {
+            timer = setInterval(() => {
+                show(current + 1);
+            }, 15000);
+        }
+    }
+
+    previous.addEventListener('click', () => show(current - 1, true));
+    next.addEventListener('click', () => show(current + 1, true));
+
+    stage.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            show(current - 1, true);
+        }
+
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            show(current + 1, true);
+        }
+    });
+
+    stage.addEventListener('touchstart', event => {
+        touchStartX = event.changedTouches[0].clientX;
+        touchStartY = event.changedTouches[0].clientY;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', event => {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            show(current + (deltaX < 0 ? 1 : -1), true);
+        }
+    }, { passive: true });
+
+    carousel.addEventListener('mouseenter', () => clearInterval(timer));
+    carousel.addEventListener('mouseleave', startTimer);
+
+    carousel.addEventListener('focusin', () => clearInterval(timer));
+
+    carousel.addEventListener('focusout', event => {
+        if (!carousel.contains(event.relatedTarget)) startTimer();
+    });
+
+    document.addEventListener('visibilitychange', startTimer);
+    reduceMotion.addEventListener?.('change', startTimer);
+
+    show(current);
+    startTimer();
+})();
+
+const blurToggle = document.querySelector('#showcase-blur-toggle');
+
+blurToggle?.addEventListener('change', () => {
+    carousel.classList.toggle('blur-enabled', blurToggle.checked);
+});

@@ -1,10 +1,13 @@
+
 package org.siddharth.ssmp.commands;
+
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Supplier;
@@ -24,7 +27,6 @@ public final class LegacyCommandAdapter implements BasicCommand {
         this.label = label;
         this.executorSupplier = executorSupplier;
         this.completerSupplier = completerSupplier;
-
         this.command = new Command(label) {
             @Override
             public boolean execute(
@@ -32,12 +34,7 @@ public final class LegacyCommandAdapter implements BasicCommand {
                     String commandLabel,
                     String[] args
             ) {
-                CommandExecutor executor = LegacyCommandAdapter.this.executorSupplier == null
-                        ? null
-                        : LegacyCommandAdapter.this.executorSupplier.get();
-
-                return executor != null
-                        && executor.onCommand(sender, this, commandLabel, args);
+                return false;
             }
         };
     }
@@ -49,12 +46,20 @@ public final class LegacyCommandAdapter implements BasicCommand {
         CommandExecutor executor = executorSupplier.get();
 
         if (executor != null) {
-            executor.onCommand(source.getSender(), command, label, args);
+            executor.onCommand(
+                    source.getSender(),
+                    command,
+                    label,
+                    args
+            );
         }
     }
 
     @Override
-    public Collection<String> suggest(CommandSourceStack source, String[] args) {
+    public Collection<String> suggest(
+            CommandSourceStack source,
+            String[] args
+    ) {
         if (completerSupplier == null) {
             return List.of();
         }
@@ -72,6 +77,6 @@ public final class LegacyCommandAdapter implements BasicCommand {
                 args
         );
 
-        return suggestions == null ? List.of() : suggestions;
+        return suggestions != null ? suggestions : List.of();
     }
 }

@@ -19,6 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.siddharth.ssmp.mechanics.PlayerConfigurationSystem;
 
 public class ChatMessageBuilder {
 
@@ -29,7 +30,10 @@ public class ChatMessageBuilder {
     private final ChatConfig config;
     private final ChatProviderManager providers;
     private final PlaceholderSystem placeholders;
+    private PlayerConfigurationSystem playerInfo;
 
+
+    public void setPlayerInformationSystem(PlayerConfigurationSystem playerInfo) {this.playerInfo = playerInfo;}
     public ChatMessageBuilder(
             SiddysSimplePlugin plugin,
             ChatConfig config,
@@ -42,10 +46,21 @@ public class ChatMessageBuilder {
         this.placeholders = placeholders;
     }
 
+
     public BaseComponent[] build(Player player, String message) {
+        return build(player, message, null);
+    }
+
+    public BaseComponent[] build(Player player, String message, Player viewer) {
         String prefix = providers.getPrefix(player);
         String suffix = providers.getSuffix(player);
         String name = providers.getName(player);
+
+        if (viewer != null
+                && playerInfo != null
+                && !playerInfo.isEnabled(viewer, "chat.show-nicknames")) {
+            name = player.getName();
+        }
 
         String template = config.getFormatting().getString(
                 "format",

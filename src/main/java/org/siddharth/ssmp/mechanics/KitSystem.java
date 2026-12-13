@@ -1,13 +1,7 @@
-/*
- * Siddy's Simple Plugin©
- * Copyright © 2026 Siddharth C
- * Licensed under the MIT License.
- *
- * This class is part of SSMP.
- */
 package org.siddharth.ssmp.mechanics;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
@@ -44,6 +38,147 @@ public class KitSystem {
         load();
     }
 
+
+    private void generateDefaultKits() {
+        boolean changed = false;
+
+        changed |= addDefaultKit("starter", "Starter Kit", "CHEST",
+                List.of("&7Your first adventure begins here."),
+                86400,
+                new ItemStack[] {
+                        new ItemStack(Material.STONE_SWORD),
+                        new ItemStack(Material.STONE_PICKAXE),
+                        new ItemStack(Material.STONE_AXE),
+                        new ItemStack(Material.BREAD, 16)
+                });
+
+        changed |= addDefaultKit("miner", "Miner Kit", "IRON_PICKAXE",
+                List.of("&7Everything you need underground."),
+                43200,
+                new ItemStack[] {
+                        new ItemStack(Material.IRON_PICKAXE),
+                        new ItemStack(Material.IRON_SHOVEL),
+                        new ItemStack(Material.TORCH, 32),
+                        new ItemStack(Material.COOKED_BEEF, 16)
+                });
+
+        changed |= addDefaultKit("farmer", "Farmer Kit", "IRON_HOE",
+                List.of("&7Grow your own fortune."),
+                43200,
+                new ItemStack[] {
+                        new ItemStack(Material.IRON_HOE),
+                        new ItemStack(Material.WHEAT_SEEDS, 32),
+                        new ItemStack(Material.CARROT, 16),
+                        new ItemStack(Material.POTATO, 16)
+                });
+
+        changed |= addDefaultKit("builder", "Builder Kit", "BRICKS",
+                List.of("&7For builders and architects."),
+                86400,
+                new ItemStack[] {
+                        new ItemStack(Material.BRICKS, 64),
+                        new ItemStack(Material.OAK_PLANKS, 64),
+                        new ItemStack(Material.GLASS, 32),
+                        new ItemStack(Material.TORCH, 32)
+                });
+
+        changed |= addDefaultKit("archer", "Archer Kit", "BOW",
+                List.of("&7Strike from a distance."),
+                86400,
+                new ItemStack[] {
+                        new ItemStack(Material.BOW),
+                        new ItemStack(Material.ARROW, 64),
+                        new ItemStack(Material.LEATHER_HELMET),
+                        new ItemStack(Material.LEATHER_CHESTPLATE)
+                });
+
+        changed |= addDefaultKit("warrior", "Warrior Kit", "IRON_SWORD",
+                List.of("&7Prepare for battle."),
+                172800,
+                new ItemStack[] {
+                        new ItemStack(Material.IRON_SWORD),
+                        new ItemStack(Material.SHIELD),
+                        new ItemStack(Material.IRON_HELMET),
+                        new ItemStack(Material.IRON_CHESTPLATE),
+                        new ItemStack(Material.IRON_LEGGINGS),
+                        new ItemStack(Material.IRON_BOOTS)
+                });
+
+        changed |= addDefaultKit("fisherman", "Fisherman Kit", "FISHING_ROD",
+                List.of("&7The sea is yours to explore."),
+                43200,
+                new ItemStack[] {
+                        new ItemStack(Material.FISHING_ROD),
+                        new ItemStack(Material.OAK_BOAT),
+                        new ItemStack(Material.COOKED_COD, 16)
+                });
+
+        changed |= addDefaultKit("explorer", "Explorer Kit", "COMPASS",
+                List.of("&7For those who wander."),
+                86400,
+                new ItemStack[] {
+                        new ItemStack(Material.COMPASS),
+                        new ItemStack(Material.MAP),
+                        new ItemStack(Material.COOKED_BEEF, 32),
+                        new ItemStack(Material.TORCH, 32)
+                });
+
+        changed |= addDefaultKit("enchanter", "Enchanter Kit", "ENCHANTING_TABLE",
+                List.of("&7Unlock the power of enchantments."),
+                172800,
+                new ItemStack[] {
+                        new ItemStack(Material.ENCHANTING_TABLE),
+                        new ItemStack(Material.LAPIS_LAZULI, 32),
+                        new ItemStack(Material.BOOK, 16),
+                        new ItemStack(Material.EXPERIENCE_BOTTLE, 16)
+                });
+
+        changed |= addDefaultKit("elite", "Elite Kit", "DIAMOND_SWORD",
+                List.of("&7A powerful collection of equipment."),
+                604800,
+                new ItemStack[] {
+                        new ItemStack(Material.DIAMOND_SWORD),
+                        new ItemStack(Material.DIAMOND_PICKAXE),
+                        new ItemStack(Material.DIAMOND_HELMET),
+                        new ItemStack(Material.DIAMOND_CHESTPLATE),
+                        new ItemStack(Material.DIAMOND_LEGGINGS),
+                        new ItemStack(Material.DIAMOND_BOOTS),
+                        new ItemStack(Material.GOLDEN_APPLE, 4)
+                });
+
+        if (changed) {
+            core.saveConfig("kits", config);
+        }
+    }
+
+    private boolean addDefaultKit(
+            String id,
+            String displayName,
+            String icon,
+            List<String> description,
+            int cooldown,
+            ItemStack[] items
+    ) {
+        String path = "kits." + id;
+
+        if (config.contains(path)) {
+            return false;
+        }
+
+        config.set(path + ".display-name", displayName);
+        config.set(path + ".icon", icon);
+        config.set(path + ".description", description);
+        config.set(path + ".cooldown", cooldown);
+
+        for (int i = 0; i < items.length; i++) {
+            config.set(path + ".items." + i, items[i]);
+        }
+
+        registerKitPermission(id);
+        return true;
+    }
+
+
     public void load() {
         config = core.getConfig("kits");
         cooldowns = core.getConfig("kit-cooldowns");
@@ -52,6 +187,8 @@ public class KitSystem {
         config.addDefault("settings.default-cooldown", 86400);
         config.addDefault("settings.gui-title", "&8SSMP | Kits");
         config.options().copyDefaults(true);
+
+        generateDefaultKits();
 
         core.saveConfig("kits", config);
 
