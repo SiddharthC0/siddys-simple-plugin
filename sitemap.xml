@@ -1,15 +1,139 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
+    <!-- Homepage -->
     <url>
         <loc>https://siddys-simple-plugin.siddy.workers.dev/</loc>
         <priority>1.0</priority>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/main-logo-newest.png</image:loc>
+            <image:title>Siddy's Simple Plugin Official Logo</image:title>
+            <image:caption>Official logo of Siddy's Simple Plugin, a Minecraft server plugin.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/animated%20scoreboard%20and%20tablist.png</image:loc>
+            <image:title>Animated Scoreboard and Tablist</image:title>
+            <image:caption>Animated Minecraft server scoreboard and tablist interface.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/auction-house.png</image:loc>
+            <image:title>Auction House</image:title>
+            <image:caption>In-game auction house for player trading.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/cf%20and%20moderation.png</image:loc>
+            <image:title>Chat Formatting and Moderation</image:title>
+            <image:caption>Chat formatting, moderation and player communication features.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/contracts.png</image:loc>
+            <image:title>Contracts</image:title>
+            <image:caption>Player contracts and task-based progression.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/first-time-setup.png</image:loc>
+            <image:title>First Time Setup</image:title>
+            <image:caption>SSMP first-time server setup and registration interface.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/homes.png</image:loc>
+            <image:title>Homes</image:title>
+            <image:caption>Player homes management and teleportation GUI.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/warps.png</image:loc>
+            <image:title>Warps</image:title>
+            <image:caption>Server warp selection interface.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/infobar.png</image:loc>
+            <image:title>Infobar</image:title>
+            <image:caption>Customizable player information HUD.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/kits.png</image:loc>
+            <image:title>Kits</image:title>
+            <image:caption>Claimable player kits and equipment.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/mail.png</image:loc>
+            <image:title>Mailbox</image:title>
+            <image:caption>In-game player mail and item gifting system.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/main-menu.png</image:loc>
+            <image:title>Main Menu</image:title>
+            <image:caption>SSMP main menu and feature navigation.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/module-manager.png</image:loc>
+            <image:title>Module Manager</image:title>
+            <image:caption>Manage and configure individual SSMP modules.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/player-configuration.png</image:loc>
+            <image:title>Player Configuration</image:title>
+            <image:caption>Personal player settings and customization interface.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/player-shop.png</image:loc>
+            <image:title>Player Shops</image:title>
+            <image:caption>Customizable player-owned shops.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/rtp.png</image:loc>
+            <image:title>Random Teleport GUI</image:title>
+            <image:caption>Random teleportation interface with configurable radius.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/shop.png</image:loc>
+            <image:title>Server Shop</image:title>
+            <image:caption>Server-wide categorized Minecraft item shop.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/shop-buy.png</image:loc>
+            <image:title>Shop Buying Screen</image:title>
+            <image:caption>Item purchasing and quantity selection interface.</image:caption>
+        </image:image>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/features/supportdocs.png</image:loc>
+            <image:title>Support Documentation</image:title>
+            <image:caption>Built-in SSMP support and documentation interface.</image:caption>
+        </image:image>
+
     </url>
 
+    <!-- Releases -->
     <url>
         <loc>https://siddys-simple-plugin.siddy.workers.dev/releases</loc>
         <priority>0.8</priority>
+
+        <image:image>
+            <image:loc>https://siddys-simple-plugin.siddy.workers.dev/external-textures/main-logo-newest.png</image:loc>
+            <image:title>Siddy's Simple Plugin Releases</image:title>
+        </image:image>
     </url>
 
 </urlset>
