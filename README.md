@@ -1,10 +1,14 @@
 <div align="center">
-<img src="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-title_fai-edition.png" alt="Siddy's Simple Pugin Title Image"><br><br>
+<img src="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/christmas_text.png" alt="Siddy's Simple Pugin Title Image"><br><br>
 <a href="https://siddys-simple-plugin.siddy.workers.dev"><img alt="website" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/documentation/website_vector.svg"></a><br>
-<h2>200+ Commands | 300+ Permissions | 180+ Identified understanding of issues</h2>
+<h4>200+ Commands | 300+ Permissions | 180+ Identified understanding of issues</h4>
 <br>
 <h2>⚠️ Before moving on, read this quickly! ⚠️</h2>
 <p>Support for Spigot and Bukkit has been revoked. Now, the plugin's newer versions only support paper, because of the requirement of Paper's DialogAPI. So you must make sure that all the latest versions of the plugin are <b>ONLY</b> present in the Paper / Purpur releases, and if you nag after getting an older one, I told you!</p>
+<br>
+<h2>Advent calendar of wrapped features</h2>
+<p>A new feature, every single day or two! Update by update, this month is going to be awesome! Here is the advent calendar progress</p>
+<img src="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/SSMPAdvent.png" alt="SSMPAdventCalendar"><br>
 
 <hr><br>
 <h2>A better, faster and easier way of creating a new SMP</h2>

@@ -758,3 +758,64 @@ const blurToggle = document.querySelector('#showcase-blur-toggle');
 blurToggle?.addEventListener('change', () => {
     carousel.classList.toggle('blur-enabled', blurToggle.checked);
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const stats = document.querySelectorAll(".digital-number");
+
+    const duration = 1800;
+
+    function animateCounter(element) {
+
+        const target = Number(element.dataset.count);
+
+        if (!Number.isFinite(target)) return;
+
+        const startTime = performance.now();
+
+        function update(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            // Smooth ease-out
+            const eased = 1 - Math.pow(1 - progress, 4);
+
+            const value = Math.floor(target * eased);
+
+            element.textContent =
+                String(value).padStart(0, "0") + "+";
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            } else {
+                element.textContent = target + "+";
+            }
+        }
+
+        requestAnimationFrame(update);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                animateCounter(entry.target);
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+
+    stats.forEach(stat => observer.observe(stat));
+
+});
