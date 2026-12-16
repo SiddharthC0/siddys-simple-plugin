@@ -80,16 +80,16 @@ items:
   SADDLE:
     buy: 200
     sell: 80
-  HORSE_ARMOR_LEATHER:
+  LEATHER_HORSE_ARMOR:
     buy: 100
     sell: 35
-  HORSE_ARMOR_IRON:
+  IRON_HORSE_ARMOR:
     buy: 200
     sell: 75
-  HORSE_ARMOR_GOLD:
+  GOLDEN_HORSE_ARMOR:
     buy: 180
     sell: 65
-  HORSE_ARMOR_DIAMOND:
+  DIAMOND_HORSE_ARMOR:
     buy: 600
     sell: 220
 

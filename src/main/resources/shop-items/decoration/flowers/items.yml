@@ -65,3 +65,20 @@ items:
   SPORE_BLOSSOM:
     buy: 35
     sell: 13
+  # --- added items ---
+  WILDFLOWERS:
+    buy: 15
+    sell: 5
+  CACTUS_FLOWER:
+    buy: 25
+    sell: 9
+  CLOSED_EYEBLOSSOM:
+    buy: 30
+    sell: 10
+  OPEN_EYEBLOSSOM:
+    buy: 30
+    sell: 10
+  # --- added items (1.21.9+ / spawn eggs) ---
+  GOLDEN_DANDELION:
+    buy: 170
+    sell: 65

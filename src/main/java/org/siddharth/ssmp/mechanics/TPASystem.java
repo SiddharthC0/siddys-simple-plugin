@@ -1,4 +1,5 @@
 package org.siddharth.ssmp.mechanics;
+
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -13,19 +14,28 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.siddharth.ssmp.SiddysSimplePlugin;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.logging.Level;
+
 public class TPASystem implements CommandExecutor, TabCompleter, Listener {
 
     private final SiddysSimplePlugin plugin;
     private final NicknameSystem nicknames;
     private final File configFile;
-    private final YamlConfiguration config;
+    private YamlConfiguration config;
+
     private final Map<UUID, Request> incoming = new HashMap<>();
     private final Map<UUID, Request> outgoing = new HashMap<>();
     private final Map<UUID, Teleport> teleports = new HashMap<>();
@@ -46,14 +56,13 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
     private static class Teleport {
         private final UUID player;
         private final Location destination;
-        private final Location start;
         private BukkitTask task;
-        private int seconds = 3;
+        private int seconds;
 
-        private Teleport(Player player, Location destination) {
+        private Teleport(Player player, Location destination, int seconds) {
             this.player = player.getUniqueId();
             this.destination = destination.clone();
-            this.start = player.getLocation().clone();
+            this.seconds = seconds;
         }
     }
 
@@ -63,82 +72,118 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
 
         File folder = new File(plugin.getDataFolder(), "tpa");
         if (!folder.exists() && !folder.mkdirs()) {
-            throw new RuntimeException("Could not create TPA configuration folder.");
+            throw new IllegalStateException("Could not create TPA configuration folder: " + folder);
+        }
+        if (!folder.isDirectory()) {
+            throw new IllegalStateException("TPA configuration path is not a directory: " + folder);
         }
 
         configFile = new File(folder, "config.yml");
-        if (!configFile.exists()) {
-            try {
-                if (!configFile.createNewFile()) {
-                    throw new IOException("Could not create TPA config.yml.");
-                }
-            } catch (IOException e) {
-                throw new RuntimeException("Could not create TPA config.yml.", e);
-            }
-        }
+        loadConfig();
+    }
 
+    /**
+     * Loads the TPA configuration, adds any missing defaults, and saves the
+     * resulting configuration without replacing existing custom values.
+     */
+    private void loadConfig() {
         config = YamlConfiguration.loadConfiguration(configFile);
         addDefaults();
         saveConfig();
     }
 
     private void addDefaults() {
-        config.addDefault("enabled", true);
-        config.addDefault("request.expiry", 60);
-        config.addDefault("teleport.delay", 3);
-        config.addDefault("teleport.cancel-on-move", true);
-        config.addDefault("teleport.cancel-on-damage", true);
-        config.addDefault("teleport.cancel-on-disconnect", true);
-        config.addDefault("settings.allow-tpa", true);
-        config.addDefault("settings.allow-tpahere", true);
-        config.addDefault("settings.allow-cross-world", true);
+        setDefault("enabled", true);
+        setDefault("request.expiry", 60);
 
-        config.addDefault("messages.prefix", "&6&lSSMP &8» ");
-        config.addDefault("messages.player-only", "&cOnly players can use this command.");
-        config.addDefault("messages.disabled", "&cThe TPA system is disabled.");
-        config.addDefault("messages.no-permission", "&cYou don't have permission.");
-        config.addDefault("messages.usage", "&cUsage: /%command% <player>");
-        config.addDefault("messages.player-not-found", "&cNo online player found matching that name or nickname.");
-        config.addDefault("messages.ambiguous-player", "&cThat nickname matches multiple online players.");
-        config.addDefault("messages.self-request", "&cYou cannot send a request to yourself.");
-        config.addDefault("messages.request-sent", "&aTeleport request sent to &e%player%&a.");
-        config.addDefault("messages.request-received", "&e%player% &ahas requested to teleport to you. Use &e/tpaccept %player% &aor &e/tpdeny %player%&a.");
-        config.addDefault("messages.here-request-sent", "&aTeleport-here request sent to &e%player%&a.");
-        config.addDefault("messages.here-request-received", "&e%player% &awants you to teleport to them. Use &e/tpaccept %player% &aor &e/tpdeny %player%&a.");
-        config.addDefault("messages.request-expired", "&cYour teleport request has expired.");
-        config.addDefault("messages.request-denied", "&cYour teleport request was denied.");
-        config.addDefault("messages.request-cancelled", "&cYour outgoing teleport request was cancelled.");
-        config.addDefault("messages.no-request", "&cYou don't have a matching pending request.");
-        config.addDefault("messages.request-accepted", "&aRequest accepted. Teleporting in &e%seconds% seconds&a.");
-        config.addDefault("messages.teleport-countdown", "&aTeleporting in &e%seconds%&a...");
-        config.addDefault("messages.teleport-success", "&aTeleport successful!");
-        config.addDefault("messages.teleport-cancelled", "&cTeleportation cancelled.");
-        config.addDefault("messages.target-busy", "&cThat player already has a pending teleport request.");
-        config.addDefault("messages.cross-world-disabled", "&cCross-world teleport requests are disabled.");
-        config.addDefault("messages.target-disconnected", "&cThe other player disconnected.");
+        setDefault("teleport.delay", 3);
+        setDefault("teleport.cancel-on-move", true);
+        setDefault("teleport.cancel-on-damage", true);
+        setDefault("teleport.cancel-on-disconnect", true);
+
+        setDefault("settings.allow-tpa", true);
+        setDefault("settings.allow-tpahere", true);
+        setDefault("settings.allow-cross-world", true);
+
+        setDefault("messages.prefix", "&6&lSSMP &8» ");
+        setDefault("messages.player-only", "&cOnly players can use this command.");
+        setDefault("messages.disabled", "&cThe TPA system is disabled.");
+        setDefault("messages.no-permission", "&cYou don't have permission.");
+        setDefault("messages.usage", "&cUsage: /%command% <player>");
+        setDefault("messages.player-not-found", "&cNo online player found matching that name or nickname.");
+        setDefault("messages.ambiguous-player", "&cThat nickname matches multiple online players.");
+        setDefault("messages.self-request", "&cYou cannot send a request to yourself.");
+        setDefault("messages.request-sent", "&aTeleport request sent to &e%player%&a.");
+        setDefault("messages.request-received", "&e%player% &ahas requested to teleport to you. Use &e/tpaccept %player% &aor &e/tpdeny %player%&a.");
+        setDefault("messages.here-request-sent", "&aTeleport-here request sent to &e%player%&a.");
+        setDefault("messages.here-request-received", "&e%player% &awants you to teleport to them. Use &e/tpaccept %player% &aor &e/tpdeny %player%&a.");
+        setDefault("messages.request-expired", "&cYour teleport request has expired.");
+        setDefault("messages.request-denied", "&cYour teleport request was denied.");
+        setDefault("messages.request-cancelled", "&cYour outgoing teleport request was cancelled.");
+        setDefault("messages.no-request", "&cYou don't have a matching pending request.");
+        setDefault("messages.request-accepted", "&aRequest accepted. Teleporting in &e%seconds% seconds&a.");
+        setDefault("messages.teleport-countdown", "&aTeleporting in &e%seconds%&a...");
+        setDefault("messages.teleport-success", "&aTeleport successful!");
+        setDefault("messages.teleport-cancelled", "&cTeleportation cancelled.");
+        setDefault("messages.target-busy", "&cThat player already has a pending teleport request.");
+        setDefault("messages.cross-world-disabled", "&cCross-world teleport requests are disabled.");
+        setDefault("messages.target-disconnected", "&cThe other player disconnected.");
+
         config.options().copyDefaults(true);
+    }
+
+    /**
+     * Unlike addDefault(), this also repairs explicitly blank values in an
+     * existing configuration while preserving every non-blank custom value.
+     */
+    private void setDefault(String path, Object value) {
+        if (!config.contains(path) || config.get(path) == null) {
+            config.set(path, value);
+            return;
+        }
+
+        Object current = config.get(path);
+        if (current instanceof String string && string.isBlank()) {
+            config.set(path, value);
+        }
     }
 
     private void saveConfig() {
         try {
             config.save(configFile);
-        } catch (IOException e) {
-            plugin.getLogger().severe("Could not save TPA config: " + e.getMessage());
+        } catch (IOException exception) {
+            plugin.getLogger().log(Level.SEVERE,
+                    "Could not save TPA configuration to " + configFile.getPath(), exception);
         }
     }
 
     private String message(String path) {
         String prefix = config.getString("messages.prefix", "&6&lSSMP &8» ");
-        String value = config.getString("messages." + path, "&cMissing message: " + path);
+        String value = config.getString("messages." + path);
+
+        if (value == null || value.isBlank()) {
+            value = "&cMissing message: " + path;
+        }
+        if (prefix == null) {
+            prefix = "";
+        }
+
         return ChatColor.translateAlternateColorCodes('&', prefix + value);
     }
 
     private void send(Player player, String path) {
-        player.sendMessage(message(path));
+        if (player != null) {
+            player.sendMessage(message(path));
+        }
     }
 
     private void send(Player player, String path, String placeholder, String replacement) {
-        player.sendMessage(message(path).replace(placeholder, replacement));
+        if (player == null) {
+            return;
+        }
+
+        String safeReplacement = replacement == null ? "" : replacement;
+        player.sendMessage(message(path).replace(placeholder, safeReplacement));
     }
 
     private Player resolvePlayer(String input, Player sender) {
@@ -146,35 +191,38 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
             return null;
         }
 
-        Player exactName = Bukkit.getPlayerExact(input);
+        String search = input.trim();
+
+        Player exactName = Bukkit.getPlayerExact(search);
         if (exactName != null) {
             return exactName;
         }
 
-        List<Player> matches = new ArrayList<>();
-
+        List<Player> exactNicknameMatches = new ArrayList<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
             String nickname = nicknames == null ? null : nicknames.getNickname(player);
-
-            if (nickname != null && nickname.equalsIgnoreCase(input)) {
-                matches.add(player);
+            if (nickname != null && nickname.equalsIgnoreCase(search)) {
+                exactNicknameMatches.add(player);
             }
         }
 
-        if (matches.size() == 1) {
-            return matches.get(0);
+        if (exactNicknameMatches.size() == 1) {
+            return exactNicknameMatches.get(0);
         }
-
-        if (matches.size() > 1) {
+        if (exactNicknameMatches.size() > 1) {
             return null;
         }
 
         List<Player> partialMatches = new ArrayList<>();
-
         for (Player player : Bukkit.getOnlinePlayers()) {
+            String playerName = player.getName();
             String nickname = nicknames == null ? null : nicknames.getNickname(player);
 
-            if (nickname != null && nickname.equalsIgnoreCase(input)) {
+            boolean nameMatches = playerName.regionMatches(true, 0, search, 0, search.length());
+            boolean nicknameMatches = nickname != null
+                    && nickname.regionMatches(true, 0, search, 0, search.length());
+
+            if (nameMatches || nicknameMatches) {
                 partialMatches.add(player);
             }
         }
@@ -182,8 +230,31 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
         return partialMatches.size() == 1 ? partialMatches.get(0) : null;
     }
 
+    private boolean hasAmbiguousNickname(String input) {
+        if (input == null || input.isBlank() || nicknames == null) {
+            return false;
+        }
+
+        int matches = 0;
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            String nickname = nicknames.getNickname(player);
+            if (nickname != null && nickname.equalsIgnoreCase(input)) {
+                matches++;
+                if (matches > 1) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private String displayName(Player player) {
-        return nicknames == null ? player.getName() : nicknames.getDisplayNickname(player);
+        if (nicknames == null) {
+            return player.getName();
+        }
+
+        String displayName = nicknames.getDisplayNickname(player);
+        return displayName == null || displayName.isBlank() ? player.getName() : displayName;
     }
 
     private boolean enabled(Player player) {
@@ -195,7 +266,9 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
     }
 
     private void sendRequest(Player requester, Player target, boolean teleportHere) {
-        if (!enabled(requester)) return;
+        if (!enabled(requester)) {
+            return;
+        }
 
         if (requester.equals(target)) {
             send(requester, "self-request");
@@ -241,13 +314,14 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
         incoming.put(target.getUniqueId(), request);
         outgoing.put(requester.getUniqueId(), request);
 
-        int expiry = Math.max(1, config.getInt("request.expiry", 60));
-
+        int expirySeconds = Math.max(1, config.getInt("request.expiry", 60));
         request.expiryTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             removeRequest(request);
             Player onlineRequester = Bukkit.getPlayer(request.requester);
-            if (onlineRequester != null) send(onlineRequester, "request-expired");
-        }, expiry * 20L);
+            if (onlineRequester != null) {
+                send(onlineRequester, "request-expired");
+            }
+        }, expirySeconds * 20L);
 
         if (teleportHere) {
             send(requester, "here-request-sent", "%player%", displayName(target));
@@ -259,44 +333,50 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
     }
 
     private void removeRequest(Request request) {
+        if (request == null) {
+            return;
+        }
+
         if (request.expiryTask != null) {
             request.expiryTask.cancel();
+            request.expiryTask = null;
         }
 
         incoming.remove(request.target, request);
         outgoing.remove(request.requester, request);
     }
 
-    private void cancelRequest(UUID requester, boolean notify) {
-        Request request = outgoing.get(requester);
-        if (request == null) return;
+    private void cancelRequest(UUID requesterId, boolean notify) {
+        Request request = outgoing.get(requesterId);
+        if (request == null) {
+            return;
+        }
 
         removeRequest(request);
 
-        Player player = Bukkit.getPlayer(requester);
-        if (notify && player != null) send(player, "request-cancelled");
+        Player requester = Bukkit.getPlayer(requesterId);
+        if (notify && requester != null) {
+            send(requester, "request-cancelled");
+        }
     }
 
     private void acceptRequest(Player target, String requestedPlayer) {
         Request request = incoming.get(target.getUniqueId());
-
         if (request == null) {
             send(target, "no-request");
             return;
         }
 
         if (requestedPlayer != null) {
-            Player requester = resolvePlayer(requestedPlayer, target);
-
-            if (requester == null || !request.requester.equals(requester.getUniqueId())) {
+            Player requesterMatch = resolvePlayer(requestedPlayer, target);
+            if (requesterMatch == null || !request.requester.equals(requesterMatch.getUniqueId())) {
                 send(target, "no-request");
                 return;
             }
         }
 
         Player requester = Bukkit.getPlayer(request.requester);
-
-        if (requester == null) {
+        if (requester == null || !requester.isOnline()) {
             removeRequest(request);
             send(target, "target-disconnected");
             return;
@@ -313,27 +393,25 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
             return;
         }
 
+        int delay = Math.max(0, config.getInt("teleport.delay", 3));
         startTeleport(teleportingPlayer, destinationPlayer.getLocation());
-        send(requester, "request-accepted", "%seconds%",
-                String.valueOf(config.getInt("teleport.delay", 3)));
+
+        send(requester, "request-accepted", "%seconds%", String.valueOf(delay));
         if (!request.teleportHere) {
-            send(target, "request-accepted", "%seconds%",
-                    String.valueOf(config.getInt("teleport.delay", 3)));
+            send(target, "request-accepted", "%seconds%", String.valueOf(delay));
         }
     }
 
     private void denyRequest(Player target, String requestedPlayer) {
         Request request = incoming.get(target.getUniqueId());
-
         if (request == null) {
             send(target, "no-request");
             return;
         }
 
         if (requestedPlayer != null) {
-            Player requester = resolvePlayer(requestedPlayer, target);
-
-            if (requester == null || !request.requester.equals(requester.getUniqueId())) {
+            Player requesterMatch = resolvePlayer(requestedPlayer, target);
+            if (requesterMatch == null || !request.requester.equals(requesterMatch.getUniqueId())) {
                 send(target, "no-request");
                 return;
             }
@@ -342,17 +420,18 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
         removeRequest(request);
 
         Player requester = Bukkit.getPlayer(request.requester);
-        if (requester != null) send(requester, "request-denied");
+        if (requester != null) {
+            send(requester, "request-denied");
+        }
         send(target, "request-denied");
     }
 
     private void startTeleport(Player player, Location destination) {
         cancelTeleport(player.getUniqueId(), false);
 
-        Teleport teleport = new Teleport(player, destination);
-        teleports.put(player.getUniqueId(), teleport);
-
         int delay = Math.max(0, config.getInt("teleport.delay", 3));
+        Teleport teleport = new Teleport(player, destination, delay);
+        teleports.put(player.getUniqueId(), teleport);
 
         if (delay == 0) {
             finishTeleport(teleport);
@@ -360,8 +439,6 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
         }
 
         send(player, "teleport-countdown", "%seconds%", String.valueOf(delay));
-
-        teleport.seconds = delay;
         teleport.task = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             if (!player.isOnline()) {
                 cancelTeleport(player.getUniqueId(), false);
@@ -369,19 +446,16 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
             }
 
             teleport.seconds--;
-
             if (teleport.seconds <= 0) {
                 finishTeleport(teleport);
             } else {
-                send(player, "teleport-countdown", "%seconds%",
-                        String.valueOf(teleport.seconds));
+                send(player, "teleport-countdown", "%seconds%", String.valueOf(teleport.seconds));
             }
         }, 20L, 20L);
     }
 
     private void finishTeleport(Teleport teleport) {
         Player player = Bukkit.getPlayer(teleport.player);
-
         if (player == null || !player.isOnline()) {
             cancelTeleport(teleport.player, false);
             return;
@@ -389,35 +463,44 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
 
         if (teleport.task != null) {
             teleport.task.cancel();
+            teleport.task = null;
         }
 
-        teleports.remove(teleport.player);
+        teleports.remove(teleport.player, teleport);
         player.teleport(teleport.destination);
         send(player, "teleport-success");
     }
 
     private void cancelTeleport(UUID playerId, boolean notify) {
         Teleport teleport = teleports.remove(playerId);
-        if (teleport == null) return;
+        if (teleport == null) {
+            return;
+        }
 
         if (teleport.task != null) {
             teleport.task.cancel();
+            teleport.task = null;
         }
 
         Player player = Bukkit.getPlayer(playerId);
-        if (notify && player != null) send(player, "teleport-cancelled");
+        if (notify && player != null) {
+            send(player, "teleport-cancelled");
+        }
     }
 
     @EventHandler
     public void onMove(PlayerMoveEvent event) {
-        if (!config.getBoolean("teleport.cancel-on-move", true)) return;
+        if (!config.getBoolean("teleport.cancel-on-move", true)) {
+            return;
+        }
 
         Teleport teleport = teleports.get(event.getPlayer().getUniqueId());
-        if (teleport == null || event.getTo() == null) return;
+        Location to = event.getTo();
+        if (teleport == null || to == null) {
+            return;
+        }
 
         Location from = event.getFrom();
-        Location to = event.getTo();
-
         if (from.getWorld() != to.getWorld()
                 || from.getBlockX() != to.getBlockX()
                 || from.getBlockY() != to.getBlockY()
@@ -428,8 +511,12 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
 
     @EventHandler
     public void onDamage(EntityDamageEvent event) {
-        if (!config.getBoolean("teleport.cancel-on-damage", true)) return;
-        if (!(event.getEntity() instanceof Player player)) return;
+        if (!config.getBoolean("teleport.cancel-on-damage", true)) {
+            return;
+        }
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
 
         cancelTeleport(player.getUniqueId(), true);
     }
@@ -438,6 +525,7 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
     public void onQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
 
+        // Always clear scheduled tasks and in-memory state when a player leaves.
         cancelTeleport(uuid, false);
         cancelRequest(uuid, false);
 
@@ -445,7 +533,9 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
         if (request != null) {
             removeRequest(request);
             Player requester = Bukkit.getPlayer(request.requester);
-            if (requester != null) send(requester, "target-disconnected");
+            if (requester != null) {
+                send(requester, "target-disconnected");
+            }
         }
     }
 
@@ -456,10 +546,11 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
             return true;
         }
 
-        if (!enabled(player)) return true;
+        if (!enabled(player)) {
+            return true;
+        }
 
         String name = command.getName().toLowerCase();
-
         switch (name) {
             case "tpa", "tpahere" -> {
                 if (args.length == 0) {
@@ -467,19 +558,12 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
                     return true;
                 }
 
-                String targetInput = String.join(" ", args);
+                String targetInput = String.join(" ", args).trim();
                 Player target = resolvePlayer(targetInput, player);
-
                 if (target == null) {
-                    boolean ambiguous = false;
-                    for (Player online : Bukkit.getOnlinePlayers()) {
-                        String nickname = nicknames == null ? null : nicknames.getNickname(online);
-                        if (nickname != null && nickname.equalsIgnoreCase(targetInput)) {
-                            ambiguous = true;
-                            break;
-                        }
-                    }
-                    send(player, ambiguous ? "ambiguous-player" : "player-not-found");
+                    send(player, hasAmbiguousNickname(targetInput)
+                            ? "ambiguous-player"
+                            : "player-not-found");
                     return true;
                 }
 
@@ -488,6 +572,10 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
             case "tpaccept" -> acceptRequest(player, args.length == 0 ? null : String.join(" ", args));
             case "tpdeny" -> denyRequest(player, args.length == 0 ? null : String.join(" ", args));
             case "tpcancel" -> cancelRequest(player.getUniqueId(), true);
+            default -> {
+                // The adapter should only route the commands registered for this system.
+                return false;
+            }
         }
 
         return true;
@@ -495,18 +583,22 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (!(sender instanceof Player player)) return Collections.emptyList();
+        if (!(sender instanceof Player player)) {
+            return Collections.emptyList();
+        }
 
         String name = command.getName().toLowerCase();
-
         if (name.equals("tpa") || name.equals("tpahere")) {
-            if (args.length != 1) return Collections.emptyList();
+            if (args.length != 1) {
+                return Collections.emptyList();
+            }
 
             String input = args[0].toLowerCase();
             Set<String> suggestions = new LinkedHashSet<>();
-
             for (Player online : Bukkit.getOnlinePlayers()) {
-                if (online.equals(player)) continue;
+                if (online.equals(player)) {
+                    continue;
+                }
 
                 if (online.getName().toLowerCase().startsWith(input)) {
                     suggestions.add(online.getName());
@@ -517,22 +609,27 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
                     suggestions.add(nickname);
                 }
             }
-
             return new ArrayList<>(suggestions);
         }
 
         if (name.equals("tpaccept") || name.equals("tpdeny")) {
             Request request = incoming.get(player.getUniqueId());
-            if (request == null) return Collections.emptyList();
+            if (request == null) {
+                return Collections.emptyList();
+            }
 
             Player requester = Bukkit.getPlayer(request.requester);
-            if (requester == null) return Collections.emptyList();
+            if (requester == null) {
+                return Collections.emptyList();
+            }
 
             List<String> suggestions = new ArrayList<>();
             suggestions.add(requester.getName());
 
             String nickname = nicknames == null ? null : nicknames.getNickname(requester);
-            if (nickname != null) suggestions.add(nickname);
+            if (nickname != null && !nickname.isBlank()) {
+                suggestions.add(nickname);
+            }
 
             String input = args.length == 0 ? "" : args[args.length - 1].toLowerCase();
             return suggestions.stream()
@@ -559,8 +656,6 @@ public class TPASystem implements CommandExecutor, TabCompleter, Listener {
     }
 
     public void reload() {
-        YamlConfiguration loaded = YamlConfiguration.loadConfiguration(configFile);
-        config.setDefaults(loaded);
-        config.options().copyDefaults(true);
+        loadConfig();
     }
 }

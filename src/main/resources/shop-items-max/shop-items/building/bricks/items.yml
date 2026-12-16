@@ -1,0 +1,224 @@
+items:
+  BRICKS:
+    buy: 50
+    sell: 15
+  BRICK_SLAB:
+    buy: 25
+    sell: 8
+  STONE_BRICKS:
+    buy: 80
+    sell: 25
+  CRACKED_STONE_BRICKS:
+    buy: 70
+    sell: 20
+  MOSSY_STONE_BRICKS:
+    buy: 90
+    sell: 30
+  CHISELED_STONE_BRICKS:
+    buy: 100
+    sell: 35
+  DEEPSLATE_BRICKS:
+    buy: 90
+    sell: 30
+  CRACKED_DEEPSLATE_BRICKS:
+    buy: 80
+    sell: 25
+  DEEPSLATE_TILES:
+    buy: 100
+    sell: 35
+  CRACKED_DEEPSLATE_TILES:
+    buy: 90
+    sell: 30
+  NETHER_BRICKS:
+    buy: 70
+    sell: 22
+  CRACKED_NETHER_BRICKS:
+    buy: 60
+    sell: 18
+  CHISELED_NETHER_BRICKS:
+    buy: 90
+    sell: 30
+  RED_NETHER_BRICKS:
+    buy: 80
+    sell: 25
+  END_STONE_BRICKS:
+    buy: 90
+    sell: 35
+  POLISHED_BLACKSTONE_BRICKS:
+    buy: 95
+    sell: 32
+  CRACKED_POLISHED_BLACKSTONE_BRICKS:
+    buy: 85
+    sell: 28
+  MUD_BRICKS:
+    buy: 40
+    sell: 12
+  SANDSTONE:
+    buy: 35
+    sell: 12
+  SMOOTH_SANDSTONE:
+    buy: 55
+    sell: 18
+  CHISELED_SANDSTONE:
+    buy: 70
+    sell: 22
+  RED_SANDSTONE:
+    buy: 40
+    sell: 14
+  SMOOTH_RED_SANDSTONE:
+    buy: 60
+    sell: 20
+  CHISELED_RED_SANDSTONE:
+    buy: 75
+    sell: 25
+  PRISMARINE_BRICKS:
+    buy: 110
+    sell: 40
+  QUARTZ_BRICKS:
+    buy: 100
+    sell: 38
+  CHISELED_QUARTZ_BLOCK:
+    buy: 110
+    sell: 42
+  # --- added items ---
+  CUT_SANDSTONE:
+    buy: 45
+    sell: 15
+  CUT_RED_SANDSTONE:
+    buy: 50
+    sell: 17
+  QUARTZ_BLOCK:
+    buy: 120
+    sell: 45
+  QUARTZ_PILLAR:
+    buy: 125
+    sell: 47
+  SMOOTH_QUARTZ:
+    buy: 125
+    sell: 46
+  RESIN_CLUMP:
+    buy: 20
+    sell: 7
+  RESIN_BRICK:
+    buy: 25
+    sell: 9
+  RESIN_BLOCK:
+    buy: 160
+    sell: 60
+  RESIN_BRICKS:
+    buy: 100
+    sell: 38
+  CHISELED_RESIN_BRICKS:
+    buy: 110
+    sell: 42
+  BRICK:
+    buy: 15
+    sell: 5
+  NETHER_BRICK:
+    buy: 18
+    sell: 6
+  CLAY_BALL:
+    buy: 8
+    sell: 3
+  BRICK_STAIRS:
+    buy: 40
+    sell: 11
+  BRICK_WALL:
+    buy: 50
+    sell: 15
+  MUD_BRICK_STAIRS:
+    buy: 30
+    sell: 9
+  MUD_BRICK_SLAB:
+    buy: 20
+    sell: 6
+  MUD_BRICK_WALL:
+    buy: 40
+    sell: 12
+  SANDSTONE_STAIRS:
+    buy: 25
+    sell: 9
+  SANDSTONE_SLAB:
+    buy: 18
+    sell: 6
+  SANDSTONE_WALL:
+    buy: 35
+    sell: 12
+  RED_SANDSTONE_STAIRS:
+    buy: 30
+    sell: 10
+  RED_SANDSTONE_SLAB:
+    buy: 20
+    sell: 7
+  RED_SANDSTONE_WALL:
+    buy: 40
+    sell: 14
+  SMOOTH_SANDSTONE_STAIRS:
+    buy: 40
+    sell: 14
+  SMOOTH_SANDSTONE_SLAB:
+    buy: 30
+    sell: 9
+  SMOOTH_RED_SANDSTONE_STAIRS:
+    buy: 45
+    sell: 15
+  SMOOTH_RED_SANDSTONE_SLAB:
+    buy: 30
+    sell: 10
+  CUT_SANDSTONE_SLAB:
+    buy: 22
+    sell: 8
+  CUT_RED_SANDSTONE_SLAB:
+    buy: 25
+    sell: 8
+  NETHER_BRICK_STAIRS:
+    buy: 50
+    sell: 16
+  NETHER_BRICK_SLAB:
+    buy: 35
+    sell: 11
+  NETHER_BRICK_WALL:
+    buy: 70
+    sell: 22
+  NETHER_BRICK_FENCE:
+    buy: 70
+    sell: 22
+  RED_NETHER_BRICK_STAIRS:
+    buy: 60
+    sell: 19
+  RED_NETHER_BRICK_SLAB:
+    buy: 40
+    sell: 12
+  RED_NETHER_BRICK_WALL:
+    buy: 80
+    sell: 25
+  END_STONE_BRICK_STAIRS:
+    buy: 70
+    sell: 26
+  END_STONE_BRICK_SLAB:
+    buy: 45
+    sell: 18
+  END_STONE_BRICK_WALL:
+    buy: 90
+    sell: 35
+  QUARTZ_STAIRS:
+    buy: 90
+    sell: 34
+  QUARTZ_SLAB:
+    buy: 60
+    sell: 22
+  SMOOTH_QUARTZ_STAIRS:
+    buy: 95
+    sell: 34
+  SMOOTH_QUARTZ_SLAB:
+    buy: 60
+    sell: 23
+  RESIN_BRICK_STAIRS:
+    buy: 75
+    sell: 28
+  RESIN_BRICK_SLAB:
+    buy: 50
+    sell: 19
+  RESIN_BRICK_WALL:
+    buy: 100
+    sell: 38

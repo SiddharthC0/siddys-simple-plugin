@@ -83,3 +83,7 @@ items:
   END_CRYSTAL:
     buy: 1000
     sell: 450
+  # --- added items ---
+  GOAT_HORN:
+    buy: 300
+    sell: 110

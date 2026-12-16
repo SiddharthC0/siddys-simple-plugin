@@ -77,3 +77,7 @@ items:
   HONEY_BOTTLE:
     buy: 40
     sell: 14
+  # --- added items ---
+  GLISTERING_MELON_SLICE:
+    buy: 170
+    sell: 60

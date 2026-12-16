@@ -71,3 +71,10 @@ items:
   BONE_MEAL:
     buy: 15
     sell: 5
+  # --- added items ---
+  CARROT_ON_A_STICK:
+    buy: 100
+    sell: 35
+  WARPED_FUNGUS_ON_A_STICK:
+    buy: 100
+    sell: 35

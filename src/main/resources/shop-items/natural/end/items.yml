@@ -47,3 +47,16 @@ items:
   CHORUS_FRUIT:
     buy: 25
     sell: 8
+  # --- added items ---
+  PURPUR_STAIRS:
+    buy: 90
+    sell: 34
+  PURPUR_SLAB:
+    buy: 60
+    sell: 22
+  ENDER_EYE:
+    buy: 150
+    sell: 55
+  DRAGON_BREATH:
+    buy: 300
+    sell: 120

@@ -77,3 +77,13 @@ items:
   ANCIENT_DEBRIS:
     buy: 1000
     sell: 500
+  # --- added items ---
+  CRIMSON_NYLIUM:
+    buy: 40
+    sell: 14
+  WARPED_NYLIUM:
+    buy: 40
+    sell: 14
+  RESPAWN_ANCHOR:
+    buy: 1500
+    sell: 600

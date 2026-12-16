@@ -56,3 +56,17 @@ items:
   PRISMARINE_CRYSTALS:
     buy: 50
     sell: 18
+  # --- added items ---
+  SMALL_AMETHYST_BUD:
+    buy: 30
+    sell: 10
+  MEDIUM_AMETHYST_BUD:
+    buy: 40
+    sell: 14
+  LARGE_AMETHYST_BUD:
+    buy: 50
+    sell: 18
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_NUGGET:
+    buy: 4
+    sell: 1

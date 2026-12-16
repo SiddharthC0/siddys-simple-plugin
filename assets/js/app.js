@@ -819,3 +819,40 @@ document.addEventListener("DOMContentLoaded", () => {
     stats.forEach(stat => observer.observe(stat));
 
 });
+
+// PROJECT SWITCHER
+
+document.addEventListener("DOMContentLoaded", () => {
+    const switcher = document.getElementById("project-switcher");
+    const trigger = document.getElementById("project-switcher-trigger");
+
+    if (!switcher || !trigger) return;
+
+    function setOpen(open) {
+        switcher.classList.toggle("open", open);
+        trigger.setAttribute("aria-expanded", String(open));
+    }
+
+    trigger.addEventListener("click", () => {
+        setOpen(!switcher.classList.contains("open"));
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!switcher.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            setOpen(false);
+            trigger.focus();
+        }
+    });
+
+    switcher.querySelectorAll(".project-option").forEach(option => {
+        option.addEventListener("click", () => {
+            setOpen(false);
+        });
+    });
+});

@@ -161,3 +161,116 @@ items:
   MUSIC_DISC_PIGSTEP:
     buy: 500
     sell: 200
+  # --- added items ---
+  POLISHED_BLACKSTONE_BUTTON:
+    buy: 20
+    sell: 7
+  POLISHED_BLACKSTONE_PRESSURE_PLATE:
+    buy: 30
+    sell: 10
+  SPRUCE_BUTTON:
+    buy: 10
+    sell: 3
+  SPRUCE_PRESSURE_PLATE:
+    buy: 15
+    sell: 5
+  BIRCH_BUTTON:
+    buy: 10
+    sell: 3
+  BIRCH_PRESSURE_PLATE:
+    buy: 15
+    sell: 5
+  JUNGLE_BUTTON:
+    buy: 11
+    sell: 4
+  JUNGLE_PRESSURE_PLATE:
+    buy: 17
+    sell: 6
+  ACACIA_BUTTON:
+    buy: 11
+    sell: 4
+  ACACIA_PRESSURE_PLATE:
+    buy: 17
+    sell: 6
+  DARK_OAK_BUTTON:
+    buy: 13
+    sell: 5
+  DARK_OAK_PRESSURE_PLATE:
+    buy: 20
+    sell: 8
+  MANGROVE_BUTTON:
+    buy: 13
+    sell: 5
+  MANGROVE_PRESSURE_PLATE:
+    buy: 20
+    sell: 8
+  CHERRY_BUTTON:
+    buy: 17
+    sell: 6
+  CHERRY_PRESSURE_PLATE:
+    buy: 25
+    sell: 10
+  BAMBOO_BUTTON:
+    buy: 10
+    sell: 3
+  BAMBOO_PRESSURE_PLATE:
+    buy: 15
+    sell: 5
+  CRIMSON_BUTTON:
+    buy: 17
+    sell: 6
+  CRIMSON_PRESSURE_PLATE:
+    buy: 25
+    sell: 10
+  WARPED_BUTTON:
+    buy: 17
+    sell: 6
+  WARPED_PRESSURE_PLATE:
+    buy: 25
+    sell: 10
+  PALE_OAK_BUTTON:
+    buy: 13
+    sell: 5
+  PALE_OAK_PRESSURE_PLATE:
+    buy: 20
+    sell: 8
+  CRAFTER:
+    buy: 330
+    sell: 120
+  MUSIC_DISC_CREATOR:
+    buy: 400
+    sell: 160
+  MUSIC_DISC_CREATOR_MUSIC_BOX:
+    buy: 400
+    sell: 160
+  MUSIC_DISC_PRECIPICE:
+    buy: 400
+    sell: 160
+  MUSIC_DISC_TEARS:
+    buy: 400
+    sell: 160
+  MUSIC_DISC_LAVA_CHICKEN:
+    buy: 400
+    sell: 160
+  # --- added items (1.21.9+ / spawn eggs) ---
+  EXPOSED_LIGHTNING_ROD:
+    buy: 105
+    sell: 40
+  WEATHERED_LIGHTNING_ROD:
+    buy: 95
+    sell: 36
+  OXIDIZED_LIGHTNING_ROD:
+    buy: 85
+    sell: 32
+  WAXED_LIGHTNING_ROD:
+    buy: 130
+    sell: 48
+  WAXED_EXPOSED_LIGHTNING_ROD:
+    buy: 115
+    sell: 42
+  WAXED_WEATHERED_LIGHTNING_ROD:
+    buy: 105
+    sell: 40
+  WAXED_OXIDIZED_LIGHTNING_ROD:
+    buy: 95
+    sell: 36

@@ -104,3 +104,32 @@ items:
   TINTED_GLASS:
     buy: 70
     sell: 25
+  # --- added items ---
+  IRON_BARS:
+    buy: 15
+    sell: 5
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_BARS:
+    buy: 12
+    sell: 4
+  EXPOSED_COPPER_BARS:
+    buy: 11
+    sell: 4
+  WEATHERED_COPPER_BARS:
+    buy: 10
+    sell: 3
+  OXIDIZED_COPPER_BARS:
+    buy: 9
+    sell: 3
+  WAXED_COPPER_BARS:
+    buy: 13
+    sell: 4
+  WAXED_EXPOSED_COPPER_BARS:
+    buy: 12
+    sell: 4
+  WAXED_WEATHERED_COPPER_BARS:
+    buy: 11
+    sell: 4
+  WAXED_OXIDIZED_COPPER_BARS:
+    buy: 10
+    sell: 3

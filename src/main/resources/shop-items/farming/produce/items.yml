@@ -86,3 +86,13 @@ items:
   GLOW_INK_SAC:
     buy: 50
     sell: 18
+  # --- added items ---
+  HAY_BLOCK:
+    buy: 135
+    sell: 45
+  HONEYCOMB_BLOCK:
+    buy: 140
+    sell: 48
+  CARVED_PUMPKIN:
+    buy: 30
+    sell: 10

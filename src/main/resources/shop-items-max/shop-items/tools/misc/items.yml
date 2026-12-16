@@ -1,0 +1,120 @@
+items:
+  # Navigation & Utility
+  COMPASS:
+    buy: 100
+    sell: 35
+  RECOVERY_COMPASS:
+    buy: 400
+    sell: 160
+  CLOCK:
+    buy: 120
+    sell: 45
+  SPYGLASS:
+    buy: 200
+    sell: 80
+  NAME_TAG:
+    buy: 300
+    sell: 120
+  LEAD:
+    buy: 60
+    sell: 22
+  BUNDLE:
+    buy: 150
+    sell: 55
+
+  # Buckets
+  BUCKET:
+    buy: 50
+    sell: 18
+  WATER_BUCKET:
+    buy: 60
+    sell: 22
+  LAVA_BUCKET:
+    buy: 80
+    sell: 30
+  MILK_BUCKET:
+    buy: 70
+    sell: 25
+  POWDER_SNOW_BUCKET:
+    buy: 90
+    sell: 35
+
+  # Combat & Weapons
+  TRIDENT:
+    buy: 1500
+    sell: 600
+  BOW:
+    buy: 200
+    sell: 70
+  CROSSBOW:
+    buy: 300
+    sell: 110
+  ARROW:
+    buy: 5
+    sell: 1
+  SPECTRAL_ARROW:
+    buy: 12
+    sell: 4
+  TIPPED_ARROW:
+    buy: 20
+    sell: 7
+  SHIELD:
+    buy: 250
+    sell: 90
+  FLINT_AND_STEEL:
+    buy: 80
+    sell: 28
+
+  # Special & Rare
+  ELYTRA:
+    buy: 8000
+    sell: 3500
+  TOTEM_OF_UNDYING:
+    buy: 2000
+    sell: 900
+  TURTLE_HELMET:
+    buy: 400
+    sell: 150
+
+  # Horse Equipment
+  SADDLE:
+    buy: 200
+    sell: 80
+  LEATHER_HORSE_ARMOR:
+    buy: 100
+    sell: 35
+  IRON_HORSE_ARMOR:
+    buy: 200
+    sell: 75
+  GOLDEN_HORSE_ARMOR:
+    buy: 180
+    sell: 65
+  DIAMOND_HORSE_ARMOR:
+    buy: 600
+    sell: 220
+
+  # Consumables & Misc
+  FIREWORK_ROCKET:
+    buy: 30
+    sell: 10
+  INK_SAC:
+    buy: 20
+    sell: 7
+  GLOW_INK_SAC:
+    buy: 50
+    sell: 18
+  NAUTILUS_SHELL:
+    buy: 150
+    sell: 60
+  BOWL:
+    buy: 10
+    sell: 3
+  STICK:
+    buy: 5
+    sell: 1
+  STRING:
+    buy: 15
+    sell: 5
+  BONE:
+    buy: 20
+    sell: 7

@@ -128,3 +128,196 @@ items:
   CRYING_OBSIDIAN:
     buy: 220
     sell: 90
+  # --- added items ---
+  POLISHED_TUFF:
+    buy: 45
+    sell: 15
+  TUFF_BRICKS:
+    buy: 55
+    sell: 18
+  CHISELED_TUFF:
+    buy: 50
+    sell: 17
+  CHISELED_TUFF_BRICKS:
+    buy: 65
+    sell: 22
+  COBBLESTONE_STAIRS:
+    buy: 11
+    sell: 4
+  COBBLESTONE_SLAB:
+    buy: 8
+    sell: 2
+  COBBLESTONE_WALL:
+    buy: 15
+    sell: 5
+  MOSSY_COBBLESTONE_STAIRS:
+    buy: 40
+    sell: 14
+  MOSSY_COBBLESTONE_SLAB:
+    buy: 25
+    sell: 9
+  MOSSY_COBBLESTONE_WALL:
+    buy: 50
+    sell: 18
+  STONE_STAIRS:
+    buy: 15
+    sell: 8
+  STONE_SLAB:
+    buy: 10
+    sell: 5
+  SMOOTH_STONE_SLAB:
+    buy: 20
+    sell: 8
+  STONE_BRICK_STAIRS:
+    buy: 60
+    sell: 19
+  STONE_BRICK_SLAB:
+    buy: 40
+    sell: 12
+  STONE_BRICK_WALL:
+    buy: 80
+    sell: 25
+  MOSSY_STONE_BRICK_STAIRS:
+    buy: 70
+    sell: 22
+  MOSSY_STONE_BRICK_SLAB:
+    buy: 45
+    sell: 15
+  MOSSY_STONE_BRICK_WALL:
+    buy: 90
+    sell: 30
+  GRANITE_STAIRS:
+    buy: 19
+    sell: 8
+  GRANITE_SLAB:
+    buy: 12
+    sell: 5
+  GRANITE_WALL:
+    buy: 25
+    sell: 10
+  POLISHED_GRANITE_STAIRS:
+    buy: 45
+    sell: 15
+  POLISHED_GRANITE_SLAB:
+    buy: 30
+    sell: 10
+  DIORITE_STAIRS:
+    buy: 19
+    sell: 8
+  DIORITE_SLAB:
+    buy: 12
+    sell: 5
+  DIORITE_WALL:
+    buy: 25
+    sell: 10
+  POLISHED_DIORITE_STAIRS:
+    buy: 45
+    sell: 15
+  POLISHED_DIORITE_SLAB:
+    buy: 30
+    sell: 10
+  ANDESITE_STAIRS:
+    buy: 19
+    sell: 8
+  ANDESITE_SLAB:
+    buy: 12
+    sell: 5
+  ANDESITE_WALL:
+    buy: 25
+    sell: 10
+  POLISHED_ANDESITE_STAIRS:
+    buy: 45
+    sell: 15
+  POLISHED_ANDESITE_SLAB:
+    buy: 30
+    sell: 10
+  COBBLED_DEEPSLATE_STAIRS:
+    buy: 19
+    sell: 8
+  COBBLED_DEEPSLATE_SLAB:
+    buy: 12
+    sell: 5
+  COBBLED_DEEPSLATE_WALL:
+    buy: 25
+    sell: 10
+  POLISHED_DEEPSLATE_STAIRS:
+    buy: 50
+    sell: 19
+  POLISHED_DEEPSLATE_SLAB:
+    buy: 35
+    sell: 12
+  POLISHED_DEEPSLATE_WALL:
+    buy: 70
+    sell: 25
+  DEEPSLATE_BRICK_STAIRS:
+    buy: 70
+    sell: 22
+  DEEPSLATE_BRICK_SLAB:
+    buy: 45
+    sell: 15
+  DEEPSLATE_BRICK_WALL:
+    buy: 90
+    sell: 30
+  DEEPSLATE_TILE_STAIRS:
+    buy: 75
+    sell: 26
+  DEEPSLATE_TILE_SLAB:
+    buy: 50
+    sell: 18
+  DEEPSLATE_TILE_WALL:
+    buy: 100
+    sell: 35
+  BLACKSTONE_STAIRS:
+    buy: 30
+    sell: 11
+  BLACKSTONE_SLAB:
+    buy: 20
+    sell: 8
+  BLACKSTONE_WALL:
+    buy: 40
+    sell: 15
+  POLISHED_BLACKSTONE_STAIRS:
+    buy: 55
+    sell: 19
+  POLISHED_BLACKSTONE_SLAB:
+    buy: 40
+    sell: 12
+  POLISHED_BLACKSTONE_WALL:
+    buy: 75
+    sell: 25
+  POLISHED_BLACKSTONE_BRICK_STAIRS:
+    buy: 70
+    sell: 24
+  POLISHED_BLACKSTONE_BRICK_SLAB:
+    buy: 50
+    sell: 16
+  POLISHED_BLACKSTONE_BRICK_WALL:
+    buy: 95
+    sell: 32
+  TUFF_STAIRS:
+    buy: 22
+    sell: 8
+  TUFF_SLAB:
+    buy: 15
+    sell: 5
+  TUFF_WALL:
+    buy: 30
+    sell: 10
+  POLISHED_TUFF_STAIRS:
+    buy: 35
+    sell: 11
+  POLISHED_TUFF_SLAB:
+    buy: 22
+    sell: 8
+  POLISHED_TUFF_WALL:
+    buy: 45
+    sell: 15
+  TUFF_BRICK_STAIRS:
+    buy: 40
+    sell: 14
+  TUFF_BRICK_SLAB:
+    buy: 30
+    sell: 9
+  TUFF_BRICK_WALL:
+    buy: 55
+    sell: 18

@@ -29,7 +29,7 @@ items:
   FLOWERING_AZALEA_LEAVES:
     buy: 25
     sell: 9
-  GRASS:
+  SHORT_GRASS:
     buy: 5
     sell: 2
   TALL_GRASS:
@@ -108,5 +108,60 @@ items:
     buy: 15
     sell: 5
   TWISTING_VINES:
+    buy: 15
+    sell: 5
+  # --- added items ---
+  OAK_SAPLING:
+    buy: 15
+    sell: 5
+  SPRUCE_SAPLING:
+    buy: 15
+    sell: 5
+  BIRCH_SAPLING:
+    buy: 15
+    sell: 5
+  JUNGLE_SAPLING:
+    buy: 18
+    sell: 6
+  ACACIA_SAPLING:
+    buy: 18
+    sell: 6
+  DARK_OAK_SAPLING:
+    buy: 18
+    sell: 6
+  CHERRY_SAPLING:
+    buy: 25
+    sell: 9
+  MANGROVE_PROPAGULE:
+    buy: 25
+    sell: 9
+  PALE_OAK_SAPLING:
+    buy: 25
+    sell: 9
+  PALE_OAK_LEAVES:
+    buy: 12
+    sell: 4
+  SHORT_DRY_GRASS:
+    buy: 6
+    sell: 2
+  TALL_DRY_GRASS:
+    buy: 8
+    sell: 3
+  BUSH:
+    buy: 10
+    sell: 3
+  FIREFLY_BUSH:
+    buy: 30
+    sell: 10
+  LEAF_LITTER:
+    buy: 8
+    sell: 3
+  PALE_MOSS_BLOCK:
+    buy: 25
+    sell: 9
+  PALE_MOSS_CARPET:
+    buy: 15
+    sell: 5
+  PALE_HANGING_MOSS:
     buy: 15
     sell: 5

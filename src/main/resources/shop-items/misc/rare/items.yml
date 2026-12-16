@@ -47,16 +47,16 @@ items:
   DISC_FRAGMENT_5:
     buy: 200
     sell: 80
-  POTTERY_SHARD_ARCHER:
+  ARCHER_POTTERY_SHERD:
     buy: 150
     sell: 60
-  POTTERY_SHARD_PRIZE:
+  PRIZE_POTTERY_SHERD:
     buy: 150
     sell: 60
-  POTTERY_SHARD_ARMS_UP:
+  ARMS_UP_POTTERY_SHERD:
     buy: 150
     sell: 60
-  POTTERY_SHARD_SKULL:
+  SKULL_POTTERY_SHERD:
     buy: 150
     sell: 60
   WITHER_SKELETON_SKULL:
@@ -77,3 +77,154 @@ items:
   END_CRYSTAL:
     buy: 1000
     sell: 450
+  # --- added items ---
+  CREAKING_HEART:
+    buy: 400
+    sell: 150
+  DRIED_GHAST:
+    buy: 350
+    sell: 130
+  SNIFFER_EGG:
+    buy: 1000
+    sell: 400
+  ARMADILLO_SCUTE:
+    buy: 80
+    sell: 30
+  TURTLE_SCUTE:
+    buy: 80
+    sell: 30
+  WOLF_ARMOR:
+    buy: 650
+    sell: 240
+  BREEZE_ROD:
+    buy: 120
+    sell: 45
+  WIND_CHARGE:
+    buy: 30
+    sell: 10
+  HEAVY_CORE:
+    buy: 3000
+    sell: 1200
+  OMINOUS_BOTTLE:
+    buy: 300
+    sell: 110
+  TRIAL_KEY:
+    buy: 200
+    sell: 80
+  OMINOUS_TRIAL_KEY:
+    buy: 400
+    sell: 160
+  NETHERITE_UPGRADE_SMITHING_TEMPLATE:
+    buy: 800
+    sell: 320
+  ANGLER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  BLADE_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  BREWER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  BURN_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  DANGER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  EXPLORER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  FLOW_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  FRIEND_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  GUSTER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  HEART_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  HEARTBREAK_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  HOWL_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  MINER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  MOURNER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  PLENTY_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  SCRAPE_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  SHEAF_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  SHELTER_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  SNORT_POTTERY_SHERD:
+    buy: 150
+    sell: 60
+  SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  DUNE_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  COAST_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  WILD_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  WARD_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 400
+    sell: 160
+  EYE_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  VEX_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 400
+    sell: 160
+  TIDE_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  RIB_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 400
+    sell: 160
+  WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 400
+    sell: 160
+  RAISER_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  HOST_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 250
+    sell: 100
+  FLOW_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 400
+    sell: 160
+  BOLT_ARMOR_TRIM_SMITHING_TEMPLATE:
+    buy: 400
+    sell: 160

@@ -41,3 +41,7 @@ items:
   SOUL_SAND:
     buy: 25
     sell: 8
+  # --- added items ---
+  POINTED_DRIPSTONE:
+    buy: 30
+    sell: 10

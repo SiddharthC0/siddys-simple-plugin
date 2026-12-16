@@ -83,3 +83,16 @@ items:
   FISHING_ROD:
     buy: 80
     sell: 25
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_PICKAXE:
+    buy: 105
+    sell: 34
+  COPPER_AXE:
+    buy: 105
+    sell: 34
+  COPPER_SHOVEL:
+    buy: 90
+    sell: 30
+  COPPER_HOE:
+    buy: 90
+    sell: 28

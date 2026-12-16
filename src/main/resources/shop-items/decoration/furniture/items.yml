@@ -89,3 +89,158 @@ items:
   SUSPICIOUS_GRAVEL:
     buy: 60
     sell: 20
+  # --- added items ---
+  WHITE_BED:
+    buy: 105
+    sell: 36
+  WHITE_CARPET:
+    buy: 14
+    sell: 4
+  ORANGE_BED:
+    buy: 120
+    sell: 41
+  ORANGE_CARPET:
+    buy: 18
+    sell: 5
+  MAGENTA_BED:
+    buy: 120
+    sell: 41
+  MAGENTA_CARPET:
+    buy: 18
+    sell: 5
+  LIGHT_BLUE_BED:
+    buy: 120
+    sell: 41
+  LIGHT_BLUE_CARPET:
+    buy: 18
+    sell: 5
+  YELLOW_BED:
+    buy: 120
+    sell: 41
+  YELLOW_CARPET:
+    buy: 18
+    sell: 5
+  LIME_BED:
+    buy: 120
+    sell: 41
+  LIME_CARPET:
+    buy: 18
+    sell: 5
+  PINK_BED:
+    buy: 120
+    sell: 41
+  PINK_CARPET:
+    buy: 18
+    sell: 5
+  GRAY_BED:
+    buy: 120
+    sell: 41
+  GRAY_CARPET:
+    buy: 18
+    sell: 5
+  LIGHT_GRAY_BED:
+    buy: 120
+    sell: 41
+  LIGHT_GRAY_CARPET:
+    buy: 18
+    sell: 5
+  CYAN_BED:
+    buy: 120
+    sell: 41
+  CYAN_CARPET:
+    buy: 18
+    sell: 5
+  PURPLE_BED:
+    buy: 120
+    sell: 41
+  PURPLE_CARPET:
+    buy: 18
+    sell: 5
+  BLUE_BED:
+    buy: 120
+    sell: 41
+  BLUE_CARPET:
+    buy: 18
+    sell: 5
+  BROWN_BED:
+    buy: 120
+    sell: 41
+  BROWN_CARPET:
+    buy: 18
+    sell: 5
+  GREEN_BED:
+    buy: 120
+    sell: 41
+  GREEN_CARPET:
+    buy: 18
+    sell: 5
+  RED_BED:
+    buy: 120
+    sell: 41
+  RED_CARPET:
+    buy: 18
+    sell: 5
+  BLACK_BED:
+    buy: 120
+    sell: 41
+  BLACK_CARPET:
+    buy: 18
+    sell: 5
+  COBWEB:
+    buy: 60
+    sell: 20
+  ENCHANTING_TABLE:
+    buy: 1330
+    sell: 530
+  # --- added items (1.21.9+ / spawn eggs) ---
+  IRON_CHAIN:
+    buy: 50
+    sell: 18
+  COPPER_GOLEM_STATUE:
+    buy: 280
+    sell: 95
+  COPPER_CHAIN:
+    buy: 40
+    sell: 14
+  EXPOSED_COPPER_GOLEM_STATUE:
+    buy: 245
+    sell: 84
+  EXPOSED_COPPER_CHAIN:
+    buy: 35
+    sell: 12
+  WEATHERED_COPPER_GOLEM_STATUE:
+    buy: 225
+    sell: 76
+  WEATHERED_COPPER_CHAIN:
+    buy: 30
+    sell: 11
+  OXIDIZED_COPPER_GOLEM_STATUE:
+    buy: 200
+    sell: 67
+  OXIDIZED_COPPER_CHAIN:
+    buy: 30
+    sell: 10
+  WAXED_COPPER_GOLEM_STATUE:
+    buy: 300
+    sell: 101
+  WAXED_COPPER_CHAIN:
+    buy: 45
+    sell: 15
+  WAXED_EXPOSED_COPPER_GOLEM_STATUE:
+    buy: 270
+    sell: 89
+  WAXED_EXPOSED_COPPER_CHAIN:
+    buy: 40
+    sell: 13
+  WAXED_WEATHERED_COPPER_GOLEM_STATUE:
+    buy: 245
+    sell: 84
+  WAXED_WEATHERED_COPPER_CHAIN:
+    buy: 35
+    sell: 12
+  WAXED_OXIDIZED_COPPER_GOLEM_STATUE:
+    buy: 225
+    sell: 76
+  WAXED_OXIDIZED_COPPER_CHAIN:
+    buy: 30
+    sell: 11

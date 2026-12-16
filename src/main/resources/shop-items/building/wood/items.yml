@@ -168,3 +168,290 @@ items:
   WARPED_PLANKS:
     buy: 25
     sell: 10
+  # --- added items ---
+  BAMBOO_MOSAIC_STAIRS:
+    buy: 22
+    sell: 9
+  BAMBOO_MOSAIC_SLAB:
+    buy: 15
+    sell: 6
+  OAK_STAIRS:
+    buy: 11
+    sell: 4
+  OAK_SLAB:
+    buy: 8
+    sell: 2
+  OAK_DOOR:
+    buy: 40
+    sell: 12
+  OAK_TRAPDOOR:
+    buy: 40
+    sell: 12
+  OAK_FENCE:
+    buy: 22
+    sell: 8
+  OAK_FENCE_GATE:
+    buy: 30
+    sell: 10
+  SPRUCE_STAIRS:
+    buy: 11
+    sell: 4
+  SPRUCE_SLAB:
+    buy: 8
+    sell: 2
+  SPRUCE_DOOR:
+    buy: 40
+    sell: 12
+  SPRUCE_TRAPDOOR:
+    buy: 40
+    sell: 12
+  SPRUCE_FENCE:
+    buy: 22
+    sell: 8
+  SPRUCE_FENCE_GATE:
+    buy: 30
+    sell: 10
+  BIRCH_STAIRS:
+    buy: 11
+    sell: 4
+  BIRCH_SLAB:
+    buy: 8
+    sell: 2
+  BIRCH_DOOR:
+    buy: 40
+    sell: 12
+  BIRCH_TRAPDOOR:
+    buy: 40
+    sell: 12
+  BIRCH_FENCE:
+    buy: 22
+    sell: 8
+  BIRCH_FENCE_GATE:
+    buy: 30
+    sell: 10
+  JUNGLE_STAIRS:
+    buy: 13
+    sell: 4
+  JUNGLE_SLAB:
+    buy: 8
+    sell: 3
+  JUNGLE_DOOR:
+    buy: 40
+    sell: 15
+  JUNGLE_TRAPDOOR:
+    buy: 40
+    sell: 15
+  JUNGLE_FENCE:
+    buy: 25
+    sell: 9
+  JUNGLE_FENCE_GATE:
+    buy: 35
+    sell: 12
+  ACACIA_STAIRS:
+    buy: 13
+    sell: 4
+  ACACIA_SLAB:
+    buy: 8
+    sell: 3
+  ACACIA_DOOR:
+    buy: 40
+    sell: 15
+  ACACIA_TRAPDOOR:
+    buy: 40
+    sell: 15
+  ACACIA_FENCE:
+    buy: 25
+    sell: 9
+  ACACIA_FENCE_GATE:
+    buy: 35
+    sell: 12
+  DARK_OAK_STAIRS:
+    buy: 15
+    sell: 6
+  DARK_OAK_SLAB:
+    buy: 10
+    sell: 4
+  DARK_OAK_DOOR:
+    buy: 50
+    sell: 20
+  DARK_OAK_TRAPDOOR:
+    buy: 50
+    sell: 20
+  DARK_OAK_FENCE:
+    buy: 30
+    sell: 12
+  DARK_OAK_FENCE_GATE:
+    buy: 40
+    sell: 16
+  MANGROVE_STAIRS:
+    buy: 15
+    sell: 6
+  MANGROVE_SLAB:
+    buy: 10
+    sell: 4
+  MANGROVE_DOOR:
+    buy: 50
+    sell: 20
+  MANGROVE_TRAPDOOR:
+    buy: 50
+    sell: 20
+  MANGROVE_FENCE:
+    buy: 30
+    sell: 12
+  MANGROVE_FENCE_GATE:
+    buy: 40
+    sell: 16
+  CHERRY_STAIRS:
+    buy: 19
+    sell: 8
+  CHERRY_SLAB:
+    buy: 12
+    sell: 5
+  CHERRY_DOOR:
+    buy: 60
+    sell: 25
+  CHERRY_TRAPDOOR:
+    buy: 60
+    sell: 25
+  CHERRY_FENCE:
+    buy: 40
+    sell: 15
+  CHERRY_FENCE_GATE:
+    buy: 50
+    sell: 20
+  BAMBOO_STAIRS:
+    buy: 11
+    sell: 4
+  BAMBOO_SLAB:
+    buy: 8
+    sell: 2
+  BAMBOO_DOOR:
+    buy: 40
+    sell: 12
+  BAMBOO_TRAPDOOR:
+    buy: 40
+    sell: 12
+  BAMBOO_FENCE:
+    buy: 22
+    sell: 8
+  BAMBOO_FENCE_GATE:
+    buy: 30
+    sell: 10
+  CRIMSON_STAIRS:
+    buy: 19
+    sell: 8
+  CRIMSON_SLAB:
+    buy: 12
+    sell: 5
+  CRIMSON_DOOR:
+    buy: 60
+    sell: 25
+  CRIMSON_TRAPDOOR:
+    buy: 60
+    sell: 25
+  CRIMSON_FENCE:
+    buy: 40
+    sell: 15
+  CRIMSON_FENCE_GATE:
+    buy: 50
+    sell: 20
+  WARPED_STAIRS:
+    buy: 19
+    sell: 8
+  WARPED_SLAB:
+    buy: 12
+    sell: 5
+  WARPED_DOOR:
+    buy: 60
+    sell: 25
+  WARPED_TRAPDOOR:
+    buy: 60
+    sell: 25
+  WARPED_FENCE:
+    buy: 40
+    sell: 15
+  WARPED_FENCE_GATE:
+    buy: 50
+    sell: 20
+  PALE_OAK_STAIRS:
+    buy: 15
+    sell: 6
+  PALE_OAK_SLAB:
+    buy: 10
+    sell: 4
+  PALE_OAK_DOOR:
+    buy: 50
+    sell: 20
+  PALE_OAK_TRAPDOOR:
+    buy: 50
+    sell: 20
+  PALE_OAK_FENCE:
+    buy: 30
+    sell: 12
+  PALE_OAK_FENCE_GATE:
+    buy: 40
+    sell: 16
+  PALE_OAK_LOG:
+    buy: 25
+    sell: 10
+  PALE_OAK_WOOD:
+    buy: 30
+    sell: 12
+  STRIPPED_PALE_OAK_LOG:
+    buy: 35
+    sell: 14
+  STRIPPED_PALE_OAK_WOOD:
+    buy: 40
+    sell: 16
+  PALE_OAK_PLANKS:
+    buy: 20
+    sell: 8
+  LADDER:
+    buy: 12
+    sell: 4
+  SCAFFOLDING:
+    buy: 15
+    sell: 5
+  IRON_DOOR:
+    buy: 80
+    sell: 28
+  IRON_TRAPDOOR:
+    buy: 160
+    sell: 55
+  # --- added items (1.21.9+ / spawn eggs) ---
+  OAK_SHELF:
+    buy: 30
+    sell: 12
+  SPRUCE_SHELF:
+    buy: 30
+    sell: 12
+  BIRCH_SHELF:
+    buy: 30
+    sell: 12
+  JUNGLE_SHELF:
+    buy: 32
+    sell: 13
+  ACACIA_SHELF:
+    buy: 32
+    sell: 13
+  DARK_OAK_SHELF:
+    buy: 35
+    sell: 14
+  MANGROVE_SHELF:
+    buy: 35
+    sell: 14
+  CHERRY_SHELF:
+    buy: 40
+    sell: 16
+  BAMBOO_SHELF:
+    buy: 25
+    sell: 10
+  CRIMSON_SHELF:
+    buy: 40
+    sell: 16
+  WARPED_SHELF:
+    buy: 40
+    sell: 16
+  PALE_OAK_SHELF:
+    buy: 35
+    sell: 14

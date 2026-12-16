@@ -1,0 +1,265 @@
+items:
+  IRON_INGOT:
+    buy: 40
+    sell: 14
+  COPPER_INGOT:
+    buy: 30
+    sell: 10
+  GOLD_INGOT:
+    buy: 80
+    sell: 30
+  NETHERITE_SCRAP:
+    buy: 300
+    sell: 120
+  NETHERITE_INGOT:
+    # 4x GOLD_INGOT (4 * 80 = 320) + 6x ANCIENT_DEBRIS (6 * 1000 = 6000) + 1000 base = 7320
+    buy: 7320
+    sell: 3000
+  COPPER_BLOCK:
+    buy: 250
+    sell: 85
+  IRON_BLOCK:
+    buy: 340
+    sell: 115
+  GOLD_BLOCK:
+    buy: 700
+    sell: 260
+  DIAMOND_BLOCK:
+    buy: 2250
+    sell: 900
+  EMERALD_BLOCK:
+    buy: 1300
+    sell: 530
+  NETHERITE_BLOCK:
+    # 9x NETHERITE_INGOT (9 * 7320 = 65880)
+    buy: 65880
+    sell: 27000
+  EXPOSED_COPPER:
+    buy: 220
+    sell: 75
+  WEATHERED_COPPER:
+    buy: 200
+    sell: 68
+  OXIDIZED_COPPER:
+    buy: 180
+    sell: 60
+  WAXED_COPPER_BLOCK:
+    buy: 270
+    sell: 90
+  RAW_IRON_BLOCK:
+    buy: 260
+    sell: 88
+  RAW_COPPER_BLOCK:
+    buy: 210
+    sell: 70
+  RAW_GOLD_BLOCK:
+    buy: 530
+    sell: 195
+  # --- added items ---
+  WAXED_EXPOSED_COPPER:
+    buy: 240
+    sell: 80
+  WAXED_WEATHERED_COPPER:
+    buy: 220
+    sell: 75
+  WAXED_OXIDIZED_COPPER:
+    buy: 200
+    sell: 68
+  CUT_COPPER:
+    buy: 260
+    sell: 88
+  CUT_COPPER_STAIRS:
+    buy: 195
+    sell: 66
+  CUT_COPPER_SLAB:
+    buy: 130
+    sell: 44
+  CHISELED_COPPER:
+    buy: 270
+    sell: 92
+  COPPER_GRATE:
+    buy: 260
+    sell: 88
+  COPPER_BULB:
+    buy: 215
+    sell: 72
+  COPPER_DOOR:
+    buy: 60
+    sell: 20
+  COPPER_TRAPDOOR:
+    buy: 60
+    sell: 20
+  EXPOSED_CUT_COPPER:
+    buy: 230
+    sell: 77
+  EXPOSED_CUT_COPPER_STAIRS:
+    buy: 170
+    sell: 58
+  EXPOSED_CUT_COPPER_SLAB:
+    buy: 115
+    sell: 39
+  EXPOSED_CHISELED_COPPER:
+    buy: 240
+    sell: 81
+  EXPOSED_COPPER_GRATE:
+    buy: 230
+    sell: 77
+  EXPOSED_COPPER_BULB:
+    buy: 190
+    sell: 63
+  EXPOSED_COPPER_DOOR:
+    buy: 55
+    sell: 18
+  EXPOSED_COPPER_TRAPDOOR:
+    buy: 55
+    sell: 18
+  WEATHERED_CUT_COPPER:
+    buy: 210
+    sell: 70
+  WEATHERED_CUT_COPPER_STAIRS:
+    buy: 155
+    sell: 53
+  WEATHERED_CUT_COPPER_SLAB:
+    buy: 105
+    sell: 35
+  WEATHERED_CHISELED_COPPER:
+    buy: 215
+    sell: 74
+  WEATHERED_COPPER_GRATE:
+    buy: 210
+    sell: 70
+  WEATHERED_COPPER_BULB:
+    buy: 170
+    sell: 58
+  WEATHERED_COPPER_DOOR:
+    buy: 50
+    sell: 16
+  WEATHERED_COPPER_TRAPDOOR:
+    buy: 50
+    sell: 16
+  OXIDIZED_CUT_COPPER:
+    buy: 185
+    sell: 62
+  OXIDIZED_CUT_COPPER_STAIRS:
+    buy: 140
+    sell: 47
+  OXIDIZED_CUT_COPPER_SLAB:
+    buy: 95
+    sell: 31
+  OXIDIZED_CHISELED_COPPER:
+    buy: 195
+    sell: 65
+  OXIDIZED_COPPER_GRATE:
+    buy: 185
+    sell: 62
+  OXIDIZED_COPPER_BULB:
+    buy: 155
+    sell: 51
+  OXIDIZED_COPPER_DOOR:
+    buy: 45
+    sell: 14
+  OXIDIZED_COPPER_TRAPDOOR:
+    buy: 45
+    sell: 14
+  WAXED_CUT_COPPER:
+    buy: 280
+    sell: 93
+  WAXED_CUT_COPPER_STAIRS:
+    buy: 210
+    sell: 70
+  WAXED_CUT_COPPER_SLAB:
+    buy: 140
+    sell: 47
+  WAXED_CHISELED_COPPER:
+    buy: 290
+    sell: 98
+  WAXED_COPPER_GRATE:
+    buy: 280
+    sell: 93
+  WAXED_COPPER_BULB:
+    buy: 230
+    sell: 76
+  WAXED_COPPER_DOOR:
+    buy: 65
+    sell: 21
+  WAXED_COPPER_TRAPDOOR:
+    buy: 65
+    sell: 21
+  WAXED_EXPOSED_CUT_COPPER:
+    buy: 250
+    sell: 83
+  WAXED_EXPOSED_CUT_COPPER_STAIRS:
+    buy: 185
+    sell: 62
+  WAXED_EXPOSED_CUT_COPPER_SLAB:
+    buy: 125
+    sell: 41
+  WAXED_EXPOSED_CHISELED_COPPER:
+    buy: 260
+    sell: 86
+  WAXED_EXPOSED_COPPER_GRATE:
+    buy: 250
+    sell: 83
+  WAXED_EXPOSED_COPPER_BULB:
+    buy: 205
+    sell: 68
+  WAXED_EXPOSED_COPPER_DOOR:
+    buy: 60
+    sell: 19
+  WAXED_EXPOSED_COPPER_TRAPDOOR:
+    buy: 60
+    sell: 19
+  WAXED_WEATHERED_CUT_COPPER:
+    buy: 230
+    sell: 77
+  WAXED_WEATHERED_CUT_COPPER_STAIRS:
+    buy: 170
+    sell: 58
+  WAXED_WEATHERED_CUT_COPPER_SLAB:
+    buy: 115
+    sell: 39
+  WAXED_WEATHERED_CHISELED_COPPER:
+    buy: 240
+    sell: 81
+  WAXED_WEATHERED_COPPER_GRATE:
+    buy: 230
+    sell: 77
+  WAXED_WEATHERED_COPPER_BULB:
+    buy: 190
+    sell: 63
+  WAXED_WEATHERED_COPPER_DOOR:
+    buy: 55
+    sell: 18
+  WAXED_WEATHERED_COPPER_TRAPDOOR:
+    buy: 55
+    sell: 18
+  WAXED_OXIDIZED_CUT_COPPER:
+    buy: 210
+    sell: 70
+  WAXED_OXIDIZED_CUT_COPPER_STAIRS:
+    buy: 155
+    sell: 53
+  WAXED_OXIDIZED_CUT_COPPER_SLAB:
+    buy: 105
+    sell: 35
+  WAXED_OXIDIZED_CHISELED_COPPER:
+    buy: 215
+    sell: 74
+  WAXED_OXIDIZED_COPPER_GRATE:
+    buy: 210
+    sell: 70
+  WAXED_OXIDIZED_COPPER_BULB:
+    buy: 170
+    sell: 58
+  WAXED_OXIDIZED_COPPER_DOOR:
+    buy: 50
+    sell: 16
+  WAXED_OXIDIZED_COPPER_TRAPDOOR:
+    buy: 50
+    sell: 16
+  COAL_BLOCK:
+    buy: 135
+    sell: 45
+  LAPIS_BLOCK:
+    buy: 360
+    sell: 130

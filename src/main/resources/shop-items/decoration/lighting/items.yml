@@ -2,9 +2,6 @@ items:
   TORCH:
     buy: 5
     sell: 1
-  WALL_TORCH:
-    buy: 5
-    sell: 1
   SOUL_TORCH:
     buy: 10
     sell: 3
@@ -89,9 +86,6 @@ items:
   BLACK_CANDLE:
     buy: 35
     sell: 12
-  FROGLIGHT:
-    buy: 90
-    sell: 35
   OCHRE_FROGLIGHT:
     buy: 90
     sell: 35
@@ -107,3 +101,31 @@ items:
   GLOW_LICHEN:
     buy: 15
     sell: 5
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_TORCH:
+    buy: 10
+    sell: 3
+  COPPER_LANTERN:
+    buy: 40
+    sell: 14
+  EXPOSED_COPPER_LANTERN:
+    buy: 35
+    sell: 12
+  WEATHERED_COPPER_LANTERN:
+    buy: 30
+    sell: 11
+  OXIDIZED_COPPER_LANTERN:
+    buy: 30
+    sell: 10
+  WAXED_COPPER_LANTERN:
+    buy: 45
+    sell: 15
+  WAXED_EXPOSED_COPPER_LANTERN:
+    buy: 40
+    sell: 13
+  WAXED_WEATHERED_COPPER_LANTERN:
+    buy: 35
+    sell: 12
+  WAXED_OXIDIZED_COPPER_LANTERN:
+    buy: 30
+    sell: 11

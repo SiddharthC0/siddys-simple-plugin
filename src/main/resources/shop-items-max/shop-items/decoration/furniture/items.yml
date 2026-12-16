@@ -1,0 +1,246 @@
+items:
+  BOOKSHELF:
+    buy: 80
+    sell: 28
+  CHISELED_BOOKSHELF:
+    buy: 120
+    sell: 45
+  LECTERN:
+    buy: 90
+    sell: 32
+  CRAFTING_TABLE:
+    buy: 30
+    sell: 10
+  FURNACE:
+    buy: 50
+    sell: 18
+  BLAST_FURNACE:
+    buy: 100
+    sell: 38
+  SMOKER:
+    buy: 80
+    sell: 30
+  ANVIL:
+    buy: 200
+    sell: 80
+  CHIPPED_ANVIL:
+    buy: 150
+    sell: 55
+  DAMAGED_ANVIL:
+    buy: 100
+    sell: 35
+  GRINDSTONE:
+    buy: 90
+    sell: 32
+  SMITHING_TABLE:
+    buy: 110
+    sell: 40
+  CARTOGRAPHY_TABLE:
+    buy: 90
+    sell: 32
+  FLETCHING_TABLE:
+    buy: 90
+    sell: 32
+  LOOM:
+    buy: 80
+    sell: 28
+  STONECUTTER:
+    buy: 70
+    sell: 25
+  COMPOSTER:
+    buy: 60
+    sell: 22
+  CAULDRON:
+    buy: 80
+    sell: 30
+  FLOWER_POT:
+    buy: 20
+    sell: 7
+  ITEM_FRAME:
+    buy: 25
+    sell: 8
+  GLOW_ITEM_FRAME:
+    buy: 60
+    sell: 22
+  PAINTING:
+    buy: 30
+    sell: 10
+  ARMOR_STAND:
+    buy: 40
+    sell: 14
+  JUKEBOX:
+    buy: 150
+    sell: 55
+  NOTE_BLOCK:
+    buy: 60
+    sell: 22
+  BELL:
+    buy: 200
+    sell: 80
+  LODESTONE:
+    buy: 300
+    sell: 120
+  DECORATED_POT:
+    buy: 100
+    sell: 40
+  SUSPICIOUS_SAND:
+    buy: 60
+    sell: 20
+  SUSPICIOUS_GRAVEL:
+    buy: 60
+    sell: 20
+  # --- added items ---
+  WHITE_BED:
+    buy: 105
+    sell: 36
+  WHITE_CARPET:
+    buy: 14
+    sell: 4
+  ORANGE_BED:
+    buy: 120
+    sell: 41
+  ORANGE_CARPET:
+    buy: 18
+    sell: 5
+  MAGENTA_BED:
+    buy: 120
+    sell: 41
+  MAGENTA_CARPET:
+    buy: 18
+    sell: 5
+  LIGHT_BLUE_BED:
+    buy: 120
+    sell: 41
+  LIGHT_BLUE_CARPET:
+    buy: 18
+    sell: 5
+  YELLOW_BED:
+    buy: 120
+    sell: 41
+  YELLOW_CARPET:
+    buy: 18
+    sell: 5
+  LIME_BED:
+    buy: 120
+    sell: 41
+  LIME_CARPET:
+    buy: 18
+    sell: 5
+  PINK_BED:
+    buy: 120
+    sell: 41
+  PINK_CARPET:
+    buy: 18
+    sell: 5
+  GRAY_BED:
+    buy: 120
+    sell: 41
+  GRAY_CARPET:
+    buy: 18
+    sell: 5
+  LIGHT_GRAY_BED:
+    buy: 120
+    sell: 41
+  LIGHT_GRAY_CARPET:
+    buy: 18
+    sell: 5
+  CYAN_BED:
+    buy: 120
+    sell: 41
+  CYAN_CARPET:
+    buy: 18
+    sell: 5
+  PURPLE_BED:
+    buy: 120
+    sell: 41
+  PURPLE_CARPET:
+    buy: 18
+    sell: 5
+  BLUE_BED:
+    buy: 120
+    sell: 41
+  BLUE_CARPET:
+    buy: 18
+    sell: 5
+  BROWN_BED:
+    buy: 120
+    sell: 41
+  BROWN_CARPET:
+    buy: 18
+    sell: 5
+  GREEN_BED:
+    buy: 120
+    sell: 41
+  GREEN_CARPET:
+    buy: 18
+    sell: 5
+  RED_BED:
+    buy: 120
+    sell: 41
+  RED_CARPET:
+    buy: 18
+    sell: 5
+  BLACK_BED:
+    buy: 120
+    sell: 41
+  BLACK_CARPET:
+    buy: 18
+    sell: 5
+  COBWEB:
+    buy: 60
+    sell: 20
+  ENCHANTING_TABLE:
+    buy: 1330
+    sell: 530
+  # --- added items (1.21.9+ / spawn eggs) ---
+  IRON_CHAIN:
+    buy: 50
+    sell: 18
+  COPPER_GOLEM_STATUE:
+    buy: 280
+    sell: 95
+  COPPER_CHAIN:
+    buy: 40
+    sell: 14
+  EXPOSED_COPPER_GOLEM_STATUE:
+    buy: 245
+    sell: 84
+  EXPOSED_COPPER_CHAIN:
+    buy: 35
+    sell: 12
+  WEATHERED_COPPER_GOLEM_STATUE:
+    buy: 225
+    sell: 76
+  WEATHERED_COPPER_CHAIN:
+    buy: 30
+    sell: 11
+  OXIDIZED_COPPER_GOLEM_STATUE:
+    buy: 200
+    sell: 67
+  OXIDIZED_COPPER_CHAIN:
+    buy: 30
+    sell: 10
+  WAXED_COPPER_GOLEM_STATUE:
+    buy: 300
+    sell: 101
+  WAXED_COPPER_CHAIN:
+    buy: 45
+    sell: 15
+  WAXED_EXPOSED_COPPER_GOLEM_STATUE:
+    buy: 270
+    sell: 89
+  WAXED_EXPOSED_COPPER_CHAIN:
+    buy: 40
+    sell: 13
+  WAXED_WEATHERED_COPPER_GOLEM_STATUE:
+    buy: 245
+    sell: 84
+  WAXED_WEATHERED_COPPER_CHAIN:
+    buy: 35
+    sell: 12
+  WAXED_OXIDIZED_COPPER_GOLEM_STATUE:
+    buy: 225
+    sell: 76
+  WAXED_OXIDIZED_COPPER_CHAIN:
+    buy: 30
+    sell: 11

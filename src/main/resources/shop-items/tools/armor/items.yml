@@ -74,3 +74,16 @@ items:
   TURTLE_HELMET:
     buy: 400
     sell: 150
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_HELMET:
+    buy: 115
+    sell: 38
+  COPPER_CHESTPLATE:
+    buy: 210
+    sell: 72
+  COPPER_LEGGINGS:
+    buy: 180
+    sell: 60
+  COPPER_BOOTS:
+    buy: 135
+    sell: 45

@@ -83,16 +83,16 @@ items:
   SADDLE:
     buy: 200
     sell: 80
-  HORSE_ARMOR_LEATHER:
+  LEATHER_HORSE_ARMOR:
     buy: 100
     sell: 35
-  HORSE_ARMOR_IRON:
+  IRON_HORSE_ARMOR:
     buy: 200
     sell: 75
-  HORSE_ARMOR_GOLD:
+  GOLDEN_HORSE_ARMOR:
     buy: 180
     sell: 65
-  HORSE_ARMOR_DIAMOND:
+  DIAMOND_HORSE_ARMOR:
     buy: 600
     sell: 220
   ELYTRA:
@@ -110,3 +110,80 @@ items:
   CHORUS_FRUIT:
     buy: 25
     sell: 8
+  # --- added items ---
+  PALE_OAK_BOAT:
+    buy: 70
+    sell: 24
+  PALE_OAK_CHEST_BOAT:
+    buy: 120
+    sell: 44
+  WHITE_HARNESS:
+    buy: 150
+    sell: 55
+  ORANGE_HARNESS:
+    buy: 150
+    sell: 55
+  MAGENTA_HARNESS:
+    buy: 150
+    sell: 55
+  LIGHT_BLUE_HARNESS:
+    buy: 150
+    sell: 55
+  YELLOW_HARNESS:
+    buy: 150
+    sell: 55
+  LIME_HARNESS:
+    buy: 150
+    sell: 55
+  PINK_HARNESS:
+    buy: 150
+    sell: 55
+  GRAY_HARNESS:
+    buy: 150
+    sell: 55
+  LIGHT_GRAY_HARNESS:
+    buy: 150
+    sell: 55
+  CYAN_HARNESS:
+    buy: 150
+    sell: 55
+  PURPLE_HARNESS:
+    buy: 150
+    sell: 55
+  BLUE_HARNESS:
+    buy: 150
+    sell: 55
+  BROWN_HARNESS:
+    buy: 150
+    sell: 55
+  GREEN_HARNESS:
+    buy: 150
+    sell: 55
+  RED_HARNESS:
+    buy: 150
+    sell: 55
+  BLACK_HARNESS:
+    buy: 150
+    sell: 55
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_HORSE_ARMOR:
+    buy: 150
+    sell: 55
+  COPPER_NAUTILUS_ARMOR:
+    buy: 150
+    sell: 55
+  IRON_NAUTILUS_ARMOR:
+    buy: 200
+    sell: 75
+  GOLDEN_NAUTILUS_ARMOR:
+    buy: 180
+    sell: 65
+  DIAMOND_NAUTILUS_ARMOR:
+    buy: 600
+    sell: 220
+  NETHERITE_NAUTILUS_ARMOR:
+    buy: 8800
+    sell: 3500
+  NETHERITE_HORSE_ARMOR:
+    buy: 8800
+    sell: 3500

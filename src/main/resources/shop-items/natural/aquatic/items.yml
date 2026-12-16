@@ -26,12 +26,6 @@ items:
   SEAGRASS:
     buy: 10
     sell: 3
-  CORAL_BLOCK:
-    buy: 80
-    sell: 28
-  DEAD_CORAL_BLOCK:
-    buy: 30
-    sell: 10
   TUBE_CORAL_BLOCK:
     buy: 80
     sell: 28
@@ -95,3 +89,88 @@ items:
   PUFFERFISH:
     buy: 30
     sell: 11
+  # --- added items ---
+  PRISMARINE_STAIRS:
+    buy: 45
+    sell: 15
+  PRISMARINE_SLAB:
+    buy: 30
+    sell: 10
+  PRISMARINE_WALL:
+    buy: 60
+    sell: 20
+  PRISMARINE_BRICK_STAIRS:
+    buy: 80
+    sell: 30
+  PRISMARINE_BRICK_SLAB:
+    buy: 55
+    sell: 20
+  DARK_PRISMARINE_STAIRS:
+    buy: 90
+    sell: 34
+  DARK_PRISMARINE_SLAB:
+    buy: 60
+    sell: 22
+  COD_BUCKET:
+    buy: 70
+    sell: 25
+  SALMON_BUCKET:
+    buy: 70
+    sell: 25
+  PUFFERFISH_BUCKET:
+    buy: 85
+    sell: 30
+  TROPICAL_FISH_BUCKET:
+    buy: 75
+    sell: 28
+  TADPOLE_BUCKET:
+    buy: 100
+    sell: 35
+  AXOLOTL_BUCKET:
+    buy: 300
+    sell: 110
+  DEAD_TUBE_CORAL_BLOCK:
+    buy: 30
+    sell: 10
+  DEAD_TUBE_CORAL:
+    buy: 20
+    sell: 7
+  DEAD_TUBE_CORAL_FAN:
+    buy: 15
+    sell: 5
+  DEAD_BRAIN_CORAL_BLOCK:
+    buy: 30
+    sell: 10
+  DEAD_BRAIN_CORAL:
+    buy: 20
+    sell: 7
+  DEAD_BRAIN_CORAL_FAN:
+    buy: 15
+    sell: 5
+  DEAD_BUBBLE_CORAL_BLOCK:
+    buy: 30
+    sell: 10
+  DEAD_BUBBLE_CORAL:
+    buy: 20
+    sell: 7
+  DEAD_BUBBLE_CORAL_FAN:
+    buy: 15
+    sell: 5
+  DEAD_FIRE_CORAL_BLOCK:
+    buy: 30
+    sell: 10
+  DEAD_FIRE_CORAL:
+    buy: 20
+    sell: 7
+  DEAD_FIRE_CORAL_FAN:
+    buy: 15
+    sell: 5
+  DEAD_HORN_CORAL_BLOCK:
+    buy: 30
+    sell: 10
+  DEAD_HORN_CORAL:
+    buy: 20
+    sell: 7
+  DEAD_HORN_CORAL_FAN:
+    buy: 15
+    sell: 5

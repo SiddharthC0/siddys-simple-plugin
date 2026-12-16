@@ -113,3 +113,88 @@ items:
   WARPED_HANGING_SIGN:
     buy: 40
     sell: 14
+  # --- added items ---
+  PALE_OAK_SIGN:
+    buy: 30
+    sell: 10
+  PALE_OAK_HANGING_SIGN:
+    buy: 40
+    sell: 14
+  WHITE_DYE:
+    buy: 18
+    sell: 6
+  ORANGE_DYE:
+    buy: 12
+    sell: 4
+  MAGENTA_DYE:
+    buy: 18
+    sell: 6
+  LIGHT_BLUE_DYE:
+    buy: 18
+    sell: 6
+  YELLOW_DYE:
+    buy: 12
+    sell: 4
+  LIME_DYE:
+    buy: 15
+    sell: 5
+  PINK_DYE:
+    buy: 15
+    sell: 5
+  GRAY_DYE:
+    buy: 18
+    sell: 6
+  LIGHT_GRAY_DYE:
+    buy: 18
+    sell: 6
+  CYAN_DYE:
+    buy: 20
+    sell: 7
+  PURPLE_DYE:
+    buy: 20
+    sell: 7
+  BLUE_DYE:
+    buy: 45
+    sell: 16
+  BROWN_DYE:
+    buy: 22
+    sell: 8
+  GREEN_DYE:
+    buy: 18
+    sell: 6
+  RED_DYE:
+    buy: 12
+    sell: 4
+  BLACK_DYE:
+    buy: 22
+    sell: 8
+  CREEPER_BANNER_PATTERN:
+    buy: 500
+    sell: 175
+  SKULL_BANNER_PATTERN:
+    buy: 800
+    sell: 280
+  FLOWER_BANNER_PATTERN:
+    buy: 300
+    sell: 100
+  MOJANG_BANNER_PATTERN:
+    buy: 5200
+    sell: 2000
+  GLOBE_BANNER_PATTERN:
+    buy: 600
+    sell: 220
+  PIGLIN_BANNER_PATTERN:
+    buy: 300
+    sell: 110
+  FLOW_BANNER_PATTERN:
+    buy: 400
+    sell: 140
+  GUSTER_BANNER_PATTERN:
+    buy: 400
+    sell: 140
+  FIELD_MASONED_BANNER_PATTERN:
+    buy: 150
+    sell: 50
+  BORDURE_INDENTED_BANNER_PATTERN:
+    buy: 150
+    sell: 50

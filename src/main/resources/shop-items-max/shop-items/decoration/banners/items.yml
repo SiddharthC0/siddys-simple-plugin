@@ -1,0 +1,200 @@
+items:
+  WHITE_BANNER:
+    buy: 40
+    sell: 14
+  ORANGE_BANNER:
+    buy: 40
+    sell: 14
+  MAGENTA_BANNER:
+    buy: 40
+    sell: 14
+  LIGHT_BLUE_BANNER:
+    buy: 40
+    sell: 14
+  YELLOW_BANNER:
+    buy: 40
+    sell: 14
+  LIME_BANNER:
+    buy: 40
+    sell: 14
+  PINK_BANNER:
+    buy: 40
+    sell: 14
+  GRAY_BANNER:
+    buy: 40
+    sell: 14
+  LIGHT_GRAY_BANNER:
+    buy: 40
+    sell: 14
+  CYAN_BANNER:
+    buy: 40
+    sell: 14
+  PURPLE_BANNER:
+    buy: 40
+    sell: 14
+  BLUE_BANNER:
+    buy: 40
+    sell: 14
+  BROWN_BANNER:
+    buy: 40
+    sell: 14
+  GREEN_BANNER:
+    buy: 40
+    sell: 14
+  RED_BANNER:
+    buy: 40
+    sell: 14
+  BLACK_BANNER:
+    buy: 40
+    sell: 14
+  OAK_SIGN:
+    buy: 25
+    sell: 8
+  SPRUCE_SIGN:
+    buy: 25
+    sell: 8
+  BIRCH_SIGN:
+    buy: 25
+    sell: 8
+  JUNGLE_SIGN:
+    buy: 25
+    sell: 8
+  ACACIA_SIGN:
+    buy: 25
+    sell: 8
+  DARK_OAK_SIGN:
+    buy: 25
+    sell: 8
+  MANGROVE_SIGN:
+    buy: 30
+    sell: 10
+  CHERRY_SIGN:
+    buy: 35
+    sell: 12
+  BAMBOO_SIGN:
+    buy: 30
+    sell: 10
+  CRIMSON_SIGN:
+    buy: 30
+    sell: 10
+  WARPED_SIGN:
+    buy: 30
+    sell: 10
+  OAK_HANGING_SIGN:
+    buy: 35
+    sell: 12
+  SPRUCE_HANGING_SIGN:
+    buy: 35
+    sell: 12
+  BIRCH_HANGING_SIGN:
+    buy: 35
+    sell: 12
+  JUNGLE_HANGING_SIGN:
+    buy: 35
+    sell: 12
+  ACACIA_HANGING_SIGN:
+    buy: 35
+    sell: 12
+  DARK_OAK_HANGING_SIGN:
+    buy: 35
+    sell: 12
+  MANGROVE_HANGING_SIGN:
+    buy: 40
+    sell: 14
+  CHERRY_HANGING_SIGN:
+    buy: 45
+    sell: 16
+  BAMBOO_HANGING_SIGN:
+    buy: 40
+    sell: 14
+  CRIMSON_HANGING_SIGN:
+    buy: 40
+    sell: 14
+  WARPED_HANGING_SIGN:
+    buy: 40
+    sell: 14
+  # --- added items ---
+  PALE_OAK_SIGN:
+    buy: 30
+    sell: 10
+  PALE_OAK_HANGING_SIGN:
+    buy: 40
+    sell: 14
+  WHITE_DYE:
+    buy: 18
+    sell: 6
+  ORANGE_DYE:
+    buy: 12
+    sell: 4
+  MAGENTA_DYE:
+    buy: 18
+    sell: 6
+  LIGHT_BLUE_DYE:
+    buy: 18
+    sell: 6
+  YELLOW_DYE:
+    buy: 12
+    sell: 4
+  LIME_DYE:
+    buy: 15
+    sell: 5
+  PINK_DYE:
+    buy: 15
+    sell: 5
+  GRAY_DYE:
+    buy: 18
+    sell: 6
+  LIGHT_GRAY_DYE:
+    buy: 18
+    sell: 6
+  CYAN_DYE:
+    buy: 20
+    sell: 7
+  PURPLE_DYE:
+    buy: 20
+    sell: 7
+  BLUE_DYE:
+    buy: 45
+    sell: 16
+  BROWN_DYE:
+    buy: 22
+    sell: 8
+  GREEN_DYE:
+    buy: 18
+    sell: 6
+  RED_DYE:
+    buy: 12
+    sell: 4
+  BLACK_DYE:
+    buy: 22
+    sell: 8
+  CREEPER_BANNER_PATTERN:
+    buy: 500
+    sell: 175
+  SKULL_BANNER_PATTERN:
+    buy: 800
+    sell: 280
+  FLOWER_BANNER_PATTERN:
+    buy: 300
+    sell: 100
+  MOJANG_BANNER_PATTERN:
+    buy: 5200
+    sell: 2000
+  GLOBE_BANNER_PATTERN:
+    buy: 600
+    sell: 220
+  PIGLIN_BANNER_PATTERN:
+    buy: 300
+    sell: 110
+  FLOW_BANNER_PATTERN:
+    buy: 400
+    sell: 140
+  GUSTER_BANNER_PATTERN:
+    buy: 400
+    sell: 140
+  FIELD_MASONED_BANNER_PATTERN:
+    buy: 150
+    sell: 50
+  BORDURE_INDENTED_BANNER_PATTERN:
+    buy: 150
+    sell: 50

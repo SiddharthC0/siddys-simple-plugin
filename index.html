@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <meta property="og:title" content="Siddy's Simple Plugin">
   <meta name="google-site-verification" content="qcKfEk6EzDMTZYiyoP3lh1NClr7FEI9Q4JF64ctvc4I" />
-  <meta property="og:description" content="Siddy's Simple Plugin is a beginner-friendly, quick and powerful way to set up a big SMP. While providing cool features, it also makes sure that your experience is FLAWLESS.">
   <meta property="og:image" content="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-logo-newest.png">
   <meta property="og:url" content="https://siddys-simple-plugin.siddy.workers.dev">
   <meta property="og:type" content="website">
@@ -29,6 +28,78 @@
   <meta property="og:site_name" content="Siddy's Simple Plugin">
   <meta property="og:locale" content="en_US">
   <meta property="og:image:alt" content="Siddy's Simple Plugin official logo">
+
+  <meta property="og:title" content="Siddy's Improved Plugin">
+  <meta property="og:description" content="A quicker, easier and better way to set up and make a cool Minecraft server or just add cool features midway through your journey. Weather you ust starting your journey on making a Minecraft server or want to quickly setup a Big server with numerous features, Siddy's Simple Plugin will not fail to disappoint you.">
+  <meta property="og:url" content="https://siddys-simple-plugin.siddy.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-title_fai-edition.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script id="discord:component-embed" type="application/json">
+{
+  "component": {
+    "type": 17,
+    "accent_color": 16766720,
+    "components": [
+      {
+        "type": 9,
+        "components": [
+          {
+            "type": 10,
+            "content": "# Siddy's Improved Plugin\nA quicker, easier and better way to set up and make a cool Minecraft server or add features midway through your journey! Weather you're adding cool features to your server, is a beginner or just want quick and easy setup, it will not disappoint!"
+          }
+        ],
+        "accessory": {
+          "type": 11,
+          "media": {
+            "url": "https://raw.githubusercontent.com/SiddharthC0/siddys-simple-plugin/refs/heads/main/external-textures/main-logo-newest.png"
+          },
+          "description": "Siddy's Improved Plugin logo"
+        }
+      },
+      {
+        "type": 14,
+        "divider": true,
+        "spacing": 1
+      },
+      {
+        "type": 10,
+        "content": "## About\nA beginner-friendly Minecraft server plugin packed with features.\n- Economy, shop and auction house\n- Ranks, permissions and moderation\n- Homes, warps, kits and random teleport\n- Contracts, bounties and levels\n- Modular configuration, control dashboard and so much more.\n\n**Open source under the MIT License.**"
+      },
+      {
+        "type": 14,
+        "divider": true,
+        "spacing": 1
+      },
+      {
+        "type": 1,
+        "components": [
+          {
+            "type": 2,
+            "style": 5,
+            "label": "Website",
+            "url": "https://siddys-simple-plugin.siddy.workers.dev/"
+          },
+          {
+            "type": 2,
+            "style": 5,
+            "label": "Modrinth",
+            "url": "https://modrinth.com/project/mIr78G7Z"
+          },
+          {
+            "type": 2,
+            "style": 5,
+            "label": "GitHub",
+            "url": "https://github.com/SiddharthC0/siddys-simple-plugin"
+          }
+        ]
+      }
+    ]
+  }
+}
+</script>
+
 
   <meta name="twitter:title" content="Siddy's Simple Plugin">
   <meta name="twitter:description" content="A beginner-friendly, modular Minecraft server plugin with economy, moderation, utilities and much more.">
@@ -89,11 +160,45 @@
 </head>
 <body>
   <header class="topbar" id="top">
-    <a class="brand" href="#home" aria-label="Siddy's Simple Plugin Home">
-      <img src="external-textures/main-logo-newest.png" alt="" onerror="this.hidden=true">
-      <span class="brand-fallback">S</span>
-      <span class="brand-name">Siddy's Simple Plugin</span>
-    </a>
+    <div class="project-switcher" id="project-switcher">
+    <button
+        class="brand project-switcher-trigger"
+        id="project-switcher-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="project-switcher-menu"
+    >
+        <img src="external-textures/main-logo-newest.png" alt="">
+        <span class="brand-name">Siddy's Simple Plugin</span>
+
+        <svg class="switcher-chevron" viewBox="0 0 24 24"
+             fill="none" aria-hidden="true">
+            <path d="M5 9L12 16L19 9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <div class="project-switcher-menu" id="project-switcher-menu">
+
+        <a href="#home" class="project-option current">
+            <img src="external-textures/main-logo-newest.png"
+                 alt=""
+                 class="project-icon">
+
+            <span>Siddy's Simple Plugin</span>
+            <span class="project-current-indicator"></span>
+        </a>
+
+        <a href="ssp.html" class="project-option">
+            <span class="project-icon ssp-icon"></span>
+            <span>Siddy's Server Protect</span>
+        </a>
+
+    </div>
+</div>
     <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span>
     </button>

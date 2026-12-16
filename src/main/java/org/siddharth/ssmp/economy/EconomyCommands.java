@@ -23,7 +23,13 @@ public class EconomyCommands implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            send(sender, economy.getMessage("messages.usage", "label", label));
+            String usage = economy.getMessage("messages.usage", "label", label);
+
+            if (usage == null || usage.isBlank()) {
+                usage = "§eUsage: /" + label + " <balance|pay|give|take|set>";
+            }
+
+            sender.sendMessage(usage);
             return true;
         }
 

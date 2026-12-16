@@ -1,0 +1,48 @@
+items:
+  WOODEN_SWORD:
+    buy: 20
+    sell: 5
+  STONE_SWORD:
+    buy: 50
+    sell: 15
+  IRON_SWORD:
+    buy: 150
+    sell: 50
+  GOLDEN_SWORD:
+    buy: 120
+    sell: 40
+  DIAMOND_SWORD:
+    buy: 600
+    sell: 200
+  NETHERITE_SWORD:
+    buy: 8000
+    sell: 3200
+  # --- added items ---
+  MACE:
+    buy: 3500
+    sell: 1400
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_SWORD:
+    buy: 110
+    sell: 36
+  WOODEN_SPEAR:
+    buy: 20
+    sell: 5
+  STONE_SPEAR:
+    buy: 50
+    sell: 15
+  COPPER_SPEAR:
+    buy: 110
+    sell: 36
+  IRON_SPEAR:
+    buy: 150
+    sell: 50
+  GOLDEN_SPEAR:
+    buy: 120
+    sell: 40
+  DIAMOND_SPEAR:
+    buy: 600
+    sell: 200
+  NETHERITE_SPEAR:
+    buy: 8000
+    sell: 3200

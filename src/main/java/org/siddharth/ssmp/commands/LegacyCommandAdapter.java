@@ -1,4 +1,3 @@
-
 package org.siddharth.ssmp.commands;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
@@ -27,6 +26,7 @@ public final class LegacyCommandAdapter implements BasicCommand {
         this.label = label;
         this.executorSupplier = executorSupplier;
         this.completerSupplier = completerSupplier;
+
         this.command = new Command(label) {
             @Override
             public boolean execute(
@@ -41,17 +41,34 @@ public final class LegacyCommandAdapter implements BasicCommand {
 
     @Override
     public void execute(CommandSourceStack source, String[] args) {
-        if (executorSupplier == null) return;
+        CommandSender sender = source.getSender();
+
+        if (executorSupplier == null) {
+            sender.sendMessage("§c[SSMP] Command executor supplier is missing.");
+            return;
+        }
 
         CommandExecutor executor = executorSupplier.get();
 
-        if (executor != null) {
-            executor.onCommand(
-                    source.getSender(),
+        if (executor == null) {
+            sender.sendMessage("§c[SSMP] Command executor is unavailable: " + label);
+            return;
+        }
+
+        try {
+            boolean handled = executor.onCommand(
+                    sender,
                     command,
                     label,
                     args
             );
+
+            if (!handled) {
+                sender.sendMessage("§c[SSMP] Command handler returned false: " + label);
+            }
+        } catch (Exception exception) {
+            sender.sendMessage("§c[SSMP] An error occurred while executing /" + label + ".");
+            exception.printStackTrace();
         }
     }
 

@@ -106,7 +106,7 @@ categories:
       seeds:
         name: "Seeds"
         material: WHEAT_SEEDS
-      animal:
+      animals:
         name: "Animal Products"
         material: EGG
       equipment:

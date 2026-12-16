@@ -29,14 +29,14 @@ public class Bootstrap implements PluginBootstrap {
                                 .base(DialogBase.builder(
                                                         Component.text("Siddy's Simple Plugin")
                                                 )
-                                                .externalTitle(Component.text("Quick Actions"))
+                                                .externalTitle(Component.text("Siddy's Simple Plugin"))
                                                 .canCloseWithEscape(true)
                                                 .build()
                                 )
                                 .type(DialogType.multiAction(
                                         List.of(
                                                 ActionButton.builder(
-                                                                Component.text("Player Information")
+                                                                Component.text("Player Configuration")
                                                         )
                                                         .width(200)
                                                         .action(DialogAction.staticAction(

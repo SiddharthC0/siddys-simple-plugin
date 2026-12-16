@@ -95,3 +95,77 @@ items:
   LECTERN:
     buy: 90
     sell: 32
+  # --- added items ---
+  WHITE_BUNDLE:
+    buy: 165
+    sell: 60
+  ORANGE_BUNDLE:
+    buy: 165
+    sell: 60
+  MAGENTA_BUNDLE:
+    buy: 165
+    sell: 60
+  LIGHT_BLUE_BUNDLE:
+    buy: 165
+    sell: 60
+  YELLOW_BUNDLE:
+    buy: 165
+    sell: 60
+  LIME_BUNDLE:
+    buy: 165
+    sell: 60
+  PINK_BUNDLE:
+    buy: 165
+    sell: 60
+  GRAY_BUNDLE:
+    buy: 165
+    sell: 60
+  LIGHT_GRAY_BUNDLE:
+    buy: 165
+    sell: 60
+  CYAN_BUNDLE:
+    buy: 165
+    sell: 60
+  PURPLE_BUNDLE:
+    buy: 165
+    sell: 60
+  BLUE_BUNDLE:
+    buy: 165
+    sell: 60
+  BROWN_BUNDLE:
+    buy: 165
+    sell: 60
+  GREEN_BUNDLE:
+    buy: 165
+    sell: 60
+  RED_BUNDLE:
+    buy: 165
+    sell: 60
+  BLACK_BUNDLE:
+    buy: 165
+    sell: 60
+  # --- added items (1.21.9+ / spawn eggs) ---
+  COPPER_CHEST:
+    buy: 280
+    sell: 95
+  EXPOSED_COPPER_CHEST:
+    buy: 245
+    sell: 84
+  WEATHERED_COPPER_CHEST:
+    buy: 225
+    sell: 76
+  OXIDIZED_COPPER_CHEST:
+    buy: 200
+    sell: 67
+  WAXED_COPPER_CHEST:
+    buy: 300
+    sell: 101
+  WAXED_EXPOSED_COPPER_CHEST:
+    buy: 270
+    sell: 89
+  WAXED_WEATHERED_COPPER_CHEST:
+    buy: 245
+    sell: 84
+  WAXED_OXIDIZED_COPPER_CHEST:
+    buy: 225
+    sell: 76
